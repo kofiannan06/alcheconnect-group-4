@@ -1,2 +1,158 @@
-# alcheconnect-group-4
-ALCHEConnect — Interactive Student Services Portal developed by Group 4 for the Front-End Web Development summative assessment.
+# ALCHEConnect
+
+Interactive Student Services Portal for the Front-End Web Development summative assessment (Group 4).
+
+Students can browse fictional campus activities, filter opportunities, register interest, and keep a shortlist. The site is **static HTML, CSS, and JavaScript only**. No backend, database, login, or real booking.
+
+**Design file (Monique):** [Group 4 Figma](https://www.figma.com/design/4JdHWqCGbNMMKhqr67K6yX/Untitled?t=lSwUxFQP1ryyKdV6-1)
+
+**Planning docs:** see the [`docs/`](docs/) folder for the assessment brief, architecture board, and handbook.
+
+## Run locally
+
+Open the project with the **Live Server** extension and serve `index.html`.
+
+That is enough for local preview while we build.
+
+## Team roles
+
+| Person | Role | Focus |
+| --- | --- | --- |
+| **Emmanuel** | Workflow management | Repo architecture, issues, branch names, PR process |
+| **Yash** | Operations | Meeting dates, follow-ups, keeping people unblocked |
+| **Monique** | Design coordination | Figma, assets, visual questions |
+| **Kofi** | Team lead | Final review before submission / release merges |
+
+Anyone can claim open issues. Creating the branch on GitHub is how you claim work (details below).
+
+## Why this setup
+
+### Separate CSS per page (JS only when needed)
+
+Stylesheets are split per page. The `js/` folder starts empty.
+
+- Two people can build different pages at the same time without colliding in one stylesheet.
+- Each issue has a clear file list, so review stays focused.
+- Visual consistency comes from the Figma file Monique maintains.
+- Not every page needs JavaScript. Add a script only when a JS issue asks for it.
+- When JS work starts, the issue may use a page-specific file or a single `main.js`. Follow the issue instead of assuming one pattern up front.
+
+### UI first, then JavaScript
+
+1. HTML + CSS for each page from Figma (include responsiveness while you build).
+2. JavaScript later, where an issue needs it (search, shortlist, validation, and the rest).
+
+Figma is already designed, so shipping markup and styles first gives us real pages to review. How each person structures a page is up to them, as long as it matches Figma and stays accessible.
+
+### Docs in `docs/`
+
+Keeps the repo root clean for the site folders. Assessors and teammates find the brief and planning material in one place.
+
+### Claim work by creating the branch on GitHub
+
+Creating the branch **on GitHub** (not only on your laptop) is the public signal that you started the issue. If branches only exist locally, someone can finish quietly and nobody knows the issue was taken. The name at the end of the branch shows who owns it without opening the issue every time.
+
+### `develop` vs `main`
+
+- **`develop`:** where feature PRs land while we build.
+- **`main`:** cleaner line for what we deploy and submit.
+- Kofi does final review before release material lands on `main`.
+
+### Commented HTML and CSS
+
+Group project. The starter files use comments as the checklist for what to build. As you replace comments with real markup and styles, leave short comments on major sections so review and the walkthrough video stay easy.
+
+## How we work (process)
+
+### 1. Find an open issue
+
+UI issues are one page each. Read the issue before you start.
+
+### 2. Claim it by creating the branch on GitHub
+
+Do **not** create the branch from your laptop first.
+
+On the issue page (or via the GitHub branch UI linked to that issue), create a branch from **`develop`** using this name pattern:
+
+```text
+<issue-number>-<short-slug>-<your-name>
+```
+
+Examples:
+
+```text
+3-home-page-ui-emmanuel
+4-explore-page-ui-monique
+```
+
+Rules:
+
+- Single hyphens only (no double hyphens).
+- Issue number ties the branch to the ticket.
+- Slug says what the work is.
+- Your name at the end shows who is on it.
+- Creating that branch **is** the claim signal.
+
+Then pull that branch locally and work.
+
+### 3. Commit style
+
+Short conventional commits. No AI co-author lines.
+
+```text
+feat: add home page layout
+fix: correct explore filter spacing
+docs: update readme team roles
+style: align register form fields
+```
+
+Allowed types: `feat`, `fix`, `docs`, `style`, `refactor`, `test`, `chore`.
+
+### 4. Open a PR into `develop`
+
+- Title should match the issue (for example `Home page UI`).
+- In the PR body, include this line so GitHub links and can auto-close the issue:
+
+```text
+Closes #<issue-number>
+```
+
+Why: GitHub links the PR to the issue automatically. When the PR merges, the issue can close itself. Less chasing for Yash, fewer missed tickets.
+
+PR checklist to include:
+
+- [ ] Matches Figma for this page
+- [ ] Responsive at mobile and desktop widths
+- [ ] HTML and CSS comments are in place on major sections
+- [ ] No unrelated files
+- [ ] Screenshots: desktop + mobile
+
+### 5. Review
+
+Kofi (or the named reviewer on the issue) checks the PR before merge to `develop`.
+
+## Project structure
+
+```text
+index.html, explore.html, activity.html, register.html, saved.html, about.html
+css/                  One stylesheet per page (comment guides until you build)
+js/                   Starts empty (see js/README.md)
+assets/images/        Images and icons from Monique
+docs/                 Assessment and planning documents
+```
+
+`css/` and `js/` each have a README with folder-specific notes.
+
+## AI use acknowledgement
+
+Permitted with acknowledgement for this module. When we use AI tools, record here:
+
+- Tool used
+- What it was used for
+- What we kept or changed after review
+
+Fill this in as work progresses. Everyone must understand and be able to explain the code they submit.
+
+## Licence / coursework note
+
+Coursework submission for Group 4. Activity data is fictional. Do not collect real student personal data beyond local demo form values.
