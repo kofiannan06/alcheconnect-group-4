@@ -18,10 +18,10 @@ That is enough for local preview while we build.
 
 | Person | Role | Focus |
 | --- | --- | --- |
-| **Emmanuel** | Workflow management | Repo architecture, issues, branch names, PR process |
+| **Emmanuel** | Workflow management | Repo architecture, issues, branch names, PR process. Merges feature PRs into `develop` |
 | **Yash** | Operations | Meeting dates, follow-ups, keeping people unblocked |
 | **Monique** | Design coordination | Figma, assets, visual questions |
-| **Kofi** | Team lead | Syncs `develop` into `main` when ready for release |
+| **Kofi** | Team lead | Merges final `develop` into `main` when ready for release |
 
 Anyone can claim open issues. Creating the branch on GitHub is how you claim work (details below).
 
@@ -54,9 +54,11 @@ Creating the branch **on GitHub** (not only on your laptop) is the public signal
 
 ### `develop` vs `main`
 
-- **`develop`:** where feature PRs merge while we build.
+- **`develop`:** where feature PRs land while we build.
 - **`main`:** cleaner line for what we deploy and submit.
-- Team merges PRs into `develop`. **Kofi** syncs `develop` into `main` when it is ready.
+- Open a PR into `develop`. Do not merge it yourself.
+- **Emmanuel** merges feature PRs into `develop`.
+- **Kofi** merges final `develop` into `main` when the team is ready for release.
 
 ### Commented HTML and CSS
 
@@ -127,11 +129,13 @@ PR checklist to include:
 - [ ] No unrelated files
 - [ ] Screenshots: desktop + mobile
 
-### 5. Merge and release
+### 5. Who merges what
 
-Merge the PR into `develop` once it looks good.
+Do not merge your own PR.
 
-Kofi syncs `develop` into `main` when the team is ready for a release snapshot. Do not push feature work straight to `main`.
+- **Emmanuel** merges feature PRs into `develop`.
+- **Kofi** merges final `develop` into `main` for release.
+- Do not push feature work straight to `main`.
 
 ## Project structure
 
