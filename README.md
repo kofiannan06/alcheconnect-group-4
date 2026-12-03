@@ -4,7 +4,7 @@ Interactive Student Services Portal for the Front-End Web Development summative 
 
 Students can browse fictional campus activities, filter opportunities, register interest, and keep a shortlist. The site is **static HTML, CSS, and JavaScript only**. No backend, database, login, or real booking.
 
-**Design file (Monique):** [Group 4 Figma](https://www.figma.com/design/4JdHWqCGbNMMKhqr67K6yX/Untitled?t=lSwUxFQP1ryyKdV6-1)
+**Design file (Monique):** [Group 4 Figma](https://www.figma.com/design/5v73j3e5qMybVsRP1znXui/Untitled?node-id=0-1&t=Y9ra7msEEpEUGnqn-1)
 
 **Planning docs:** see the [`docs/`](docs/) folder for the assessment brief, architecture board, and handbook.
 
