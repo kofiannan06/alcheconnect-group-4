@@ -1,5 +1,884 @@
-/*
-  My Activities page styles.
-  Match Figma. Layout and visuals only for now.
-  Keep styles for this page here so other pages can move in parallel.
-*/
+/* ==========================================================================
+   My Activities Page Styles — ALCHEConnect
+   Flexbox layout + Figma shared color variables (Desktop, Mobile & Empty).
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Design Tokens (Matches Figma Local Variables: ALCHEConnect · Colors)
+   -------------------------------------------------------------------------- */
+:root {
+  /* Brand colors */
+  --brand-primary: #176b50;
+  --brand-dark: #103f32;
+  --brand-soft: #e8f2ec;
+
+  /* Surfaces & borders */
+  --background-page: #f8f9f6;
+  --surface-card: #ffffff;
+  --border-subtle: #dee5df;
+
+  /* Typography colors */
+  --text-primary: #182e26;
+  --text-secondary: #596a62;
+  --text-warm: #88541b;
+
+  /* Accent colors */
+  --accent-lime: #d9eeab;
+  --accent-warm: #fff0da;
+
+  /* Typography */
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, sans-serif;
+
+  /* Layout & spacing */
+  --page-max-width: 1440px;
+  --page-gutter-desktop: 64px;
+  --page-gutter-mobile: 24px;
+
+  /* Radii */
+  --radius-sm: 7px;
+  --radius-md: 8px;
+  --radius-btn: 9px;
+  --radius-lg: 12px;
+  --radius-card: 13px;
+
+  /* Transitions */
+  --transition-fast: 160ms ease;
+}
+
+/* --------------------------------------------------------------------------
+   2. Base Reset & Accessibility Utilities
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background-color: var(--background-page);
+  color: var(--text-primary);
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 2px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.skip-link {
+  position: absolute;
+  top: -48px;
+  left: 16px;
+  z-index: 100;
+  padding: 10px 14px;
+  background-color: var(--brand-primary);
+  color: var(--surface-card);
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  font-weight: 600;
+  transition: top var(--transition-fast);
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+/* --------------------------------------------------------------------------
+   3. Page Shell & Shared Section Containers (Flexbox)
+   -------------------------------------------------------------------------- */
+.page-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.page-main {
+  display: flex;
+  flex-direction: column;
+  flex: 1 0 auto;
+}
+
+.section-inner {
+  width: 100%;
+  max-width: var(--page-max-width);
+  margin: 0 auto;
+}
+
+/* --------------------------------------------------------------------------
+   4. Top Navigation Bar
+   -------------------------------------------------------------------------- */
+.site-header {
+  width: 100%;
+  background-color: var(--surface-card);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  width: 100%;
+  max-width: var(--page-max-width);
+  margin: 0 auto;
+  padding: 22px var(--page-gutter-desktop);
+}
+
+.brand-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.brand-symbol {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  border-radius: var(--radius-md);
+  background-color: var(--brand-primary);
+  flex-shrink: 0;
+}
+
+.brand-name {
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.primary-nav {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  flex: 1 0 0;
+  min-width: 0;
+}
+
+.nav-link {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  transition: color var(--transition-fast);
+}
+
+.nav-link:hover {
+  color: var(--brand-primary);
+}
+
+.nav-link--active {
+  font-weight: 600;
+  color: var(--brand-primary);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  flex-shrink: 0;
+}
+
+.icon-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+}
+
+.icon-btn:hover {
+  background-color: var(--brand-soft);
+}
+
+.account-btn {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px;
+  border-radius: var(--radius-btn);
+  background-color: var(--surface-card);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--text-primary);
+  white-space: nowrap;
+  transition: background-color var(--transition-fast);
+}
+
+.account-btn:hover {
+  background-color: var(--brand-soft);
+}
+
+.mobile-menu-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  cursor: pointer;
+}
+
+/* --------------------------------------------------------------------------
+   5. Page Heading & Primary CTA
+   -------------------------------------------------------------------------- */
+.page-heading-section {
+  width: 100%;
+}
+
+.heading-inner {
+  padding: 44px var(--page-gutter-desktop) 36px;
+}
+
+.page-heading-row {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  width: 100%;
+}
+
+.page-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  flex: 1 0 0;
+  min-width: 0;
+}
+
+.page-title {
+  font-size: 48px;
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -1.92px;
+  color: var(--text-primary);
+}
+
+.page-subtitle {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.explore-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 12px 18px;
+  border-radius: var(--radius-btn);
+  background-color: var(--brand-primary);
+  color: var(--surface-card);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.45;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color var(--transition-fast);
+}
+
+.explore-cta:hover {
+  background-color: var(--brand-dark);
+}
+
+/* --------------------------------------------------------------------------
+   6. Shortlist Section & Saved Activity Cards (Flexbox)
+   -------------------------------------------------------------------------- */
+.shortlist-section {
+  display: flex;
+  flex-direction: column;
+  flex: 1 0 auto;
+  width: 100%;
+}
+
+.shortlist-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  flex: 1 0 auto;
+  min-height: 645px;
+  padding: 0 var(--page-gutter-desktop) 48px;
+}
+
+.shortlist-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.shortlist-title {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.shortlist-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px 10px;
+  border-radius: var(--radius-sm);
+  background-color: var(--brand-soft);
+  color: var(--brand-primary);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.saved-list {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+  width: 100%;
+}
+
+.saved-card {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  width: 100%;
+  background-color: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  transition: border-color var(--transition-fast);
+}
+
+.saved-card:hover {
+  border-color: var(--brand-primary);
+}
+
+.saved-card__media {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  width: 300px;
+  align-self: stretch;
+  padding: 12px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.saved-card__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.card-badge {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 9px;
+  border-radius: var(--radius-md);
+  background-color: var(--surface-card);
+  color: var(--brand-primary);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.45;
+  white-space: nowrap;
+}
+
+.card-badge--warm {
+  background-color: var(--accent-warm);
+  color: var(--text-warm);
+}
+
+.saved-card__body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  flex: 1 0 0;
+  min-width: 0;
+  padding: 24px 28px;
+}
+
+.saved-card__category {
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--brand-primary);
+}
+
+.saved-card__heading-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  width: 100%;
+}
+
+.saved-card__title {
+  min-height: 52px;
+  width: 100%;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--text-primary);
+}
+
+.saved-card__title a:hover {
+  color: var(--brand-primary);
+}
+
+.saved-card__organizer {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.saved-card__description {
+  min-height: 52px;
+  width: 100%;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.saved-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 24px;
+  width: 100%;
+}
+
+.saved-card__meta-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.saved-card__actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding-top: 8px;
+}
+
+.saved-card__price {
+  flex: 1 0 0;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--brand-primary);
+}
+
+.remove-btn {
+  padding: 12px;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--text-secondary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color var(--transition-fast);
+}
+
+.remove-btn:hover {
+  color: var(--text-primary);
+}
+
+.details-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  border-radius: var(--radius-md);
+  background-color: var(--brand-soft);
+  color: var(--brand-primary);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.45;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color var(--transition-fast);
+}
+
+.details-cta:hover {
+  background-color: var(--border-subtle);
+}
+
+/* Continue exploring footer row */
+.continue-exploring {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding-top: 8px;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.continue-exploring__text {
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+
+.continue-exploring__link {
+  font-weight: 600;
+  color: var(--brand-primary);
+  white-space: nowrap;
+}
+
+.continue-exploring__link:hover {
+  text-decoration: underline;
+}
+
+/* --------------------------------------------------------------------------
+   7. Empty Shortlist State (Matches Figma Empty · Desktop & Mobile)
+   -------------------------------------------------------------------------- */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1 0 auto;
+  width: 100%;
+  min-height: 481px;
+  padding: 32px 0;
+}
+
+.empty-state__card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  max-width: 460px;
+  text-align: center;
+}
+
+.empty-state__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  border-radius: var(--radius-lg);
+  background-color: var(--brand-soft);
+}
+
+.empty-state__title {
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--text-primary);
+}
+
+.empty-state__description {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+/* --------------------------------------------------------------------------
+   8. Footer
+   -------------------------------------------------------------------------- */
+.site-footer {
+  width: 100%;
+  background-color: var(--brand-soft);
+}
+
+.footer-inner {
+  display: flex;
+  align-items: flex-start;
+  gap: 30px;
+  width: 100%;
+  max-width: var(--page-max-width);
+  min-height: 100px;
+  margin: 0 auto;
+  padding: 26px var(--page-gutter-desktop);
+}
+
+.footer-mobile-nav {
+  display: none;
+  align-items: center;
+  gap: 24px;
+}
+
+.footer-mobile-link {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.footer-mobile-link--muted {
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.footer-mobile-link--active {
+  font-weight: 500;
+  color: var(--brand-primary);
+}
+
+.footer-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  flex: 1 0 0;
+  min-width: 0;
+}
+
+.footer-brand__name {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--text-primary);
+}
+
+.footer-brand__tagline {
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.footer-desktop-links {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  flex-shrink: 0;
+}
+
+.footer-link {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--brand-primary);
+  white-space: nowrap;
+}
+
+.footer-link:hover {
+  text-decoration: underline;
+}
+
+.footer-copy {
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   9. Responsive Breakpoints (Tablet & Mobile — Matches Figma Mobile Frames)
+   -------------------------------------------------------------------------- */
+@media (max-width: 1180px) {
+  .header-inner {
+    padding: 22px 32px;
+    gap: 24px;
+  }
+
+  .heading-inner {
+    padding: 36px 32px 28px;
+  }
+
+  .shortlist-inner {
+    padding: 0 32px 40px;
+  }
+
+  .footer-inner {
+    padding: 26px 32px;
+  }
+}
+
+@media (max-width: 768px) {
+  .saved-card {
+    flex-direction: column;
+  }
+
+  .saved-card__media {
+    width: 100%;
+    height: 200px;
+    align-self: auto;
+  }
+
+  .saved-card__body {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 640px) {
+  /* Mobile Navigation */
+  .header-inner {
+    justify-content: space-between;
+    gap: 16px;
+    padding: 22px var(--page-gutter-mobile);
+  }
+
+  .brand-name {
+    font-size: 17px;
+  }
+
+  .primary-nav,
+  .header-actions {
+    display: none;
+  }
+
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
+
+  /* Mobile Page Heading */
+  .heading-inner {
+    padding: 30px var(--page-gutter-mobile) 28px;
+  }
+
+  .page-heading-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .page-title {
+    font-size: 34px;
+    letter-spacing: -1.36px;
+  }
+
+  .page-subtitle {
+    font-size: 14px;
+  }
+
+  /* Mobile Shortlist */
+  .shortlist-inner {
+    gap: 20px;
+    min-height: 450px;
+    padding: 0 var(--page-gutter-mobile) 32px;
+  }
+
+  .shortlist-title {
+    font-size: 21px;
+  }
+
+  .saved-list {
+    gap: 20px;
+  }
+
+  .saved-card__media {
+    height: 180px;
+  }
+
+  .saved-card__title {
+    font-size: 20px;
+  }
+
+  .saved-card__meta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .saved-card__actions {
+    gap: 6px;
+  }
+
+  .remove-btn {
+    padding: 12px 8px;
+  }
+
+  /* Mobile Empty State */
+  .empty-state {
+    min-height: 415px;
+  }
+
+  .empty-state__title {
+    font-size: 24px;
+  }
+
+  .empty-state__description {
+    font-size: 14px;
+  }
+
+  /* Mobile Footer */
+  .footer-inner {
+    flex-direction: column;
+    gap: 15px;
+    min-height: auto;
+    padding: 26px var(--page-gutter-mobile);
+  }
+
+  .footer-mobile-nav {
+    display: flex;
+  }
+
+  .footer-desktop-links {
+    display: none;
+  }
+}
