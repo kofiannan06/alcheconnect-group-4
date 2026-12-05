@@ -1,5 +1,1100 @@
-/*
-  Register interest page styles.
-  Match Figma. Layout and visuals only for now.
-  Keep styles for this page here so other pages can move in parallel.
-*/
+/* ==========================================================================
+   Register Interest Page Styles — ALCHEConnect
+   Flexbox layout + Figma shared color variables (Default, Error & Success).
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Design Tokens (Matches Figma Local Variables: ALCHEConnect · Colors)
+   -------------------------------------------------------------------------- */
+:root {
+  /* Brand colors */
+  --brand-primary: #176b50;
+  --brand-dark: #103f32;
+  --brand-soft: #e8f2ec;
+
+  /* Surfaces & borders */
+  --background-page: #f8f9f6;
+  --surface-card: #ffffff;
+  --border-subtle: #dee5df;
+
+  /* Typography & status colors */
+  --text-primary: #182e26;
+  --text-secondary: #596a62;
+  --status-error: #a3261f;
+
+  /* Accent colors */
+  --accent-lime: #d9eeab;
+
+  /* Typography */
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, sans-serif;
+
+  /* Layout & spacing */
+  --page-max-width: 1440px;
+  --page-gutter-desktop: 64px;
+  --page-gutter-mobile: 24px;
+
+  /* Radii */
+  --radius-xs: 6px;
+  --radius-md: 8px;
+  --radius-btn: 9px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+
+  /* Transitions */
+  --transition-fast: 160ms ease;
+}
+
+/* --------------------------------------------------------------------------
+   2. Base Reset & Accessibility Utilities
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background-color: var(--background-page);
+  color: var(--text-primary);
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p,
+dl,
+dd {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 2px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.skip-link {
+  position: absolute;
+  top: -48px;
+  left: 16px;
+  z-index: 100;
+  padding: 10px 14px;
+  background-color: var(--brand-primary);
+  color: var(--surface-card);
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  font-weight: 600;
+  transition: top var(--transition-fast);
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+/* --------------------------------------------------------------------------
+   3. Page Shell & Shared Section Containers (Flexbox)
+   -------------------------------------------------------------------------- */
+.page-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.page-main {
+  display: flex;
+  flex-direction: column;
+  flex: 1 0 auto;
+}
+
+.section-inner {
+  width: 100%;
+  max-width: var(--page-max-width);
+  margin: 0 auto;
+}
+
+/* --------------------------------------------------------------------------
+   4. Top Navigation Bar
+   -------------------------------------------------------------------------- */
+.site-header {
+  width: 100%;
+  background-color: var(--surface-card);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  width: 100%;
+  max-width: var(--page-max-width);
+  margin: 0 auto;
+  padding: 22px var(--page-gutter-desktop);
+}
+
+.brand-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.brand-symbol {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  border-radius: var(--radius-md);
+  background-color: var(--brand-primary);
+  flex-shrink: 0;
+}
+
+.brand-name {
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.primary-nav {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  flex: 1 0 0;
+  min-width: 0;
+}
+
+.nav-link {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  transition: color var(--transition-fast);
+}
+
+.nav-link:hover {
+  color: var(--brand-primary);
+}
+
+.nav-link--active {
+  font-weight: 600;
+  color: var(--brand-primary);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  flex-shrink: 0;
+}
+
+.icon-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+}
+
+.icon-btn:hover {
+  background-color: var(--brand-soft);
+}
+
+.account-btn {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px;
+  border-radius: var(--radius-btn);
+  background-color: var(--surface-card);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--text-primary);
+  white-space: nowrap;
+  transition: background-color var(--transition-fast);
+}
+
+.account-btn:hover {
+  background-color: var(--brand-soft);
+}
+
+.mobile-menu-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  cursor: pointer;
+}
+
+/* --------------------------------------------------------------------------
+   5. Register Page Heading & Layout
+   -------------------------------------------------------------------------- */
+.register-section {
+  width: 100%;
+  flex: 1 0 auto;
+}
+
+.register-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 32px;
+  padding: 40px var(--page-gutter-desktop) 64px;
+}
+
+.page-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  width: 100%;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--brand-primary);
+  white-space: nowrap;
+  transition: color var(--transition-fast);
+}
+
+.back-link:hover {
+  color: var(--brand-dark);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.back-link__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.back-link__icon img {
+  transform: rotate(180deg);
+}
+
+.page-title {
+  font-size: 48px;
+  font-weight: 600;
+  line-height: 1.12;
+  color: var(--text-primary);
+}
+
+.page-subtitle {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.registration-layout {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 64px;
+  width: 100%;
+}
+
+/* --------------------------------------------------------------------------
+   6. Activity Summary Card (Left Column)
+   -------------------------------------------------------------------------- */
+.activity-summary {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 460px;
+  flex-shrink: 0;
+  background-color: var(--surface-card);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.activity-summary__media {
+  width: 100%;
+  height: 250px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.activity-summary__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.activity-summary__body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  width: 100%;
+  padding: 24px;
+}
+
+.activity-summary__category {
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--brand-primary);
+}
+
+.activity-summary__identity {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  width: 100%;
+}
+
+.activity-summary__title {
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--text-primary);
+}
+
+.activity-summary__organizer {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.activity-summary__description {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.event-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  width: 100%;
+}
+
+.event-info__row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+}
+
+.event-info__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.event-info__text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  flex: 1 0 0;
+  min-width: 0;
+}
+
+.event-info__text dt {
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.event-info__text dd {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--text-primary);
+}
+
+.welcoming-note {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: var(--radius-xs);
+  background-color: var(--brand-soft);
+}
+
+.welcoming-note__title {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--brand-primary);
+}
+
+.welcoming-note__sub {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+/* --------------------------------------------------------------------------
+   7. Registration Form & Pure CSS Validation States (Right Column)
+   -------------------------------------------------------------------------- */
+.register-panel {
+  display: flex;
+  flex-direction: column;
+  flex: 1 0 0;
+  min-width: 0;
+}
+
+.register-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  width: 100%;
+  padding: 32px;
+  background-color: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+}
+
+.form-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  width: 100%;
+}
+
+.form-intro__title {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--text-primary);
+}
+
+.form-intro__subtitle {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.form-intro__required {
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.form-intro__error {
+  display: none;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--status-error);
+}
+
+.form-fields {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  width: 100%;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+  width: 100%;
+}
+
+.field-label {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--text-primary);
+}
+
+.input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.form-input {
+  width: 100%;
+  height: 52px;
+  padding: 0 42px 0 14px;
+  background-color: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xs);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--text-primary);
+  transition: border-color var(--transition-fast);
+}
+
+.form-input::placeholder {
+  color: var(--text-secondary);
+}
+
+.form-input:focus {
+  border-color: var(--brand-primary);
+}
+
+.input-error-icon {
+  position: absolute;
+  right: 14px;
+  display: none;
+  pointer-events: none;
+}
+
+.field-hint {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.field-error {
+  display: none;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--status-error);
+}
+
+/* CSS-only validation feedback via :user-invalid (and .is-invalid / .has-errors for JS) */
+.form-field:has(.form-input:user-invalid) .form-input,
+.form-field.is-invalid .form-input {
+  border: 1.5px solid var(--status-error);
+}
+
+.form-field:has(.form-input:user-invalid) .form-input:focus-visible,
+.form-field.is-invalid .form-input:focus-visible {
+  outline-color: var(--status-error);
+}
+
+.form-field:has(.form-input:user-invalid) .input-error-icon,
+.form-field.is-invalid .input-error-icon {
+  display: block;
+}
+
+.form-field:has(.form-input:user-invalid) .field-hint,
+.form-field.is-invalid .field-hint {
+  display: none;
+}
+
+.form-field:has(.form-input:user-invalid) .field-error,
+.form-field.is-invalid .field-error {
+  display: block;
+}
+
+.register-form:has(.form-input:user-invalid) .form-intro__required,
+.register-form.has-errors .form-intro__required {
+  display: none;
+}
+
+.register-form:has(.form-input:user-invalid) .form-intro__error,
+.register-form.has-errors .form-intro__error {
+  display: block;
+}
+
+.form-divider {
+  width: 100%;
+  height: 1px;
+  margin: 0;
+  border: 0;
+  background-color: var(--border-subtle);
+}
+
+.form-submit-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+}
+
+.primary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 48px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: var(--radius-md);
+  background-color: var(--brand-primary);
+  color: var(--surface-card);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.45;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+}
+
+.primary-btn:hover {
+  background-color: var(--brand-dark);
+}
+
+.local-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  width: 100%;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.local-notice img {
+  flex-shrink: 0;
+}
+
+.local-notice--lg {
+  gap: 10px;
+  font-size: 13px;
+}
+
+/* --------------------------------------------------------------------------
+   8. Local Confirmation / Success State (Matches Figma Success Frames)
+   -------------------------------------------------------------------------- */
+.confirmation-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  border-radius: var(--radius-xl);
+  background-color: var(--brand-soft);
+}
+
+.confirmation-heading-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+}
+
+.confirmation-kicker {
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--brand-primary);
+}
+
+.confirmation-title {
+  display: flex;
+  flex-direction: column;
+  font-size: 36px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--text-primary);
+}
+
+.confirmation-message {
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.submitted-details {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  width: 100%;
+  padding: 20px;
+  border-radius: var(--radius-md);
+  background-color: var(--background-page);
+}
+
+.submitted-details__item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  width: 100%;
+}
+
+.submitted-details__item dt {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.submitted-details__item dd {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--text-primary);
+}
+
+/* --------------------------------------------------------------------------
+   9. Footer
+   -------------------------------------------------------------------------- */
+.site-footer {
+  width: 100%;
+  background-color: var(--brand-dark);
+}
+
+.site-footer a:focus-visible {
+  outline-color: var(--accent-lime);
+}
+
+.footer-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  width: 100%;
+  max-width: var(--page-max-width);
+  margin: 0 auto;
+  padding: 40px var(--page-gutter-desktop) 24px;
+}
+
+.footer-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 64px;
+  width: 100%;
+}
+
+.footer-brand {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  flex: 1 0 0;
+  min-width: 0;
+}
+
+.footer-brand__symbol {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 31px;
+  height: 31px;
+  padding: 6px;
+  border-radius: var(--radius-md);
+  background-color: var(--brand-primary);
+  flex-shrink: 0;
+}
+
+.footer-brand__text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  flex: 1 0 0;
+  min-width: 0;
+}
+
+.footer-brand__name {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--surface-card);
+}
+
+.footer-brand__tagline {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--brand-soft);
+}
+
+.footer-nav-columns {
+  display: flex;
+  align-items: flex-start;
+  gap: 64px;
+  flex-shrink: 0;
+}
+
+.footer-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.footer-col--explore {
+  width: 256px;
+}
+
+.footer-col--help {
+  width: 304px;
+}
+
+.footer-col__heading {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--accent-lime);
+}
+
+.footer-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 12px 0;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--brand-soft);
+  white-space: nowrap;
+  transition: color var(--transition-fast);
+}
+
+.footer-link:hover {
+  color: var(--surface-card);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.footer-divider {
+  width: 100%;
+  height: 1px;
+  margin: 0;
+  border: 0;
+  background-color: var(--brand-soft);
+}
+
+.footer-credits {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  width: 100%;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--brand-soft);
+}
+
+/* --------------------------------------------------------------------------
+   10. Responsive Breakpoints (Tablet & Mobile — Matches Figma Mobile Frames)
+   -------------------------------------------------------------------------- */
+@media (max-width: 1180px) {
+  .header-inner {
+    padding: 22px 32px;
+    gap: 24px;
+  }
+
+  .primary-nav {
+    gap: 22px;
+  }
+
+  .header-actions {
+    gap: 20px;
+  }
+
+  .register-inner {
+    padding: 36px 32px 56px;
+  }
+
+  .registration-layout {
+    gap: 36px;
+  }
+
+  .activity-summary {
+    width: 400px;
+  }
+
+  .footer-inner {
+    padding: 40px 32px 24px;
+  }
+
+  .footer-top,
+  .footer-nav-columns {
+    gap: 40px;
+  }
+
+  .footer-col--explore,
+  .footer-col--help {
+    width: auto;
+    min-width: 180px;
+  }
+}
+
+@media (max-width: 992px) {
+  .header-actions {
+    display: none;
+  }
+
+  .primary-nav {
+    justify-content: flex-end;
+    gap: 24px;
+  }
+
+  .registration-layout {
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .activity-summary,
+  .register-panel {
+    width: 100%;
+  }
+}
+
+@media (max-width: 900px) {
+  .footer-top {
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .footer-nav-columns {
+    width: 100%;
+    gap: 24px;
+  }
+
+  .footer-col--explore,
+  .footer-col--help {
+    flex: 1 0 0;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Tablet & Mobile Navigation */
+  .header-inner {
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .brand-name {
+    font-size: 17px;
+  }
+
+  .primary-nav,
+  .header-actions {
+    display: none;
+  }
+
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 640px) {
+  /* Mobile Navigation Padding */
+  .header-inner {
+    padding: 22px var(--page-gutter-mobile);
+  }
+
+  /* Mobile Register Page */
+  .register-inner {
+    gap: 24px;
+    padding: 24px var(--page-gutter-mobile) 40px;
+  }
+
+  .page-title {
+    font-size: 32px;
+  }
+
+  .page-subtitle {
+    font-size: 14px;
+  }
+
+  .activity-summary__media {
+    height: 188px;
+  }
+
+  .activity-summary__title {
+    font-size: 22px;
+  }
+
+  .activity-summary__description,
+  .welcoming-note__sub {
+    display: none;
+  }
+
+  .register-card {
+    padding: 24px 20px;
+  }
+
+  .form-input {
+    font-size: 13px;
+  }
+
+  .confirmation-title {
+    font-size: 28px;
+  }
+
+  .submitted-details__item dd {
+    font-size: 13px;
+  }
+
+  /* Mobile Footer */
+  .footer-inner {
+    padding: 32px var(--page-gutter-mobile) 24px;
+  }
+
+  .footer-credits {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
