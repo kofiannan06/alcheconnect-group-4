@@ -4,13 +4,825 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Explore | ALCHEConnect</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="css/explore.css" />
   </head>
-  <body>
-    <!--
-      Build this page from Figma.
-      HTML and CSS only for now. Keep it accessible and responsive.
-      Use semantic markup and comment your own sections as you go.
-    -->
+  <body id="top">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <div class="page-shell">
+      <!-- ==================== Top Navigation ==================== -->
+      <header class="site-header">
+        <div class="header-inner">
+          <a class="brand-link" href="index.html">
+            <span class="brand-symbol" aria-hidden="true">
+              <img
+                src="assets/images/icons/spark-white.svg"
+                width="19"
+                height="19"
+                alt=""
+              />
+            </span>
+            <span class="brand-name">ALCHEConnect</span>
+          </a>
+
+          <nav class="primary-nav" aria-label="Primary navigation">
+            <a class="nav-link" href="index.html">Home</a>
+            <a class="nav-link nav-link--active" href="explore.html" aria-current="page">Explore</a>
+            <a class="nav-link" href="saved.html">My activities</a>
+            <a class="nav-link" href="about.html">About</a>
+          </nav>
+
+          <div class="header-actions">
+            <button
+              class="icon-btn"
+              type="button"
+              aria-label="Notifications"
+            >
+              <img
+                src="assets/images/icons/bell.svg"
+                width="20"
+                height="20"
+                alt=""
+              />
+            </button>
+
+            <a class="account-btn" href="saved.html">
+              <img
+                src="assets/images/icons/user.svg"
+                width="18"
+                height="18"
+                alt=""
+              />
+              <span>My account</span>
+            </a>
+          </div>
+
+          <button
+            class="mobile-menu-btn"
+            type="button"
+            aria-label="Open navigation menu"
+          >
+            <img
+              src="assets/images/icons/menu.svg"
+              width="20"
+              height="20"
+              alt=""
+            />
+          </button>
+        </div>
+      </header>
+
+      <main id="main-content" class="page-main">
+        <!-- ==================== Discover Header & Search ==================== -->
+        <section class="discover-section" aria-labelledby="discover-heading">
+          <div class="section-inner discover-inner">
+            <h1 id="discover-heading" class="discover-title">
+              Find your next “that’s my thing.”
+            </h1>
+
+            <p class="discover-subtitle">
+              Meet your people. Try something new. Make campus life yours.
+            </p>
+
+            <form class="search-form" role="search" action="explore.html" method="get">
+              <img
+                class="search-icon"
+                src="assets/images/icons/search.svg"
+                width="20"
+                height="20"
+                alt=""
+              />
+              <label class="sr-only" for="activity-search">
+                Search activities, clubs, skills or interests
+              </label>
+              <input
+                id="activity-search"
+                class="search-input"
+                type="search"
+                name="q"
+                placeholder="Search activities, clubs, skills or interests…"
+              />
+              <button class="search-submit" type="submit">
+                <span class="search-submit__desktop">Find my thing</span>
+                <span class="search-submit__mobile">Go</span>
+              </button>
+            </form>
+
+            <div class="popular-searches" aria-label="Popular searches">
+              <span class="popular-searches__label">A little inspiration:</span>
+              <a class="popular-searches__link" href="#activity-results">Creative workshops ↗</a>
+              <a class="popular-searches__link" href="#activity-results">Volunteering ↗</a>
+              <a class="popular-searches__link" href="#activity-results">No experience needed ↗</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== Featured Opportunity Banner ==================== -->
+        <section class="featured-section" aria-labelledby="featured-heading">
+          <div class="section-inner featured-inner">
+            <article class="featured-card">
+              <div class="featured-story">
+                <p class="featured-kicker">
+                  <img
+                    src="assets/images/icons/spark-lime.svg"
+                    width="16"
+                    height="16"
+                    alt=""
+                  />
+                  <span>THE CAMPUS EDIT &nbsp;/&nbsp; FEATURED THIS WEEK</span>
+                </p>
+
+                <h2 id="featured-heading" class="featured-title">
+                  <span>A little curiosity.</span>
+                  <span>A whole new circle.</span>
+                </h2>
+
+                <p class="featured-description">
+                  Campus After Hours brings music, makers and good company together. Your Friday plans, sorted.
+                </p>
+
+                <p class="featured-meta">
+                  <img
+                    src="assets/images/icons/clock.svg"
+                    width="16"
+                    height="16"
+                    alt=""
+                  />
+                  <span>Fri, 12 Mar &nbsp;·&nbsp; 5–9 PM &nbsp;·&nbsp; The Courtyard</span>
+                </p>
+
+                <div class="featured-actions">
+                  <a class="featured-cta" href="activity.html">
+                    <img
+                      src="assets/images/icons/arrow-dark.svg"
+                      width="18"
+                      height="18"
+                      alt=""
+                    />
+                    <span>Explore the event</span>
+                  </a>
+                  <span class="featured-price">Free entry</span>
+                </div>
+              </div>
+
+              <div class="featured-media">
+                <img
+                  src="assets/images/explore/campus-after-hours.jpg"
+                  alt="Students relaxing and chatting together on the campus lawn under string lights at Campus After Hours"
+                />
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ==================== Opportunity Browser ==================== -->
+        <section class="browser-section" aria-labelledby="browser-heading">
+          <div class="section-inner browser-inner">
+            <!-- Section heading -->
+            <div class="browser-heading-row">
+              <h2 id="browser-heading" class="browser-title">Find your people</h2>
+              <p class="browser-tagline">Small steps. Great stories.</p>
+            </div>
+
+            <!-- Discovery tabs -->
+            <div class="discovery-tabs" role="tablist" aria-label="Discovery views">
+              <button
+                class="tab-btn tab-btn--active"
+                type="button"
+                role="tab"
+                aria-selected="true"
+              >
+                All activities
+              </button>
+              <button
+                class="tab-btn"
+                type="button"
+                role="tab"
+                aria-selected="false"
+              >
+                For you
+              </button>
+              <button
+                class="tab-btn"
+                type="button"
+                role="tab"
+                aria-selected="false"
+              >
+                Closing soon
+              </button>
+            </div>
+
+            <!-- Two-column Flexbox browse layout (Sidebar + Activity results) -->
+            <div class="browse-layout">
+              <!-- Desktop Filter Sidebar -->
+              <aside class="filter-sidebar" aria-label="Activity filters">
+                <form class="filter-form">
+                  <div class="filter-header">
+                    <img
+                      src="assets/images/icons/filter.svg"
+                      width="18"
+                      height="18"
+                      alt=""
+                    />
+                    <h3 class="filter-heading">Filters</h3>
+                    <button class="filter-reset" type="reset">Reset</button>
+                  </div>
+
+                  <fieldset class="filter-group">
+                    <legend class="filter-legend">Category</legend>
+                    <label class="filter-option">
+                      <input type="checkbox" name="category" value="arts-culture" />
+                      <span>Arts &amp; culture</span>
+                    </label>
+                    <label class="filter-option">
+                      <input type="checkbox" name="category" value="community" />
+                      <span>Community</span>
+                    </label>
+                    <label class="filter-option">
+                      <input type="checkbox" name="category" value="technology" />
+                      <span>Technology</span>
+                    </label>
+                    <label class="filter-option">
+                      <input type="checkbox" name="category" value="sports-wellbeing" />
+                      <span>Sports &amp; wellbeing</span>
+                    </label>
+                  </fieldset>
+
+                  <fieldset class="filter-group">
+                    <legend class="filter-legend">Commitment</legend>
+                    <label class="filter-option">
+                      <input type="checkbox" name="commitment" value="one-off" />
+                      <span>One-off event</span>
+                    </label>
+                    <label class="filter-option">
+                      <input type="checkbox" name="commitment" value="weekly" />
+                      <span>Weekly activity</span>
+                    </label>
+                  </fieldset>
+
+                  <fieldset class="filter-group">
+                    <legend class="filter-legend">Cost</legend>
+                    <label class="filter-option">
+                      <input type="checkbox" name="cost" value="free" />
+                      <span>Free activities</span>
+                    </label>
+                  </fieldset>
+
+                  <fieldset class="filter-group">
+                    <legend class="filter-legend">Experience</legend>
+                    <label class="filter-option">
+                      <input type="checkbox" name="experience" value="beginner" />
+                      <span>Open to beginners</span>
+                    </label>
+                  </fieldset>
+
+                  <div class="shortlist-tip">
+                    <img
+                      src="assets/images/icons/bookmark-brand.svg"
+                      width="18"
+                      height="18"
+                      alt=""
+                    />
+                    <p class="shortlist-tip__title">
+                      <span>A little list.</span>
+                      <span>Big possibilities.</span>
+                    </p>
+                    <p class="shortlist-tip__body">
+                      Save a few favourites. Your next adventure can wait here.
+                    </p>
+                  </div>
+                </form>
+              </aside>
+
+              <!-- Activity Results Column -->
+              <div id="activity-results" class="activity-results">
+                <div class="results-toolbar">
+                  <p class="results-count">6 activities to make your own</p>
+
+                  <div class="browse-controls">
+                    <button class="mobile-filter-btn" type="button">
+                      <span>Filters</span>
+                      <img
+                        src="assets/images/icons/filter-mobile.svg"
+                        width="18"
+                        height="18"
+                        alt=""
+                      />
+                    </button>
+
+                    <div class="sort-control">
+                      <label class="sr-only" for="sort-activities">Sort activities</label>
+                      <select id="sort-activities" class="sort-select" name="sort">
+                        <option value="recommended" selected>Sort: Recommended</option>
+                        <option value="closing-soon">Sort: Closing soon</option>
+                        <option value="soonest">Sort: Soonest date</option>
+                        <option value="a-z">Sort: A–Z</option>
+                      </select>
+                      <img
+                        class="sort-chevron"
+                        src="assets/images/icons/chevron-down.svg"
+                        width="18"
+                        height="18"
+                        alt=""
+                        aria-hidden="true"
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Flexbox Activity Card Grid -->
+                <div class="activity-grid">
+                  <!-- Card 1: Pottery, Pause & Play -->
+                  <article class="activity-card">
+                    <div class="card-media">
+                      <img
+                        class="card-image"
+                        src="assets/images/explore/pottery-pause-play.jpg"
+                        alt="Students shaping clay bowls on pottery wheels in an art studio"
+                      />
+                      <span class="card-badge card-badge--warm">Closes 8 Mar</span>
+                      <button
+                        class="shortlist-btn"
+                        type="button"
+                        aria-pressed="true"
+                        aria-label="Pottery, Pause & Play saved to shortlist"
+                      >
+                        <img
+                          src="assets/images/icons/check.svg"
+                          width="17"
+                          height="17"
+                          alt=""
+                        />
+                      </button>
+                    </div>
+
+                    <div class="card-body">
+                      <p class="card-category">ARTS &amp; CULTURE</p>
+                      <h3 class="card-title">
+                        <a href="activity.html">Pottery, Pause &amp; Play</a>
+                      </h3>
+                      <p class="card-organizer">by Clay Collective</p>
+                      <p class="card-description">
+                        Shape something with your hands. Unwind with your people.
+                      </p>
+
+                      <ul class="card-meta">
+                        <li class="card-meta__item">
+                          <img
+                            src="assets/images/icons/calendar.svg"
+                            width="14"
+                            height="14"
+                            alt=""
+                          />
+                          <span>10 Mar · 4–6 PM</span>
+                        </li>
+                        <li class="card-meta__item">
+                          <img
+                            src="assets/images/icons/pin.svg"
+                            width="14"
+                            height="14"
+                            alt=""
+                          />
+                          <span>Arts Studio 2</span>
+                        </li>
+                      </ul>
+
+                      <div class="card-footer">
+                        <span class="card-price">Free</span>
+                        <a class="card-cta" href="register.html">
+                          <span>Register interest</span>
+                          <img
+                            src="assets/images/icons/arrow-brand.svg"
+                            width="14"
+                            height="14"
+                            alt=""
+                          />
+                        </a>
+                      </div>
+                    </div>
+                  </article>
+
+                  <!-- Card 2: The Good Neighbour Project -->
+                  <article class="activity-card">
+                    <div class="card-media">
+                      <img
+                        class="card-image"
+                        src="assets/images/explore/good-neighbour-project.jpg"
+                        alt="Student volunteers packing fresh produce boxes at a community food drive"
+                      />
+                      <span class="card-badge">Beginner friendly</span>
+                      <button
+                        class="shortlist-btn"
+                        type="button"
+                        aria-pressed="false"
+                        aria-label="Save The Good Neighbour Project to shortlist"
+                      >
+                        <img
+                          src="assets/images/icons/bookmark.svg"
+                          width="17"
+                          height="17"
+                          alt=""
+                        />
+                      </button>
+                    </div>
+
+                    <div class="card-body">
+                      <p class="card-category">COMMUNITY</p>
+                      <h3 class="card-title">
+                        <a href="activity.html">The Good Neighbour Project</a>
+                      </h3>
+                      <p class="card-organizer">by Campus Kindness</p>
+                      <p class="card-description">
+                        A little time, a real difference. Join our community food drive.
+                      </p>
+
+                      <ul class="card-meta">
+                        <li class="card-meta__item">
+                          <img
+                            src="assets/images/icons/calendar.svg"
+                            width="14"
+                            height="14"
+                            alt=""
+                          />
+                          <span>13 Mar · 9 AM–12 PM</span>
+                        </li>
+                        <li class="card-meta__item">
+                          <img
+                            src="assets/images/icons/pin.svg"
+                            width="14"
+                            height="14"
+                            alt=""
+                          />
+                          <span>Student Union</span>
+                        </li>
+                      </ul>
+
+                      <div class="card-footer">
+                        <span class="card-price">Free</span>
+                        <a class="card-cta" href="register.html">
+                          <span>Register interest</span>
+                          <img
+                            src="assets/images/icons/arrow-brand.svg"
+                            width="14"
+                            height="14"
+                            alt=""
+                          />
+                        </a>
+                      </div>
+                    </div>
+                  </article>
+
+                  <!-- Card 3: Build for Better Hackathon -->
+                  <article class="activity-card">
+                    <div class="card-media">
+                      <img
+                        class="card-image"
+                        src="assets/images/explore/build-for-better-hackathon.jpg"
+                        alt="Students collaborating around laptops and sticky notes during a hackathon"
+                      />
+                      <span class="card-badge">Recommended</span>
+                      <button
+                        class="shortlist-btn"
+                        type="button"
+                        aria-pressed="false"
+                        aria-label="Save Build for Better Hackathon to shortlist"
+                      >
+                        <img
+                          src="assets/images/icons/bookmark.svg"
+                          width="17"
+                          height="17"
+                          alt=""
+                        />
+                      </button>
+                    </div>
+
+                    <div class="card-body">
+                      <p class="card-category">TECHNOLOGY</p>
+                      <h3 class="card-title">
+                        <a href="activity.html">Build for Better Hackathon</a>
+                      </h3>
+                      <p class="card-organizer">by Future Lab</p>
+                      <p class="card-description">
+                        Big ideas welcome. Coding experience? Totally optional.
+                      </p>
+
+                      <ul class="card-meta">
+                        <li class="card-meta__item">
+                          <img
+                            src="assets/images/icons/calendar.svg"
+                            width="14"
+                            height="14"
+                            alt=""
+                          />
+                          <span>20 Mar · 10 AM–6 PM</span>
+                        </li>
+                        <li class="card-meta__item">
+                          <img
+                            src="assets/images/icons/pin.svg"
+                            width="14"
+                            height="14"
+                            alt=""
+                          />
+                          <span>Innovation Hub</span>
+                        </li>
+                      </ul>
+
+                      <div class="card-footer">
+                        <span class="card-price">Free</span>
+                        <a class="card-cta" href="register.html">
+                          <span>Register interest</span>
+                          <img
+                            src="assets/images/icons/arrow-brand.svg"
+                            width="14"
+                            height="14"
+                            alt=""
+                          />
+                        </a>
+                      </div>
+                    </div>
+                  </article>
+
+                  <!-- Card 4: Sunrise Social Run -->
+                  <article class="activity-card">
+                    <div class="card-media">
+                      <img
+                        class="card-image"
+                        src="assets/images/explore/sunrise-social-run.jpg"
+                        alt="Students jogging together along a tree-lined path in morning sunlight"
+                      />
+                      <span class="card-badge">All levels welcome</span>
+                      <button
+                        class="shortlist-btn"
+                        type="button"
+                        aria-pressed="true"
+                        aria-label="Sunrise Social Run saved to shortlist"
+                      >
+                        <img
+                          src="assets/images/icons/check.svg"
+                          width="17"
+                          height="17"
+                          alt=""
+                        />
+                      </button>
+                    </div>
+
+                    <div class="card-body">
+                      <p class="card-category">SPORTS &amp; WELLBEING</p>
+                      <h3 class="card-title">
+                        <a href="activity.html">Sunrise Social Run</a>
+                      </h3>
+                      <p class="card-organizer">by The Movement Club</p>
+                      <p class="card-description">
+                        An easy-paced 3K, fresh air and a well-earned coffee after.
+                      </p>
+
+                      <ul class="card-meta">
+                        <li class="card-meta__item">
+                          <img
+                            src="assets/images/icons/calendar.svg"
+                            width="14"
+                            height="14"
+                            alt=""
+                          />
+                          <span>11 Mar · 7–8 AM</span>
+                        </li>
+                        <li class="card-meta__item">
+                          <img
+                            src="assets/images/icons/pin.svg"
+                            width="14"
+                            height="14"
+                            alt=""
+                          />
+                          <span>North Gate</span>
+                        </li>
+                      </ul>
+
+                      <div class="card-footer">
+                        <span class="card-price">Free</span>
+                        <a class="card-cta" href="register.html">
+                          <span>Register interest</span>
+                          <img
+                            src="assets/images/icons/arrow-brand.svg"
+                            width="14"
+                            height="14"
+                            alt=""
+                          />
+                        </a>
+                      </div>
+                    </div>
+                  </article>
+
+                  <!-- Card 5: Open Mic, Open Minds -->
+                  <article class="activity-card">
+                    <div class="card-media">
+                      <img
+                        class="card-image"
+                        src="assets/images/explore/open-mic-open-minds.jpg"
+                        alt="Student playing acoustic guitar on stage for an intimate campus open mic audience"
+                      />
+                      <span class="card-badge card-badge--warm">Closes 9 Mar</span>
+                      <button
+                        class="shortlist-btn"
+                        type="button"
+                        aria-pressed="false"
+                        aria-label="Save Open Mic, Open Minds to shortlist"
+                      >
+                        <img
+                          src="assets/images/icons/bookmark.svg"
+                          width="17"
+                          height="17"
+                          alt=""
+                        />
+                      </button>
+                    </div>
+
+                    <div class="card-body">
+                      <p class="card-category">ARTS &amp; CULTURE</p>
+                      <h3 class="card-title">
+                        <a href="activity.html">Open Mic, Open Minds</a>
+                      </h3>
+                      <p class="card-organizer">by The Sound Society</p>
+                      <p class="card-description">
+                        Your first stage, or your favourite seat. Come as you are.
+                      </p>
+
+                      <ul class="card-meta">
+                        <li class="card-meta__item">
+                          <img
+                            src="assets/images/icons/calendar.svg"
+                            width="14"
+                            height="14"
+                            alt=""
+                          />
+                          <span>12 Mar · 6–8 PM</span>
+                        </li>
+                        <li class="card-meta__item">
+                          <img
+                            src="assets/images/icons/pin.svg"
+                            width="14"
+                            height="14"
+                            alt=""
+                          />
+                          <span>The Common Room</span>
+                        </li>
+                      </ul>
+
+                      <div class="card-footer">
+                        <span class="card-price">Free</span>
+                        <a class="card-cta" href="register.html">
+                          <span>Register interest</span>
+                          <img
+                            src="assets/images/icons/arrow-brand.svg"
+                            width="14"
+                            height="14"
+                            alt=""
+                          />
+                        </a>
+                      </div>
+                    </div>
+                  </article>
+
+                  <!-- Card 6: Grow Together Saturdays -->
+                  <article class="activity-card">
+                    <div class="card-media">
+                      <img
+                        class="card-image"
+                        src="assets/images/explore/grow-together-saturdays.jpg"
+                        alt="Students planting seedlings in raised wooden beds at the campus garden"
+                      />
+                      <span class="card-badge">Make an impact</span>
+                      <button
+                        class="shortlist-btn"
+                        type="button"
+                        aria-pressed="false"
+                        aria-label="Save Grow Together Saturdays to shortlist"
+                      >
+                        <img
+                          src="assets/images/icons/bookmark.svg"
+                          width="17"
+                          height="17"
+                          alt=""
+                        />
+                      </button>
+                    </div>
+
+                    <div class="card-body">
+                      <p class="card-category">COMMUNITY</p>
+                      <h3 class="card-title">
+                        <a href="activity.html">Grow Together Saturdays</a>
+                      </h3>
+                      <p class="card-organizer">by Green Campus</p>
+                      <p class="card-description">
+                        Plant a little, learn a little. Help our campus garden thrive.
+                      </p>
+
+                      <ul class="card-meta">
+                        <li class="card-meta__item">
+                          <img
+                            src="assets/images/icons/calendar.svg"
+                            width="14"
+                            height="14"
+                            alt=""
+                          />
+                          <span>13 Mar · 10 AM–12 PM</span>
+                        </li>
+                        <li class="card-meta__item">
+                          <img
+                            src="assets/images/icons/pin.svg"
+                            width="14"
+                            height="14"
+                            alt=""
+                          />
+                          <span>Campus Garden</span>
+                        </li>
+                      </ul>
+
+                      <div class="card-footer">
+                        <span class="card-price">Free</span>
+                        <a class="card-cta" href="register.html">
+                          <span>Register interest</span>
+                          <img
+                            src="assets/images/icons/arrow-brand.svg"
+                            width="14"
+                            height="14"
+                            alt=""
+                          />
+                        </a>
+                      </div>
+                    </div>
+                  </article>
+                </div>
+              </div>
+            </div>
+
+            <!-- End-of-results note -->
+            <div class="results-end">
+              <p>You’re all caught up. Curiosity looks good on you.</p>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- ==================== Site Footer ==================== -->
+      <footer class="site-footer">
+        <div class="footer-inner">
+          <div class="footer-top">
+            <a class="footer-brand" href="index.html">
+              <span class="footer-brand__symbol" aria-hidden="true">
+                <img
+                  src="assets/images/icons/spark-white.svg"
+                  width="19"
+                  height="19"
+                  alt=""
+                />
+              </span>
+              <span class="footer-brand__text">
+                <span class="footer-brand__name">ALCHEConnect</span>
+                <span class="footer-brand__tagline">A little more connected.</span>
+              </span>
+            </a>
+
+            <div class="footer-nav-columns">
+              <nav
+                class="footer-col footer-col--explore"
+                aria-label="Footer explore navigation"
+              >
+                <h2 class="footer-col__heading">EXPLORE</h2>
+                <a
+                  class="footer-link"
+                  href="explore.html"
+                  aria-current="page"
+                >
+                  Explore activities
+                </a>
+                <a class="footer-link" href="saved.html">My activities</a>
+              </nav>
+
+              <nav
+                class="footer-col footer-col--help"
+                aria-label="Help and information"
+              >
+                <h2 class="footer-col__heading">HELP &amp; INFORMATION</h2>
+                <a class="footer-link" href="about.html">About &amp; contact</a>
+                <a class="footer-link" href="#top">Back to top</a>
+              </nav>
+            </div>
+          </div>
+
+          <hr class="footer-divider" />
+
+          <div class="footer-credits">
+            <p>© 2027 ALCHEConnect</p>
+            <p>Group 4 · Student project</p>
+          </div>
+        </div>
+      </footer>
+    </div>
   </body>
 </html>
