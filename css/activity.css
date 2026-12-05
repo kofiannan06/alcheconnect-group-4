@@ -458,36 +458,173 @@ button {
   font-size: 0.8125rem;
 }
 
-/* Practical preparation information. */
-.before-card {
+/* Preparation stays within the About section as a simple list of notes. */
+.about-subsection {
   display: grid;
-  gap: 1.25rem;
-  padding: 1.5rem;
-  border-radius: 0.75rem;
-  background: var(--brand-soft);
+  gap: 0.75rem;
+  margin-top: 0.75rem;
 }
 
-.before-card h2 {
-  color: var(--brand-primary);
+.about-subsection h3 {
+  margin: 0;
   font-size: 1.25rem;
   font-weight: 600;
   line-height: 1.2;
 }
 
-.preparation-list {
-  display: grid;
-  gap: 1rem;
-  font-size: 0.875rem;
+.preparation-notes {
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-subtle);
 }
 
-.preparation-list dt {
-  color: var(--brand-primary);
+.preparation-list {
+  display: grid;
+  gap: 0.625rem;
+  margin: 0;
+  padding-inline-start: 1.125rem;
+  color: var(--text-secondary);
+}
+
+.preparation-list strong {
+  color: var(--text-primary);
   font-weight: 600;
 }
 
-.preparation-list dd {
-  margin-top: 0.25rem;
+/* Other activities sit above the footer and preserve the shared green palette. */
+.related-activities {
+  margin-top: 4rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.related-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.section-eyebrow,
+.suggestion-category {
+  color: var(--brand-primary);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.section-eyebrow {
+  margin-bottom: 0.5rem;
+}
+
+.related-heading h2 {
+  margin: 0;
+  font-size: clamp(1.625rem, 2.25vw, 2rem);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.related-intro {
+  margin-top: 0.75rem;
   color: var(--text-secondary);
+}
+
+.browse-link,
+.suggestion-footer a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0.625rem 1rem;
+  border-radius: 0.5rem;
+  background: var(--brand-soft);
+  color: var(--brand-primary);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.browse-link {
+  flex-shrink: 0;
+}
+
+.browse-link:hover,
+.suggestion-footer a:hover {
+  background: var(--brand-primary);
+  color: var(--surface);
+}
+
+.suggestion-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.suggestion-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  border-radius: 1rem;
+  background: var(--surface);
+}
+
+.suggestion-photo {
+  width: 100%;
+  height: 13rem;
+  object-fit: cover;
+}
+
+.suggestion-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.5rem;
+}
+
+.suggestion-content h3 {
+  margin: 0;
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.suggestion-description {
+  color: var(--text-secondary);
+}
+
+.suggestion-meta {
+  display: grid;
+  gap: 0.5rem;
+  margin: auto 0 0;
+  padding: 0.5rem 0 0;
+  list-style: none;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+}
+
+.suggestion-meta li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.suggestion-meta img {
+  flex-shrink: 0;
+}
+
+.suggestion-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.suggestion-footer > span {
+  color: var(--brand-primary);
+  font-weight: 600;
 }
 
 /* Activity details footer. */
@@ -571,6 +708,8 @@ button {
     gap: 1.5rem;
   }
   .activity-photo img { height: clamp(15rem, 50vw, 25rem); }
+  .suggestion-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .related-heading { align-items: flex-start; flex-direction: column; }
   .footer-top {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.5rem;
@@ -591,6 +730,9 @@ button {
   .activity-layout { margin-top: 1.5rem; }
   .activity-photo img { height: 15rem; }
   .activity-copy { gap: 1.5rem; }
+  .related-activities { margin-top: 2.5rem; padding-top: 2rem; }
+  .suggestion-grid { grid-template-columns: minmax(0, 1fr); }
+  .suggestion-content { padding: 1.25rem; }
   .site-footer { padding-block: 2rem 1.5rem; }
   .footer-bottom { flex-direction: column; align-items: flex-start; gap: 0.375rem; }
   .mobile-action {
