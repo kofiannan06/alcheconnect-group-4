@@ -12,7 +12,7 @@
     />
     <link rel="stylesheet" href="css/explore.css" />
   </head>
-  <body>
+  <body id="top">
     <a class="skip-link" href="#main-content">Skip to main content</a>
 
     <div class="page-shell">
@@ -772,21 +772,54 @@
       <!-- ==================== Site Footer ==================== -->
       <footer class="site-footer">
         <div class="footer-inner">
-          <nav class="footer-mobile-nav" aria-label="Footer navigation">
-            <a class="footer-mobile-link footer-mobile-link--active" href="explore.html" aria-current="page">Explore</a>
-            <a class="footer-mobile-link" href="saved.html">My Activities</a>
-            <a class="footer-mobile-link" href="about.html">About</a>
-          </nav>
+          <div class="footer-top">
+            <a class="footer-brand" href="index.html">
+              <span class="footer-brand__symbol" aria-hidden="true">
+                <img
+                  src="assets/images/icons/spark-white.svg"
+                  width="19"
+                  height="19"
+                  alt=""
+                />
+              </span>
+              <span class="footer-brand__text">
+                <span class="footer-brand__name">ALCHEConnect</span>
+                <span class="footer-brand__tagline">A little more connected.</span>
+              </span>
+            </a>
 
-          <div class="footer-brand">
-            <p class="footer-brand__name">ALCHEConnect</p>
-            <p class="footer-brand__tagline">A little more connected.</p>
+            <div class="footer-nav-columns">
+              <nav
+                class="footer-col footer-col--explore"
+                aria-label="Footer explore navigation"
+              >
+                <h2 class="footer-col__heading">EXPLORE</h2>
+                <a
+                  class="footer-link"
+                  href="explore.html"
+                  aria-current="page"
+                >
+                  Explore activities
+                </a>
+                <a class="footer-link" href="saved.html">My activities</a>
+              </nav>
+
+              <nav
+                class="footer-col footer-col--help"
+                aria-label="Help and information"
+              >
+                <h2 class="footer-col__heading">HELP &amp; INFORMATION</h2>
+                <a class="footer-link" href="about.html">About &amp; contact</a>
+                <a class="footer-link" href="#top">Back to top</a>
+              </nav>
+            </div>
           </div>
 
-          <div class="footer-desktop-links">
-            <a class="footer-link" href="about.html">Student support ↗</a>
-            <a class="footer-link" href="about.html">Community guidelines ↗</a>
-            <p class="footer-copy">© 2027 ALCHEConnect</p>
+          <hr class="footer-divider" />
+
+          <div class="footer-credits">
+            <p>© 2027 ALCHEConnect</p>
+            <p>Group 4 · Student project</p>
           </div>
         </div>
       </footer>
