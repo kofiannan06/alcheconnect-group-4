@@ -1154,6 +1154,14 @@ select:focus-visible {
     gap: 24px;
   }
 
+  .primary-nav {
+    gap: 22px;
+  }
+
+  .header-actions {
+    gap: 20px;
+  }
+
   .discover-inner {
     padding: 36px 32px 24px;
   }
@@ -1188,6 +1196,17 @@ select:focus-visible {
 
   .activity-card {
     flex: 0 1 calc((100% - 18px) / 2);
+  }
+}
+
+@media (max-width: 992px) {
+  .header-actions {
+    display: none;
+  }
+
+  .primary-nav {
+    justify-content: flex-end;
+    gap: 24px;
   }
 }
 
@@ -1232,12 +1251,11 @@ select:focus-visible {
   }
 }
 
-@media (max-width: 640px) {
-  /* Mobile Navigation */
+@media (max-width: 768px) {
+  /* Tablet & Mobile Navigation */
   .header-inner {
     justify-content: space-between;
     gap: 16px;
-    padding: 22px var(--page-gutter-mobile);
   }
 
   .brand-name {
@@ -1251,6 +1269,13 @@ select:focus-visible {
 
   .mobile-menu-btn {
     display: inline-flex;
+  }
+}
+
+@media (max-width: 640px) {
+  /* Mobile Navigation Padding */
+  .header-inner {
+    padding: 22px var(--page-gutter-mobile);
   }
 
   /* Mobile Discover Header */
