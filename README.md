@@ -159,6 +159,12 @@ Permitted with acknowledgement for this module. When we use AI tools, record her
 
 Fill this in as work progresses. Everyone must understand and be able to explain the code they submit.
 
+### Issue #7 — shared activity data
+
+- **Tool:** Codex.
+- **Use:** Drafted `js/data.js` from the existing Explore activity information and checked record consistency and ID lookup.
+- **Retained for review:** Seven fictional activity records (six browse cards and one featured event), derived category options, and a shared lookup helper. Added commitment, beginner-friendly, badge, recommendation, and featured fields following PR review. Expanded descriptions, preparation notes, and the proposed 2027 dates remain subject to team review.
+
 ## Licence / coursework note
 
 Coursework submission for Group 4. Activity data is fictional. Do not collect real student personal data beyond local demo form values.
