@@ -163,7 +163,7 @@ Fill this in as work progresses. Everyone must understand and be able to explain
 
 - **Tool:** Codex.
 - **Use:** Drafted `js/data.js` from the existing Explore activity information and checked record consistency and ID lookup.
-- **Retained for review:** Six fictional activity records, derived category options, and a shared lookup helper. Expanded descriptions, preparation notes, and the proposed 2027 dates remain subject to team review.
+- **Retained for review:** Seven fictional activity records (six browse cards and one featured event), derived category options, and a shared lookup helper. Added commitment, beginner-friendly, badge, recommendation, and featured fields following PR review. Expanded descriptions, preparation notes, and the proposed 2027 dates remain subject to team review.
 
 ## Licence / coursework note
 

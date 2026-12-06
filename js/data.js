@@ -10,6 +10,11 @@
  * price: 0 means free.
  * registrationDeadline: null means no deadline has been specified.
  * preparation: [] means there are no preparation notes to display.
+ * commitment: "one-off" or "weekly"; date is the next advertised occurrence.
+ * beginnerFriendly: drives the beginner filter and all-experience-levels note.
+ * badge: optional non-deadline card label; deadline labels use the date above.
+ * recommended: an editorial sort flag, independent of personalised suggestions.
+ * featured: marks the banner event; filter it out to keep the six browse cards.
  * Image paths are relative to the HTML pages at the project root.
  * Summaries match Explore; full descriptions and notes are draft content.
  */
@@ -31,6 +36,11 @@ export const activities = [
     image: "assets/images/explore/pottery-pause-play.jpg",
     imageAlt: "Students shaping clay together at a pottery workshop.",
     registrationDeadline: "2027-03-08",
+    commitment: "one-off",
+    beginnerFriendly: true,
+    badge: null,
+    recommended: false,
+    featured: false,
     expectations: [
       "A friendly introduction to working with clay.",
       "Time to shape a small piece at your own pace.",
@@ -57,6 +67,11 @@ export const activities = [
     image: "assets/images/explore/good-neighbour-project.jpg",
     imageAlt: "Students volunteering together at a community food drive.",
     registrationDeadline: null,
+    commitment: "one-off",
+    beginnerFriendly: true,
+    badge: "Beginner friendly",
+    recommended: false,
+    featured: false,
     expectations: [
       "An introduction to the food drive and volunteer roles.",
       "Teamwork while sorting donations and preparing parcels.",
@@ -83,6 +98,11 @@ export const activities = [
     image: "assets/images/explore/build-for-better-hackathon.jpg",
     imageAlt: "Students collaborating on a technology project at a hackathon.",
     registrationDeadline: null,
+    commitment: "one-off",
+    beginnerFriendly: true,
+    badge: "Recommended",
+    recommended: true,
+    featured: false,
     expectations: [
       "Team brainstorming around a student-life challenge.",
       "Time to develop a concept or simple prototype.",
@@ -109,6 +129,11 @@ export const activities = [
     image: "assets/images/explore/sunrise-social-run.jpg",
     imageAlt: "Students enjoying a morning run together outdoors.",
     registrationDeadline: null,
+    commitment: "one-off",
+    beginnerFriendly: true,
+    badge: "All levels welcome",
+    recommended: false,
+    featured: false,
     expectations: [
       "A group welcome and warm-up.",
       "An easy-paced three-kilometre run.",
@@ -135,6 +160,11 @@ export const activities = [
     image: "assets/images/explore/open-mic-open-minds.jpg",
     imageAlt: "A student performing with a guitar at an open mic event.",
     registrationDeadline: "2027-03-09",
+    commitment: "one-off",
+    beginnerFriendly: true,
+    badge: null,
+    recommended: false,
+    featured: false,
     expectations: [
       "Student performances across music, poetry, and spoken word.",
       "An opportunity to perform or enjoy the audience experience.",
@@ -160,6 +190,11 @@ export const activities = [
     image: "assets/images/explore/grow-together-saturdays.jpg",
     imageAlt: "Students working together in a campus garden.",
     registrationDeadline: null,
+    commitment: "weekly",
+    beginnerFriendly: true,
+    badge: "Make an impact",
+    recommended: false,
+    featured: false,
     expectations: [
       "An introduction to the campus garden.",
       "Practical planting and garden-care activities.",
@@ -168,6 +203,39 @@ export const activities = [
     preparation: [
       "Wear clothes and closed shoes suitable for gardening.",
       "Bring water and ask Green Campus about tools and accessible tasks."
+    ]
+  },
+  {
+    id: "campus-after-hours",
+    title: "Campus After Hours",
+    category: "Community",
+    organiser: "Campus Life",
+    summary:
+      "Campus After Hours brings music, makers and good company together. Your Friday plans, sorted.",
+    description:
+      "Spend a relaxed Friday evening in The Courtyard with student music, creative makers, and good company. Come with friends or meet someone new while enjoying an informal campus social.",
+    date: "2027-03-12",
+    startTime: "17:00",
+    endTime: "21:00",
+    location: "The Courtyard",
+    price: 0,
+    image: "assets/images/explore/campus-after-hours.jpg",
+    imageAlt:
+      "Students relaxing and chatting on the campus lawn under string lights at Campus After Hours.",
+    registrationDeadline: null,
+    commitment: "one-off",
+    beginnerFriendly: true,
+    badge: null,
+    recommended: false,
+    featured: true,
+    expectations: [
+      "Student music and creative makers.",
+      "Time to relax and meet other students.",
+      "An informal outdoor campus social."
+    ],
+    preparation: [
+      "Dress comfortably for an outdoor evening.",
+      "Check access arrangements with Campus Life before attending."
     ]
   }
 ];
