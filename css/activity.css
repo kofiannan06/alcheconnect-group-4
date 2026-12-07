@@ -73,6 +73,10 @@ button {
   color: inherit;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 :focus-visible {
   outline: 3px solid var(--brand-primary);
   outline-offset: 4px;
@@ -451,6 +455,47 @@ button {
 
 .button-full {
   width: 100%;
+}
+
+/* Shortlist action and same-page feedback. */
+.button-secondary {
+  border: 1px solid var(--border-subtle);
+  background: var(--brand-soft);
+  color: var(--brand-primary);
+  cursor: pointer;
+}
+
+.button-secondary:hover {
+  background: var(--brand-primary);
+  color: var(--surface);
+}
+
+.activity-status {
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+.activity-status:empty {
+  position: absolute;
+}
+
+.activity-message {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 1.25rem;
+  min-height: 26rem;
+  padding-block: 2rem;
+}
+
+.activity-message h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.2;
+}
+
+body.activity-unavailable {
+  padding-bottom: 0;
 }
 
 .registration-note {

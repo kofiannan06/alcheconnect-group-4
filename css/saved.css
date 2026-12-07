@@ -376,6 +376,18 @@ button:focus-visible {
   line-height: 1.45;
 }
 
+/* Live feedback remains present for assistive technology when empty. */
+.shortlist-status {
+  max-width: 100%;
+  color: var(--text-secondary);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.shortlist-status:empty {
+  position: absolute;
+}
+
 .saved-list {
   display: flex;
   flex-direction: column;
@@ -456,6 +468,7 @@ button:focus-visible {
   font-weight: 600;
   line-height: 1.45;
   color: var(--brand-primary);
+  text-transform: uppercase;
 }
 
 .saved-card__heading-group {

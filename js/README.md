@@ -37,3 +37,18 @@ Dates use `YYYY-MM-DD`; times use `HH:mm` in campus local time. For weekly activ
 Keep `pottery` as its existing ID so links remain compatible. The other published IDs also stay unchanged. `getActivityById` returns `undefined` for missing or unknown IDs; the Details page must handle that state.
 
 Images use `assets/images/explore/` paths relative to the root HTML pages. These assets come from the Explore work in PR #17 and must be available when page integration is tested.
+
+## Details and shortlist (#10 and #11)
+
+- `activity.js` reads the URL's `id` and fills the details page from the catalogue. A missing or unknown ID shows a not-found message on that page.
+- `cards.js` fills the existing suggestion and saved-card templates using `textContent`.
+- `utils.js` formats campus-local dates, schedules, prices, and ID-based page links.
+- `shortlist.js` exports `getSavedActivityIds`, `setActivitySaved(id, saved)`, and `subscribeToShortlist`. The localStorage key is `alcheconnect.savedActivityIds.v1` and its value is a JSON array of valid IDs only.
+- `saved.js` renders the actual shortlist, updates its count, and shows the empty state after the last removal.
+- `explore-shortlist.js` connects the existing listing links and bookmark buttons. It also observes replaced grid children so the search controller in PR #23 can redraw cards without losing shortlist behaviour.
+
+New visitors start with an empty shortlist. Refresh, page navigation, and other open tabs retain/synchronise saved IDs. Malformed data is handled without crashing; unknown IDs and duplicates are ignored. Failed storage writes show a message and leave the saved state unchanged.
+
+Serve the project using Live Server; ES modules need an HTTP URL. Try `activity.html?id=pottery`, `activity.html?id=good-neighbour-project`, and `activity.html?id=unknown`. The bare `activity.html` URL also shows not-found rather than silently choosing an activity.
+
+Run storage regression checks with `node --test tests/shortlist.test.mjs` (Node 20+). For a browser check, save from Explore, open the matching Details page, reload, visit My Activities, remove each item, and confirm the count and final empty state. Also test a missing/unknown ID, a narrow viewport, keyboard removal, and blocked or malformed storage.
