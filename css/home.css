@@ -1,5 +1,789 @@
-/*
-  Home page styles.
-  Match Figma. Layout and visuals only for now.
-  Keep styles for this page here so other pages can move in parallel.
-*/
+
+/* =================================
+   1. GENERAL STYLING
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #F8FAF8;
+    color: #20332C;
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+
+/* =================================
+   2. NAVIGATION BAR
+================================= */
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 18px 5%;
+    background-color: white;
+
+    border-bottom: 1px solid #E8EEE9;
+
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 18px;
+    font-weight: bold;
+    color: #104638;
+
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.logo-icon {
+    background-color: #EAF3ED;
+    padding: 5px 8px;
+    border-radius: 7px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links a {
+    font-size: 13px;
+    color: #64756C;
+    transition: 0.3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: #104638;
+    font-weight: bold;
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.notification {
+    font-size: 18px;
+}
+
+.account {
+    font-size: 13px;
+}
+
+.menu-toggle {
+    display: none;
+    border: none;
+    background: none;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+
+/* =================================
+   3. HERO SECTION
+================================= */
+
+.hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    align-items: center;
+    gap: 50px;
+
+    padding-top: 65px;
+    padding-bottom: 65px;
+}
+
+.availability {
+    display: inline-block;
+
+    background-color: #EAF3ED;
+    color: #26785C;
+
+    font-size: 11px;
+    padding: 5px 12px;
+    border-radius: 20px;
+
+    margin-bottom: 15px;
+}
+
+.hero-content h1 {
+    font-size: clamp(32px, 4vw, 52px);
+    line-height: 1.15;
+
+    color: #203A30;
+    margin-bottom: 18px;
+}
+
+.hero-content p {
+    font-size: 14px;
+    color: #75847C;
+
+    max-width: 420px;
+    margin-bottom: 25px;
+}
+
+.hero-buttons {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.btn-primary {
+    background-color: #104638;
+    color: white;
+
+    padding: 12px 18px;
+    border-radius: 6px;
+
+    font-size: 12px;
+    font-weight: bold;
+
+    transition: 0.3s;
+}
+
+.btn-primary:hover {
+    background-color: #1C6951;
+}
+
+.btn-secondary {
+    background-color: white;
+    color: #104638;
+
+    padding: 12px 18px;
+    border-radius: 6px;
+
+    font-size: 12px;
+    font-weight: bold;
+
+    border: 1px solid #E4EAE5;
+}
+
+.hero-stats {
+    display: flex;
+    gap: 45px;
+    margin-top: 35px;
+}
+
+.hero-stats div {
+    display: flex;
+    flex-direction: column;
+}
+
+.hero-stats strong {
+    font-size: 17px;
+    color: #104638;
+}
+
+.hero-stats span {
+    font-size: 11px;
+    color: #839087;
+}
+
+
+/* Hero Image */
+
+.hero-image {
+    position: relative;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 340px;
+
+    object-fit: cover;
+    border-radius: 14px;
+}
+
+.image-caption {
+    position: absolute;
+
+    bottom: 15px;
+    left: 15px;
+    right: 15px;
+
+    background-color: white;
+    padding: 15px 18px;
+
+    border-radius: 9px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+.image-caption small {
+    font-size: 10px;
+    color: #26785C;
+}
+
+.image-caption h3 {
+    font-size: 16px;
+    margin: 3px 0;
+}
+
+.image-caption p {
+    font-size: 11px;
+    color: #839087;
+}
+
+
+/* =================================
+   4. SECTION HEADINGS
+================================= */
+
+section {
+    scroll-margin-top: 90px;
+}
+
+.section-heading {
+    margin-bottom: 22px;
+}
+
+.section-heading h2 {
+    font-size: 21px;
+    color: #203A30;
+}
+
+.section-heading p {
+    font-size: 12px;
+    color: #87938C;
+}
+
+.heading-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.browse-link {
+    font-size: 11px;
+    color: #104638;
+    font-weight: bold;
+}
+
+
+/* =================================
+   5. CATEGORIES SECTION
+================================= */
+
+.categories {
+    padding-top: 25px;
+    padding-bottom: 55px;
+}
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.category-card {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+
+    background-color: white;
+
+    padding: 18px;
+    border: 1px solid #E8EEE9;
+    border-radius: 9px;
+
+    transition: 0.3s;
+}
+
+.category-card span:first-child {
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.category-card span:nth-child(2) {
+    color: #26785C;
+}
+
+.category-card small {
+    grid-column: 1 / -1;
+
+    font-size: 10px;
+    color: #87938C;
+
+    margin-top: 8px;
+}
+
+.category-card:hover {
+    border-color: #26785C;
+    transform: translateY(-3px);
+}
+
+
+/* =================================
+   6. ACTIVITIES SECTION
+================================= */
+
+.activities {
+    padding-top: 15px;
+    padding-bottom: 65px;
+}
+
+.activity-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.activity-card {
+    background-color: white;
+
+    border: 1px solid #E8EEE9;
+    border-radius: 11px;
+
+    overflow: hidden;
+
+    transition: 0.3s;
+}
+
+.activity-card:hover {
+    transform: translateY(-5px);
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+}
+
+.activity-card > img {
+    width: 100%;
+    height: 175px;
+
+    object-fit: cover;
+}
+
+.activity-info {
+    padding: 16px;
+}
+
+.activity-category {
+    font-size: 10px;
+    color: #26785C;
+}
+
+.activity-info h3 {
+    font-size: 15px;
+    margin: 7px 0;
+}
+
+.activity-info > p {
+    font-size: 11px;
+    color: #7C8981;
+
+    min-height: 38px;
+}
+
+.activity-details {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+    margin-top: 15px;
+}
+
+.activity-details span {
+    font-size: 10px;
+    color: #87938C;
+}
+
+.card-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    border-top: 1px solid #EDF0ED;
+
+    margin-top: 15px;
+    padding-top: 12px;
+}
+
+.card-bottom strong {
+    font-size: 12px;
+    color: #26785C;
+}
+
+.details-btn {
+    border: 1px solid #DCE7DF;
+    border-radius: 5px;
+
+    padding: 7px 10px;
+
+    font-size: 10px;
+    color: #104638;
+
+    transition: 0.3s;
+}
+
+.details-btn:hover {
+    background-color: #EAF3ED;
+}
+
+
+/* =================================
+   7. GETTING STARTED SECTION
+================================= */
+
+.getting-started {
+    padding-top: 10px;
+    padding-bottom: 60px;
+}
+
+.steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.step-card {
+    background-color: #EAF3ED;
+
+    padding: 22px;
+    border-radius: 10px;
+}
+
+.step-icon {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 28px;
+    height: 28px;
+
+    background-color: #26785C;
+    color: white;
+
+    border-radius: 50%;
+
+    font-size: 13px;
+
+    margin-bottom: 12px;
+}
+
+.step-card h3 {
+    font-size: 13px;
+    margin-bottom: 7px;
+}
+
+.step-card p {
+    font-size: 11px;
+    color: #74857B;
+}
+
+
+/* =================================
+   8. CALL TO ACTION SECTION
+================================= */
+
+.cta {
+    background-color: #104638;
+    color: white;
+
+    border-radius: 12px;
+
+    padding: 28px 30px;
+    margin-bottom: 65px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 20px;
+}
+
+.cta h2 {
+    font-size: 19px;
+    margin-bottom: 5px;
+}
+
+.cta p {
+    font-size: 11px;
+    color: #D0E0D7;
+}
+
+.cta-button {
+    background-color: #DDF0CE;
+    color: #104638;
+
+    padding: 11px 16px;
+    border-radius: 5px;
+
+    font-size: 11px;
+    font-weight: bold;
+
+    white-space: nowrap;
+}
+
+.cta-button:hover {
+    background-color: white;
+}
+
+
+/* =================================
+   9. FOOTER
+================================= */
+
+.footer {
+    background-color: #103F33;
+    color: white;
+
+    padding-top: 40px;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+
+    padding-bottom: 35px;
+}
+
+.footer-logo {
+    color: white;
+    margin-bottom: 10px;
+}
+
+.footer-brand p {
+    color: #C4D6CC;
+    font-size: 11px;
+    margin-bottom: 20px;
+}
+
+.footer-brand small {
+    color: #A5BEB0;
+    font-size: 10px;
+}
+
+.footer-links {
+    display: flex;
+    gap: 80px;
+}
+
+.footer-links div {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.footer-links h4 {
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+.footer-links a {
+    color: #C4D6CC;
+    font-size: 10px;
+}
+
+.footer-links a:hover {
+    color: white;
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+
+    border-top: 1px solid #41695B;
+
+    padding-top: 15px;
+    padding-bottom: 15px;
+}
+
+.footer-bottom p {
+    color: #A5BEB0;
+    font-size: 10px;
+}
+
+
+/* =================================
+   10. RESPONSIVE DESIGN
+================================= */
+
+/* Tablets */
+
+@media (max-width: 900px) {
+
+    .hero {
+        gap: 25px;
+    }
+
+    .hero-content h1 {
+        font-size: 36px;
+    }
+
+    .category-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .activity-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .activity-card:last-child {
+        grid-column: span 2;
+    }
+
+    .nav-links {
+        gap: 15px;
+    }
+
+}
+
+
+/* Mobile Phones */
+
+@media (max-width: 600px) {
+
+    .navbar {
+        padding: 15px 5%;
+    }
+
+    .logo {
+        font-size: 15px;
+    }
+
+    .nav-links {
+        display: none;
+
+        position: absolute;
+        top: 65px;
+        left: 0;
+
+        width: 100%;
+
+        background-color: white;
+
+        flex-direction: column;
+        gap: 0;
+
+        padding: 15px 5%;
+
+        box-shadow: 0 5px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    .nav-links.show {
+        display: flex;
+    }
+
+    .nav-links a {
+        padding: 12px 0;
+    }
+
+    .nav-right {
+        display: none;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+
+    .hero {
+        grid-template-columns: 1fr;
+        padding-top: 40px;
+    }
+
+    .hero-content h1 {
+        font-size: 36px;
+    }
+
+    .hero-image img {
+        height: 250px;
+    }
+
+    .hero-stats {
+        gap: 35px;
+    }
+
+
+    .category-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .category-card {
+        padding: 13px;
+    }
+
+    .category-card span:first-child {
+        font-size: 11px;
+    }
+
+
+    .activity-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .activity-card:last-child {
+        grid-column: auto;
+    }
+
+    .activity-card > img {
+        height: 200px;
+    }
+
+    .heading-flex {
+        align-items: flex-start;
+        gap: 12px;
+        flex-direction: column;
+    }
+
+
+    .steps-grid {
+        grid-template-columns: 1fr;
+    }
+
+
+    .cta {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .cta h2 {
+        font-size: 17px;
+    }
+
+
+    .footer-content {
+        flex-direction: column;
+        gap: 35px;
+    }
+
+    .footer-links {
+        gap: 60px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+}

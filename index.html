@@ -1,16 +1,412 @@
+
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Home | ALCHEConnect</title>
-    <link rel="stylesheet" href="css/home.css" />
-  </head>
-  <body>
-    <!--
-      Build this page from Figma.
-      HTML and CSS only for now. Keep it accessible and responsive.
-      Use semantic markup and comment your own sections as you go.
-    -->
-  </body>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ALCHEConnect | Campus Community</title>
+
+    <link rel="stylesheet" href="css/home.css">
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+    <header class="navbar">
+
+        <div class="logo">
+            <span class="logo-icon">✦</span>
+            ALCHEConnect
+        </div>
+
+        <nav class="nav-links" id="navLinks">
+            <a href="#" class="active">Home</a>
+            <a href="#categories">Explore</a>
+            <a href="#activities">My Activities</a>
+            <a href="#getting-started">About</a>
+        </nav>
+
+        <div class="nav-right">
+            <a href="#" class="notification">♧</a>
+            <a href="#" class="account">♙ My account</a>
+        </div>
+
+        <button class="menu-toggle" id="menuToggle">
+            ☰
+        </button>
+
+    </header>
+
+
+    <main>
+
+        <!-- HERO SECTION -->
+        <section class="hero container">
+
+            <div class="hero-content">
+
+                <span class="availability">
+                    ✦ A little more connected
+                </span>
+
+                <h1>
+                    Find your people.<br>
+                    Make campus yours.
+                </h1>
+
+                <p>
+                    Discover activities, find your community,
+                    and turn free time into stories worth sharing.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="#activities" class="btn-primary">
+                        Explore activities →
+                    </a>
+
+                    <a href="#getting-started" class="btn-secondary">
+                        How it works →
+                    </a>
+                </div>
+
+                <div class="hero-stats">
+
+                    <div>
+                        <strong>7</strong>
+                        <span>Activities</span>
+                    </div>
+
+                    <div>
+                        <strong>4</strong>
+                        <span>Categories</span>
+                    </div>
+
+                    <div>
+                        <strong>Free</strong>
+                        <span>To explore</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="hero-image">
+
+                <img src="assets/images/explore/campus-after-hours.jpg"
+                     alt="Students enjoying campus activities">
+
+                <div class="image-caption">
+                    <small>Featured activity</small>
+                    <h3>Campus After Hours</h3>
+                    <p>Fri 12 Mar · 5 PM · Free entry</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CATEGORIES SECTION -->
+        <section class="categories container" id="categories">
+
+            <div class="section-heading">
+                <h2>Start with what you love.</h2>
+                <p>There's a place for every kind of curious.</p>
+            </div>
+
+            <div class="category-grid">
+
+                <a href="#activities" class="category-card">
+                    <span>Arts & Culture</span>
+                    <span>＋</span>
+                    <small>2 activities</small>
+                </a>
+
+                <a href="#activities" class="category-card">
+                    <span>Community</span>
+                    <span>＋</span>
+                    <small>3 activities</small>
+                </a>
+
+                <a href="#activities" class="category-card">
+                    <span>Technology</span>
+                    <span>＋</span>
+                    <small>1 activity</small>
+                </a>
+
+                <a href="#activities" class="category-card">
+                    <span>Sports & Wellbeing</span>
+                    <span>＋</span>
+                    <small>1 activity</small>
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- FEATURED ACTIVITIES -->
+        <section class="activities container" id="activities">
+
+            <div class="section-heading heading-flex">
+
+                <div>
+                    <h2>A few ways to get started.</h2>
+                    <p>Small steps. Great stories.</p>
+                </div>
+
+                <a href="#categories" class="browse-link">
+                    Browse all activities →
+                </a>
+
+            </div>
+
+
+            <div class="activity-grid">
+
+                <!-- ACTIVITY 1 -->
+                <article class="activity-card">
+
+                    <img src="assets/images/explore/pottery-pause-play.jpg"
+                         alt="Students participating in pottery">
+
+                    <div class="activity-info">
+
+                        <span class="activity-category">
+                            Arts & Culture
+                        </span>
+
+                        <h3>Pottery, Pause & Play</h3>
+
+                        <p>
+                            Shape something with your hands.
+                            Unwind and meet new people.
+                        </p>
+
+                        <div class="activity-details">
+                            <span>◷ Fri · 10 AM – 4 PM</span>
+                            <span>♧ Arts Studio 2</span>
+                        </div>
+
+                        <div class="card-bottom">
+                            <strong>Free</strong>
+                            <a href="#" class="details-btn">
+                                View details →
+                            </a>
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- ACTIVITY 2 -->
+                <article class="activity-card">
+
+                    <img src="assets/images/explore/sunrise-social-run.jpg"
+                         alt="Students running together">
+
+                    <div class="activity-info">
+
+                        <span class="activity-category">
+                            Sports & Wellbeing
+                        </span>
+
+                        <h3>Sunrise Social Run</h3>
+
+                        <p>
+                            An easy morning jog, fresh air
+                            and good company.
+                        </p>
+
+                        <div class="activity-details">
+                            <span>◷ Mon · 7 AM – 8 AM</span>
+                            <span>♧ Main Campus</span>
+                        </div>
+
+                        <div class="card-bottom">
+                            <strong>Free</strong>
+                            <a href="#" class="details-btn">
+                                View details →
+                            </a>
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- ACTIVITY 3 -->
+                <article class="activity-card">
+
+                    <img src="assets/images/explore/good-neighbour-project.jpg"
+                         alt="Students working on a community food project">
+
+                    <div class="activity-info">
+
+                        <span class="activity-category">
+                            Community
+                        </span>
+
+                        <h3>The Good Neighbour Project</h3>
+
+                        <p>
+                            Give back, meet people and make
+                            your campus a little brighter.
+                        </p>
+
+                        <div class="activity-details">
+                            <span>◷ Fri · 10 AM – 12 PM</span>
+                            <span>♧ Student Union Hall</span>
+                        </div>
+
+                        <div class="card-bottom">
+                            <strong>Free</strong>
+                            <a href="#" class="details-btn">
+                                View details →
+                            </a>
+                        </div>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- GETTING STARTED SECTION -->
+        <section class="getting-started container"
+                 id="getting-started">
+
+            <div class="section-heading">
+                <h2>From curious to connected.</h2>
+                <p>Three simple steps to your next campus plan.</p>
+            </div>
+
+
+            <div class="steps-grid">
+
+                <div class="step-card">
+
+                    <span class="step-icon">◉</span>
+
+                    <h3>Discover your thing</h3>
+
+                    <p>
+                        Browse activities and pick something
+                        that feels like you.
+                    </p>
+
+                </div>
+
+
+                <div class="step-card">
+
+                    <span class="step-icon">♡</span>
+
+                    <h3>Save your favourites</h3>
+
+                    <p>
+                        Keep a shortlist of the plans
+                        you'd like to try.
+                    </p>
+
+                </div>
+
+
+                <div class="step-card">
+
+                    <span class="step-icon">◎</span>
+
+                    <h3>Register your interest</h3>
+
+                    <p>
+                        Complete a short form for
+                        the activity you choose.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CALL TO ACTION -->
+        <section class="cta container">
+
+            <div>
+                <h2>Your next campus story starts here.</h2>
+
+                <p>
+                    One activity. A few new faces.
+                    A little more connected.
+                </p>
+            </div>
+
+            <a href="#activities" class="cta-button">
+                Explore activities →
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <div class="footer-content container">
+
+            <div class="footer-brand">
+
+                <div class="logo footer-logo">
+                    <span class="logo-icon">✦</span>
+                    ALCHEConnect
+                </div>
+
+                <p>
+                    A little more connected.
+                </p>
+
+                <small>© 2026 ALCHEConnect</small>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <div>
+                    <h4>Explore</h4>
+                    <a href="#categories">Home</a>
+                    <a href="#categories">Explore activities</a>
+                    <a href="#activities">My activities</a>
+                </div>
+
+                <div>
+                    <h4>Help</h4>
+                    <a href="#">About & support</a>
+                    <a href="#">Get in touch</a>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom container">
+            <p>© 2026 ALCHEConnect. All rights reserved.</p>
+            <p>Campus life, connected.</p>
+        </div>
+
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
 </html>
