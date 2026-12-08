@@ -3,11 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="description" content="Discover Pottery, Pause & Play: a relaxed campus pottery activity hosted by Clay Collective." />
-  <title>Pottery, Pause &amp; Play | ALCHEConnect</title>
+  <meta name="description" content="Discover campus activities with ALCHEConnect." />
+  <title>Activity details | ALCHEConnect</title>
   <link rel="icon" type="image/svg+xml" href="assets/images/activity/logo-mark.svg" />
   <link rel="preload" href="assets/fonts/activity/InterVariable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="css/activity.css" />
+  <script type="module" src="js/activity.js"></script>
 </head>
 
 <!-- Owner: Kofi. Implementation assisted by Codex; review before merging. -->
@@ -62,19 +63,28 @@
       <span>Back to Explore</span>
     </a>
 
-    <article aria-labelledby="activity-title">
+    <p id="activity-loading" role="status">Loading activity…</p>
+    <noscript><p>Enable JavaScript to view activity details. <a href="explore.html">Back to Explore</a>.</p></noscript>
+    <section id="activity-not-found" class="activity-message" aria-labelledby="not-found-title" hidden>
+      <h1 id="not-found-title" tabindex="-1">Activity not found</h1>
+      <p>Choose an activity from Explore to see its details.</p>
+      <a class="button" href="explore.html">Explore activities</a>
+    </section>
+
+    <article id="activity-content" aria-labelledby="activity-title" hidden>
       <!-- Activity introduction. -->
       <header class="activity-intro">
-        <p class="category-tag">Arts &amp; culture</p>
-        <h1 id="activity-title">Pottery, Pause &amp; Play</h1>
-        <p class="activity-summary">Shape something with your hands. Unwind with your people.</p>
-        <p class="activity-organiser">by Clay Collective</p>
+        <p class="category-tag" data-activity-field="category">Arts &amp; culture</p>
+        <h1 id="activity-title" data-activity-field="title">Pottery, Pause &amp; Play</h1>
+        <p class="activity-summary" data-activity-field="summary">Shape something with your hands. Unwind with your people.</p>
+        <p class="activity-organiser" data-activity-field="organiser">by Clay Collective</p>
       </header>
 
       <div class="activity-layout">
         <!-- Main activity image. -->
         <figure class="activity-photo">
           <img
+            data-activity-image
             src="assets/images/activity/pottery-workshop.jpg"
             width="832"
             height="400"
@@ -87,7 +97,7 @@
         <aside class="booking-card" aria-labelledby="booking-title">
           <h2 id="booking-title">Join this activity</h2>
           <div class="price-group">
-            <p class="activity-price">Free</p>
+            <p class="activity-price" data-activity-field="price">Free</p>
             <p class="experience-note">Open to all experience levels</p>
           </div>
           <hr />
@@ -97,28 +107,39 @@
                 <img src="assets/images/activity/calendar.svg" width="20" height="20" alt="" />
                 <span>Date</span>
               </dt>
-              <dd>10 March</dd>
+              <dd data-activity-field="date">10 March</dd>
             </div>
             <div class="detail-row">
               <dt>
                 <img src="assets/images/activity/clock.svg" width="20" height="20" alt="" />
                 <span>Time · campus local</span>
               </dt>
-              <dd>4:00–6:00 PM · 2 hours</dd>
+              <dd data-activity-field="time">4:00–6:00 PM · 2 hours</dd>
             </div>
             <div class="detail-row">
               <dt>
                 <img src="assets/images/activity/location.svg" width="20" height="20" alt="" />
                 <span>Location</span>
               </dt>
-              <dd>Arts Studio 2</dd>
+              <dd data-activity-field="location">Arts Studio 2</dd>
             </div>
           </dl>
           <p class="deadline-notice">Register interest by 8 March</p>
           <div class="registration-action">
-            <a class="button button-full" href="register.html" aria-label="Register interest in Pottery, Pause and Play">
+            <a class="button button-full" data-register-activity href="register.html" aria-label="Register interest in Pottery, Pause and Play">
               Register interest
             </a>
+            <button id="save-activity" class="button button-secondary button-full" type="button" aria-pressed="false">
+              Save to My activities
+            </button>
+            <button id="download-calendar" class="calendar-button button-full" type="button" aria-describedby="calendar-time-note">
+              <img src="assets/images/activity/calendar.svg" width="20" height="20" alt="" />
+              Add to calendar
+            </button>
+            <p id="calendar-time-note" class="registration-note">
+              Calendar files use local time. Check your calendar's time zone.
+            </p>
+            <p id="activity-status" class="activity-status" role="status" aria-live="polite"></p>
             <p class="registration-note">A little curiosity is all you need.</p>
           </div>
         </aside>
@@ -127,14 +148,14 @@
         <div class="activity-copy">
           <section class="activity-section" aria-labelledby="about-title">
             <h2 id="about-title">About this activity</h2>
-            <p>
+            <p data-activity-field="description">
               Take a break from your screen and get your hands into clay.
               Join Clay Collective for a relaxed pottery session where
               you can try simple hand-building techniques and meet other students.
             </p>
             <div class="about-subsection">
               <h3 id="expect-title">What to expect</h3>
-              <ul class="expectation-list">
+              <ul class="expectation-list" data-activity-list="expectations">
                 <li>A friendly introduction to working with clay</li>
                 <li>Time to shape a small piece at your own pace</li>
                 <li>A relaxed space to create and connect</li>
@@ -144,7 +165,7 @@
             <!-- Practical notes belong to About, with no separate highlight card. -->
             <div class="about-subsection preparation-notes">
               <h3 id="before-title">Before you go</h3>
-              <ul class="preparation-list">
+              <ul class="preparation-list" data-activity-list="preparation">
                 <li><strong>What to bring:</strong> clothes that can get a little messy.</li>
                 <li><strong>Materials &amp; access:</strong> check arrangements with Clay Collective before attending.</li>
               </ul>
@@ -155,7 +176,7 @@
     </article>
 
     <!-- Suggestions use the team's existing Explore activities. -->
-    <section class="related-activities" aria-labelledby="related-title">
+    <section class="related-activities" aria-labelledby="related-title" hidden>
       <div class="related-heading">
         <div>
           <p class="section-eyebrow">Keep exploring</p>
@@ -165,64 +186,28 @@
         <a class="browse-link" href="explore.html">Browse all activities</a>
       </div>
 
-      <div class="suggestion-grid">
-        <article class="suggestion-card" aria-labelledby="community-title">
-          <img class="suggestion-photo" src="assets/images/activity/suggested-community.jpg"
+      <div class="suggestion-grid"></div>
+      <!-- Reused for other activities from the shared catalogue. -->
+      <template id="suggestion-template">
+        <article class="suggestion-card">
+          <img class="suggestion-photo" data-card-image src="assets/images/activity/suggested-community.jpg"
             width="416" height="208" loading="lazy"
             alt="Students volunteering together at a community food drive." />
           <div class="suggestion-content">
-            <p class="suggestion-category">Community</p>
-            <h3 id="community-title">The Good Neighbour Project</h3>
-            <p class="suggestion-description">A little time, a real difference. Join our community food drive.</p>
+            <p class="suggestion-category" data-card-category>Community</p>
+            <h3><a data-card-title href="activity.html">The Good Neighbour Project</a></h3>
+            <p class="suggestion-description" data-card-summary>A little time, a real difference. Join our community food drive.</p>
             <ul class="suggestion-meta" aria-label="Event information">
-              <li><img src="assets/images/activity/calendar.svg" width="20" height="20" alt="" />13 Mar · 9 AM–12 PM</li>
-              <li><img src="assets/images/activity/location.svg" width="20" height="20" alt="" />Student Union</li>
+              <li><img src="assets/images/activity/calendar.svg" width="20" height="20" alt="" /><span data-card-schedule>13 Mar · 9 AM–12 PM</span></li>
+              <li><img src="assets/images/activity/location.svg" width="20" height="20" alt="" /><span data-card-location>Student Union</span></li>
             </ul>
             <div class="suggestion-footer">
-              <span>Free</span>
-              <a href="explore.html" aria-label="Find The Good Neighbour Project on Explore">Find on Explore</a>
+              <span data-card-price>Free</span>
+              <a data-card-details href="activity.html">View details</a>
             </div>
           </div>
         </article>
-
-        <article class="suggestion-card" aria-labelledby="run-title">
-          <img class="suggestion-photo" src="assets/images/activity/suggested-run.jpg"
-            width="416" height="208" loading="lazy"
-            alt="Students enjoying a morning run together outdoors." />
-          <div class="suggestion-content">
-            <p class="suggestion-category">Sports &amp; wellbeing</p>
-            <h3 id="run-title">Sunrise Social Run</h3>
-            <p class="suggestion-description">An easy-paced 3K, fresh air and a well-earned coffee after.</p>
-            <ul class="suggestion-meta" aria-label="Event information">
-              <li><img src="assets/images/activity/calendar.svg" width="20" height="20" alt="" />11 Mar · 7–8 AM</li>
-              <li><img src="assets/images/activity/location.svg" width="20" height="20" alt="" />North Gate</li>
-            </ul>
-            <div class="suggestion-footer">
-              <span>Free</span>
-              <a href="explore.html" aria-label="Find Sunrise Social Run on Explore">Find on Explore</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="suggestion-card" aria-labelledby="open-mic-title">
-          <img class="suggestion-photo" src="assets/images/activity/suggested-open-mic.jpg"
-            width="416" height="208" loading="lazy"
-            alt="Students performing and listening at an open mic event." />
-          <div class="suggestion-content">
-            <p class="suggestion-category">Arts &amp; culture</p>
-            <h3 id="open-mic-title">Open Mic, Open Minds</h3>
-            <p class="suggestion-description">Your first stage, or your favourite seat. Come as you are.</p>
-            <ul class="suggestion-meta" aria-label="Event information">
-              <li><img src="assets/images/activity/calendar.svg" width="20" height="20" alt="" />12 Mar · 6–8 PM</li>
-              <li><img src="assets/images/activity/location.svg" width="20" height="20" alt="" />The Common Room</li>
-            </ul>
-            <div class="suggestion-footer">
-              <span>Free</span>
-              <a href="explore.html" aria-label="Find Open Mic, Open Minds on Explore">Find on Explore</a>
-            </div>
-          </div>
-        </article>
-      </div>
+      </template>
     </section>
   </main>
 
@@ -260,13 +245,13 @@
   </footer>
 
   <!-- Fixed mobile action; page padding keeps footer content visible. -->
-  <aside class="mobile-action" aria-label="Quick registration">
+  <aside class="mobile-action" aria-label="Quick registration" hidden>
     <div class="container mobile-action-inner">
       <div class="mobile-action-summary">
-        <p>Free</p>
-        <span>10 March</span>
+        <p data-activity-field="price">Free</p>
+        <span data-activity-field="shortDate">10 March</span>
       </div>
-      <a class="button" href="register.html" aria-label="Register interest in Pottery, Pause and Play">
+      <a class="button" data-register-activity href="register.html" aria-label="Register interest in Pottery, Pause and Play">
         Register interest
       </a>
     </div>

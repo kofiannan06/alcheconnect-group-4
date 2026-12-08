@@ -11,6 +11,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="css/saved.css" />
+    <script type="module" src="js/saved.js"></script>
   </head>
   <body id="top">
     <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -116,36 +117,42 @@
               <h2 id="shortlist-heading" class="shortlist-title">Shortlist</h2>
               <span
                 class="shortlist-count"
-                aria-label="2 saved activities"
+                aria-label="0 saved activities"
               >
-                2
+                0
               </span>
             </div>
 
-            <!-- Saved activities list (Flexbox) -->
-            <div class="saved-list">
-              <!-- Saved Card 1: Pottery, Pause & Play -->
+            <p id="shortlist-status" class="shortlist-status" role="status" aria-live="polite">Loading your shortlist…</p>
+            <p id="calendar-time-note" class="calendar-note" hidden>
+              Calendar files use local time. Check your calendar's time zone.
+            </p>
+            <noscript><p>Enable JavaScript to view and manage your shortlist.</p></noscript>
+
+            <!-- Cards are populated from shared data and saved IDs. -->
+            <div id="saved-list" class="saved-list" hidden></div>
+            <template id="saved-card-template">
               <article class="saved-card">
                 <div class="saved-card__media">
                   <img
-                    class="saved-card__image"
+                    class="saved-card__image" data-card-image
                     src="assets/images/explore/pottery-pause-play.jpg"
                     alt="Students shaping clay bowls on pottery wheels in an art studio"
                   />
-                  <span class="card-badge card-badge--warm">Closes 8 Mar</span>
+                  <span class="card-badge card-badge--warm" data-card-badge>Closes 8 Mar</span>
                 </div>
 
                 <div class="saved-card__body">
-                  <p class="saved-card__category">ARTS &amp; CULTURE</p>
+                  <p class="saved-card__category" data-card-category>ARTS &amp; CULTURE</p>
 
                   <div class="saved-card__heading-group">
                     <h3 class="saved-card__title">
-                      <a href="activity.html">Pottery, Pause &amp; Play</a>
+                      <a data-card-title href="activity.html">Pottery, Pause &amp; Play</a>
                     </h3>
-                    <p class="saved-card__organizer">by Clay Collective</p>
+                    <p class="saved-card__organizer" data-card-organiser>by Clay Collective</p>
                   </div>
 
-                  <p class="saved-card__description">
+                  <p class="saved-card__description" data-card-summary>
                     Shape something with your hands. Unwind with your people.
                   </p>
 
@@ -157,7 +164,7 @@
                         height="14"
                         alt=""
                       />
-                      <span>10 Mar · 4–6 PM</span>
+                      <span data-card-schedule>10 Mar · 4–6 PM</span>
                     </li>
                     <li class="saved-card__meta-item">
                       <img
@@ -166,16 +173,16 @@
                         height="14"
                         alt=""
                       />
-                      <span>Arts Studio 2</span>
+                      <span data-card-location>Arts Studio 2</span>
                     </li>
                   </ul>
 
                   <div class="saved-card__actions">
-                    <span class="saved-card__price">Free</span>
+                    <span class="saved-card__price" data-card-price>Free</span>
 
-                    <button class="remove-btn" type="button">Remove</button>
+                    <button class="remove-btn" data-remove-activity type="button">Remove</button>
 
-                    <a class="details-cta" href="activity.html">
+                    <a class="details-cta" data-card-details href="activity.html">
                       <span>View details</span>
                       <img
                         src="assets/images/icons/arrow-brand.svg"
@@ -185,85 +192,24 @@
                       />
                     </a>
                   </div>
+                  <button class="calendar-button" data-calendar-activity type="button" aria-describedby="calendar-time-note">
+                    <img src="assets/images/icons/calendar.svg" width="16" height="16" alt="" />
+                    Add to calendar
+                  </button>
                 </div>
               </article>
+            </template>
 
-              <!-- Saved Card 2: Sunrise Social Run -->
-              <article class="saved-card">
-                <div class="saved-card__media">
-                  <img
-                    class="saved-card__image"
-                    src="assets/images/explore/sunrise-social-run.jpg"
-                    alt="Students jogging together along a tree-lined path in morning sunlight"
-                  />
-                  <span class="card-badge">All levels welcome</span>
-                </div>
-
-                <div class="saved-card__body">
-                  <p class="saved-card__category">SPORTS &amp; WELLBEING</p>
-
-                  <div class="saved-card__heading-group">
-                    <h3 class="saved-card__title">
-                      <a href="activity.html">Sunrise Social Run</a>
-                    </h3>
-                    <p class="saved-card__organizer">by The Movement Club</p>
-                  </div>
-
-                  <p class="saved-card__description">
-                    An easy-paced 3K, fresh air and a well-earned coffee after.
-                  </p>
-
-                  <ul class="saved-card__meta">
-                    <li class="saved-card__meta-item">
-                      <img
-                        src="assets/images/icons/calendar.svg"
-                        width="14"
-                        height="14"
-                        alt=""
-                      />
-                      <span>11 Mar · 7–8 AM</span>
-                    </li>
-                    <li class="saved-card__meta-item">
-                      <img
-                        src="assets/images/icons/pin.svg"
-                        width="14"
-                        height="14"
-                        alt=""
-                      />
-                      <span>North Gate</span>
-                    </li>
-                  </ul>
-
-                  <div class="saved-card__actions">
-                    <span class="saved-card__price">Free</span>
-
-                    <button class="remove-btn" type="button">Remove</button>
-
-                    <a class="details-cta" href="activity.html">
-                      <span>View details</span>
-                      <img
-                        src="assets/images/icons/arrow-brand.svg"
-                        width="14"
-                        height="14"
-                        alt=""
-                      />
-                    </a>
-                  </div>
-                </div>
-              </article>
-
-              <!-- Continue exploring row -->
-              <div class="continue-exploring">
-                <p class="continue-exploring__text">
-                  Want to add something else?
-                </p>
-                <a class="continue-exploring__link" href="explore.html">
-                  Explore activities →
-                </a>
-              </div>
+            <div class="continue-exploring" hidden>
+              <p class="continue-exploring__text">
+                Want to add something else?
+              </p>
+              <a class="continue-exploring__link" href="explore.html">
+                Explore activities →
+              </a>
             </div>
 
-            <!-- Empty Shortlist State (Styled per Figma, ready for JS toggle) -->
+            <!-- Shown when no valid saved activity IDs remain. -->
             <div class="empty-state" hidden>
               <div class="empty-state__card">
                 <div class="empty-state__icon" aria-hidden="true">
@@ -278,8 +224,8 @@
                 <h3 class="empty-state__title">Your shortlist starts here</h3>
 
                 <p class="empty-state__description">
-                  Save activities from Explore to keep them in one place. You
-                  can remove them whenever you like.
+                  Save activities from Explore or an activity’s details to keep
+                  them in one place. You can remove them whenever you like.
                 </p>
 
                 <a class="explore-cta" href="explore.html">
