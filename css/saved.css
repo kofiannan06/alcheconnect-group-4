@@ -388,6 +388,33 @@ button:focus-visible {
   position: absolute;
 }
 
+.calendar-note {
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.calendar-button {
+  display: inline-flex;
+  align-self: flex-end;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--surface-card);
+  color: var(--brand-primary);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.calendar-button:hover {
+  border-color: var(--brand-primary);
+  background: var(--brand-soft);
+}
+
 .saved-list {
   display: flex;
   flex-direction: column;

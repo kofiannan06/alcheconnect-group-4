@@ -52,3 +52,15 @@ New visitors start with an empty shortlist. Refresh, page navigation, and other 
 Serve the project using Live Server; ES modules need an HTTP URL. Try `activity.html?id=pottery`, `activity.html?id=good-neighbour-project`, and `activity.html?id=unknown`. The bare `activity.html` URL also shows not-found rather than silently choosing an activity.
 
 Run storage regression checks with `node --test tests/shortlist.test.mjs` (Node 20+). For a browser check, save from Explore, open the matching Details page, reload, visit My Activities, remove each item, and confirm the count and final empty state. Also test a missing/unknown ID, a narrow viewport, keyboard removal, and blocked or malformed storage.
+
+## Calendar download (#15)
+
+`calendar.js` exports `createCalendarEvent(activity, now)` for file generation and `downloadActivityCalendar(id)` for a browser download. Both Details and saved-card controls use the same catalogue lookup and serializer.
+
+Each .ics file contains one event with the activity title, description, venue, advertised start/end time, a UTC creation timestamp, and a stable UID for that activity/date. Text is escaped, lines use CRLF, and long lines are folded at UTF-8 character boundaries. The format follows [RFC 5545](https://www.rfc-editor.org/rfc/rfc5545).
+
+The catalogue specifies campus-local times without a named time zone. Event start/end values are therefore floating local times, with no guessed UTC conversion; users must select the campus time zone in their calendar. A weekly activity exports only its next advertised date, without a recurrence rule.
+
+Missing activities, impossible dates, invalid times, and incomplete event details give a clear message and do not start a download. Invalid schedule values display a fallback rather than crashing the page.
+
+Run `npm test` for storage and calendar regression checks; no dependencies need installing. In a browser, download from Details and My Activities and confirm the filename, title, date, time, and venue after import. Also check an invalid/missing ID and malformed schedule data.

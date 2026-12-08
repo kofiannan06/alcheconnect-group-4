@@ -43,5 +43,10 @@ export function createActivityCard(template, activity) {
     remove.dataset.removeActivity = activity.id;
     remove.setAttribute("aria-label", "Remove " + activity.title + " from My activities");
   }
+  const calendar = card.querySelector("[data-calendar-activity]");
+  if (calendar) {
+    calendar.dataset.calendarActivity = activity.id;
+    calendar.setAttribute("aria-label", "Add " + activity.title + " to calendar");
+  }
   return card;
 }

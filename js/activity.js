@@ -1,6 +1,7 @@
-/** Issue #10: load details by ID. Issue #11: save/remove this activity. */
+/** #10: details by ID. #11: save/remove. #15: calendar download. */
 import { activities, getActivityById } from "./data.js";
 import { createActivityCard } from "./cards.js";
+import { downloadActivityCalendar } from "./calendar.js";
 import { formatDate, formatDuration, formatPrice, formatTimeRange, registrationUrl } from "./utils.js";
 import { getSavedActivityIds, getShortlistReadMessage, setActivitySaved, subscribeToShortlist } from "./shortlist.js";
 
@@ -95,6 +96,14 @@ if (!activity) {
     status.textContent = result.ok
       ? activity.title + (result.saved ? " saved to My activities." : " removed from My activities.")
       : result.message;
+  });
+  document.getElementById("download-calendar").addEventListener("click", () => {
+    try {
+      const title = downloadActivityCalendar(activity.id);
+      status.textContent = "Calendar download started for " + title + ".";
+    } catch (error) {
+      status.textContent = error.message;
+    }
   });
 
   document.title = activity.title + " | ALCHEConnect";

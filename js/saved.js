@@ -1,6 +1,7 @@
-/** Issue #11: render the real shortlist, its count, and the empty state. */
+/** #11: saved activities, count and empty state. #15: calendar downloads. */
 import { getActivityById } from "./data.js";
 import { createActivityCard } from "./cards.js";
+import { downloadActivityCalendar } from "./calendar.js";
 import { getSavedActivityIds, getShortlistReadMessage, setActivitySaved, subscribeToShortlist } from "./shortlist.js";
 
 const list = document.getElementById("saved-list");
@@ -9,6 +10,7 @@ const count = document.querySelector(".shortlist-count");
 const empty = document.querySelector(".empty-state");
 const continueExploring = document.querySelector(".continue-exploring");
 const status = document.getElementById("shortlist-status");
+const calendarNote = document.getElementById("calendar-time-note");
 
 function renderShortlist() {
   const saved = getSavedActivityIds().map(getActivityById);
@@ -18,6 +20,7 @@ function renderShortlist() {
   list.hidden = saved.length === 0;
   continueExploring.hidden = saved.length === 0;
   empty.hidden = saved.length !== 0;
+  calendarNote.hidden = saved.length === 0;
   return saved.length;
 }
 
@@ -26,6 +29,16 @@ status.textContent = getShortlistReadMessage();
 subscribeToShortlist(renderShortlist);
 
 list.addEventListener("click", (event) => {
+  const calendar = event.target.closest("[data-calendar-activity]");
+  if (calendar) {
+    try {
+      const title = downloadActivityCalendar(calendar.dataset.calendarActivity);
+      status.textContent = "Calendar download started for " + title + ".";
+    } catch (error) {
+      status.textContent = error.message;
+    }
+    return;
+  }
   const button = event.target.closest("[data-remove-activity]");
   if (!button) return;
   const activity = getActivityById(button.dataset.removeActivity);

@@ -124,6 +124,9 @@
             </div>
 
             <p id="shortlist-status" class="shortlist-status" role="status" aria-live="polite">Loading your shortlist…</p>
+            <p id="calendar-time-note" class="calendar-note" hidden>
+              Calendar files use local time. Check your calendar's time zone.
+            </p>
             <noscript><p>Enable JavaScript to view and manage your shortlist.</p></noscript>
 
             <!-- Cards are populated from shared data and saved IDs. -->
@@ -189,6 +192,10 @@
                       />
                     </a>
                   </div>
+                  <button class="calendar-button" data-calendar-activity type="button" aria-describedby="calendar-time-note">
+                    <img src="assets/images/icons/calendar.svg" width="16" height="16" alt="" />
+                    Add to calendar
+                  </button>
                 </div>
               </article>
             </template>
