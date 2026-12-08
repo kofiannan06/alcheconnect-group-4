@@ -4,13 +4,473 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Register interest | ALCHEConnect</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="css/register.css" />
   </head>
-  <body>
-    <!--
-      Build this page from Figma.
-      HTML and CSS only for now. Keep it accessible and responsive.
-      Use semantic markup and comment your own sections as you go.
-    -->
+  <body id="top">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <div class="page-shell">
+      <!-- ==================== Top Navigation ==================== -->
+      <header class="site-header">
+        <div class="header-inner">
+          <a class="brand-link" href="index.html">
+            <span class="brand-symbol" aria-hidden="true">
+              <img
+                src="assets/images/register/spark-white.svg"
+                width="19"
+                height="19"
+                alt=""
+              />
+            </span>
+            <span class="brand-name">ALCHEConnect</span>
+          </a>
+
+          <nav class="primary-nav" aria-label="Primary navigation">
+            <a class="nav-link" href="index.html">Home</a>
+            <a class="nav-link nav-link--active" href="explore.html">Explore</a>
+            <a class="nav-link" href="saved.html">My activities</a>
+            <a class="nav-link" href="about.html">About</a>
+          </nav>
+
+          <div class="header-actions">
+            <button class="icon-btn" type="button" aria-label="Notifications">
+              <img
+                src="assets/images/register/bell.svg"
+                width="20"
+                height="20"
+                alt=""
+              />
+            </button>
+
+            <a class="account-btn" href="saved.html">
+              <img
+                src="assets/images/register/user.svg"
+                width="18"
+                height="18"
+                alt=""
+              />
+              <span>My account</span>
+            </a>
+          </div>
+
+          <button
+            class="mobile-menu-btn"
+            type="button"
+            aria-label="Open navigation menu"
+          >
+            <img
+              src="assets/images/register/menu.svg"
+              width="20"
+              height="20"
+              alt=""
+            />
+          </button>
+        </div>
+      </header>
+
+      <main id="main-content" class="page-main">
+        <!-- ==================== Register Interest Section ==================== -->
+        <section class="register-section" aria-labelledby="register-heading">
+          <div class="section-inner register-inner">
+            <!-- Page Heading -->
+            <div class="page-heading">
+              <a class="back-link" href="activity.html">
+                <span class="back-link__icon" aria-hidden="true">
+                  <img
+                    src="assets/images/register/arrow-back.svg"
+                    width="14"
+                    height="14"
+                    alt=""
+                  />
+                </span>
+                <span>Back to activity</span>
+              </a>
+
+              <h1 id="register-heading" class="page-title">
+                Register interest
+              </h1>
+
+              <p class="page-subtitle">
+                A little curiosity. Your next campus connection.
+              </p>
+            </div>
+
+            <!-- Two-Column Flexbox Layout (Activity Summary + Form / Confirmation) -->
+            <div class="registration-layout">
+              <!-- Activity Summary Card -->
+              <aside class="activity-summary" aria-label="Selected activity summary">
+                <div class="activity-summary__media">
+                  <img
+                    src="assets/images/register/pottery-pause-play.jpg"
+                    alt="Students shaping clay bowls on pottery wheels in an art studio"
+                  />
+                </div>
+
+                <div class="activity-summary__body">
+                  <p class="activity-summary__category">ARTS &amp; CULTURE</p>
+
+                  <div class="activity-summary__identity">
+                    <h2 class="activity-summary__title">
+                      Pottery, Pause &amp; Play
+                    </h2>
+                    <p class="activity-summary__organizer">by Clay Collective</p>
+                  </div>
+
+                  <p class="activity-summary__description">
+                    Shape something with your hands. Unwind with your people.
+                  </p>
+
+                  <dl class="event-info">
+                    <div class="event-info__row">
+                      <span class="event-info__icon" aria-hidden="true">
+                        <img
+                          src="assets/images/register/calendar.svg"
+                          width="14"
+                          height="14"
+                          alt=""
+                        />
+                      </span>
+                      <div class="event-info__text">
+                        <dt>Date</dt>
+                        <dd>10 March</dd>
+                      </div>
+                    </div>
+
+                    <div class="event-info__row">
+                      <span class="event-info__icon" aria-hidden="true">
+                        <img
+                          src="assets/images/register/clock.svg"
+                          width="16"
+                          height="16"
+                          alt=""
+                        />
+                      </span>
+                      <div class="event-info__text">
+                        <dt>Time</dt>
+                        <dd>4–6 PM</dd>
+                      </div>
+                    </div>
+
+                    <div class="event-info__row">
+                      <span class="event-info__icon" aria-hidden="true">
+                        <img
+                          src="assets/images/register/pin.svg"
+                          width="14"
+                          height="14"
+                          alt=""
+                        />
+                      </span>
+                      <div class="event-info__text">
+                        <dt>Location</dt>
+                        <dd>Arts Studio 2</dd>
+                      </div>
+                    </div>
+                  </dl>
+
+                  <div class="welcoming-note">
+                    <p class="welcoming-note__title">
+                      Free · All levels welcome
+                    </p>
+                    <p class="welcoming-note__sub">
+                      No experience needed. Just bring yourself.
+                    </p>
+                  </div>
+                </div>
+              </aside>
+
+              <!-- Right Column: Registration Form + Hidden Local Confirmation -->
+              <div class="register-panel">
+                <!-- Default & Validation Error Form (HTML pattern + CSS :user-invalid) -->
+                <form
+                  class="register-card register-form"
+                  action="register.html"
+                  method="get"
+                >
+                  <div class="form-intro">
+                    <h2 class="form-intro__title">Your details</h2>
+                    <p class="form-intro__subtitle">
+                      Tell us a little about yourself to register your interest.
+                    </p>
+                    <p class="form-intro__required">All fields are required.</p>
+                    <p class="form-intro__error" role="alert">
+                      Please correct the fields below.
+                    </p>
+                  </div>
+
+                  <div class="form-fields">
+                    <!-- Full Name -->
+                    <div class="form-field">
+                      <label class="field-label" for="full-name">
+                        Full name
+                      </label>
+                      <div class="input-wrap">
+                        <input
+                          id="full-name"
+                          class="form-input"
+                          type="text"
+                          name="fullName"
+                          placeholder="e.g. Maya Chen"
+                          autocomplete="name"
+                          required
+                          pattern="^\s*[A-Za-zÀ-ÖØ-öø-ÿ'-]{2,}(\s+[A-Za-zÀ-ÖØ-öø-ÿ'-]{2,})+\s*$"
+                          title="Enter your first and last name."
+                          aria-describedby="full-name-hint full-name-error"
+                        />
+                        <img
+                          class="input-error-icon"
+                          src="assets/images/register/error.svg"
+                          width="18"
+                          height="18"
+                          alt=""
+                          aria-hidden="true"
+                        />
+                      </div>
+                      <p id="full-name-hint" class="field-hint">
+                        Enter your first and last name.
+                      </p>
+                      <p id="full-name-error" class="field-error" role="alert">
+                        Error: Enter your first and last name.
+                      </p>
+                    </div>
+
+                    <!-- Institutional Email -->
+                    <div class="form-field">
+                      <label class="field-label" for="student-email">
+                        Institutional email
+                      </label>
+                      <div class="input-wrap">
+                        <input
+                          id="student-email"
+                          class="form-input"
+                          type="email"
+                          name="email"
+                          placeholder="e.adekojo@alustudent.com"
+                          autocomplete="email"
+                          required
+                          pattern="^[A-Za-z0-9._%+\-]+@[aA][lL][uU][sS][tT][uU][dD][eE][nN][tT]\.[cC][oO][mM]$"
+                          title="Use your @alustudent.com email."
+                          aria-describedby="student-email-hint student-email-error"
+                        />
+                        <img
+                          class="input-error-icon"
+                          src="assets/images/register/error.svg"
+                          width="18"
+                          height="18"
+                          alt=""
+                          aria-hidden="true"
+                        />
+                      </div>
+                      <p id="student-email-hint" class="field-hint">
+                        Use your @alustudent.com email.
+                      </p>
+                      <p
+                        id="student-email-error"
+                        class="field-error"
+                        role="alert"
+                      >
+                        Error: Use your student email, e.g.
+                        e.adekojo@alustudent.com.
+                      </p>
+                    </div>
+
+                    <!-- Student ID -->
+                    <div class="form-field">
+                      <label class="field-label" for="student-id">
+                        Student ID
+                      </label>
+                      <div class="input-wrap">
+                        <input
+                          id="student-id"
+                          class="form-input"
+                          type="text"
+                          name="studentId"
+                          inputmode="numeric"
+                          placeholder="e.g. 20261234"
+                          maxlength="8"
+                          required
+                          pattern="^[0-9]{8}$"
+                          title="Enter 8 digits, with no letters or spaces."
+                          aria-describedby="student-id-hint student-id-error"
+                        />
+                        <img
+                          class="input-error-icon"
+                          src="assets/images/register/error.svg"
+                          width="18"
+                          height="18"
+                          alt=""
+                          aria-hidden="true"
+                        />
+                      </div>
+                      <p id="student-id-hint" class="field-hint">
+                        Enter the 8 digits on your student card.
+                      </p>
+                      <p
+                        id="student-id-error"
+                        class="field-error"
+                        role="alert"
+                      >
+                        Error: Enter 8 digits, with no letters or spaces.
+                      </p>
+                    </div>
+                  </div>
+
+                  <hr class="form-divider" />
+
+                  <div class="form-submit-group">
+                    <button class="primary-btn" type="submit">
+                      Register interest
+                    </button>
+
+                    <div class="local-notice">
+                      <img
+                        src="assets/images/register/lock.svg"
+                        width="18"
+                        height="18"
+                        alt=""
+                      />
+                      <p>
+                        This demo shows a local confirmation only. Nothing is
+                        sent or saved.
+                      </p>
+                    </div>
+                  </div>
+                </form>
+
+                <!-- Local Confirmation State (Styled per Figma, ready for JS toggle) -->
+                <section
+                  class="register-card confirmation-card"
+                  aria-labelledby="confirmation-heading"
+                  aria-live="polite"
+                  hidden
+                >
+                  <div class="confirmation-badge" aria-hidden="true">
+                    <img
+                      src="assets/images/register/check-circle.svg"
+                      width="36"
+                      height="36"
+                      alt=""
+                    />
+                  </div>
+
+                  <div class="confirmation-heading-group">
+                    <p class="confirmation-kicker">INTEREST REGISTERED</p>
+                    <h2
+                      id="confirmation-heading"
+                      class="confirmation-title"
+                    >
+                      <span>A little step.</span>
+                      <span>Something new.</span>
+                    </h2>
+                    <p class="confirmation-message">
+                      Thanks, Maya. Your interest in Pottery, Pause &amp; Play
+                      is confirmed on this page.
+                    </p>
+                  </div>
+
+                  <dl class="submitted-details">
+                    <div class="submitted-details__item">
+                      <dt>Full name</dt>
+                      <dd>Maya Chen</dd>
+                    </div>
+                    <div class="submitted-details__item">
+                      <dt>Institutional email</dt>
+                      <dd>m.chen@alustudent.com</dd>
+                    </div>
+                    <div class="submitted-details__item">
+                      <dt>Student ID</dt>
+                      <dd>20261234</dd>
+                    </div>
+                  </dl>
+
+                  <div class="local-notice local-notice--lg">
+                    <img
+                      src="assets/images/register/lock-lg.svg"
+                      width="20"
+                      height="20"
+                      alt=""
+                    />
+                    <p>
+                      Local confirmation only. Your details have not been sent
+                      or saved. No email will be sent.
+                    </p>
+                  </div>
+
+                  <a class="primary-btn" href="explore.html">
+                    Explore more activities
+                  </a>
+
+                  <a class="back-link" href="activity.html">
+                    <span class="back-link__icon" aria-hidden="true">
+                      <img
+                        src="assets/images/register/arrow-back.svg"
+                        width="14"
+                        height="14"
+                        alt=""
+                      />
+                    </span>
+                    <span>Back to activity</span>
+                  </a>
+                </section>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- ==================== Site Footer ==================== -->
+      <footer class="site-footer">
+        <div class="footer-inner">
+          <div class="footer-top">
+            <a class="footer-brand" href="index.html">
+              <span class="footer-brand__symbol" aria-hidden="true">
+                <img
+                  src="assets/images/register/spark-white.svg"
+                  width="19"
+                  height="19"
+                  alt=""
+                />
+              </span>
+              <span class="footer-brand__text">
+                <span class="footer-brand__name">ALCHEConnect</span>
+                <span class="footer-brand__tagline">A little more connected.</span>
+              </span>
+            </a>
+
+            <div class="footer-nav-columns">
+              <nav
+                class="footer-col footer-col--explore"
+                aria-label="Footer explore navigation"
+              >
+                <h2 class="footer-col__heading">EXPLORE</h2>
+                <a class="footer-link" href="explore.html">Explore activities</a>
+                <a class="footer-link" href="saved.html">My activities</a>
+              </nav>
+
+              <nav
+                class="footer-col footer-col--help"
+                aria-label="Help and information"
+              >
+                <h2 class="footer-col__heading">HELP &amp; INFORMATION</h2>
+                <a class="footer-link" href="about.html">About &amp; contact</a>
+                <a class="footer-link" href="#top">Back to top</a>
+              </nav>
+            </div>
+          </div>
+
+          <hr class="footer-divider" />
+
+          <div class="footer-credits">
+            <p>© 2027 ALCHEConnect</p>
+            <p>Group 4 · Student project</p>
+          </div>
+        </div>
+      </footer>
+    </div>
   </body>
 </html>
