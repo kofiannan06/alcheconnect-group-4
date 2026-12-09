@@ -894,16 +894,39 @@ function applyPreset(presetName) {
   renderActivities();
 }
 
+function applyInitialUrlParams() {
+  const params = new URLSearchParams(window.location.search);
+
+  const initialQuery = params.get("q");
+  if (initialQuery && searchInput) {
+    state.query = initialQuery;
+    searchInput.value = initialQuery;
+  }
+
+  const initialCategories = params
+    .getAll("category")
+    .map((value) => normalizeText(value).toLowerCase())
+    .filter(Boolean);
+
+  if (initialCategories.length > 0 && filterForm) {
+    const categoryCheckboxes = filterForm.querySelectorAll(
+      'input[name="category"]'
+    );
+    categoryCheckboxes.forEach((checkbox) => {
+      const boxValue = normalizeText(checkbox.value).toLowerCase();
+      if (initialCategories.includes(boxValue)) {
+        checkbox.checked = true;
+      }
+    });
+    syncFiltersFromForm();
+  }
+}
+
 function initExploreControls() {
+  applyInitialUrlParams();
+
   // Live search input + form submit
   if (searchInput) {
-    const params = new URLSearchParams(window.location.search);
-    const initialQuery = params.get("q");
-    if (initialQuery) {
-      state.query = initialQuery;
-      searchInput.value = initialQuery;
-    }
-
     searchInput.addEventListener("input", () => {
       state.query = searchInput.value;
       renderActivities();
