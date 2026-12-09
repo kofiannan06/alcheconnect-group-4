@@ -32,7 +32,11 @@
             <span class="brand-name">ALCHEConnect</span>
           </a>
 
-          <nav class="primary-nav" aria-label="Primary navigation">
+        <nav
+         class="primary-nav"
+         id="primary-navigation"
+         aria-label="Primary navigation"
+        >
             <a class="nav-link" href="index.html">Home</a>
             <a class="nav-link nav-link--active" href="explore.html" aria-current="page">Explore</a>
             <a class="nav-link" href="saved.html">My activities</a>
@@ -64,11 +68,15 @@
             </a>
           </div>
 
-          <button
-            class="mobile-menu-btn"
-            type="button"
-            aria-label="Open navigation menu"
-          >
+          
+        <button
+         class="mobile-menu-btn"
+         type="button"
+         aria-label="Open navigation menu"
+         aria-expanded="false"
+         aria-controls="primary-navigation"
+    > 
+    
             <img
               src="assets/images/icons/menu.svg"
               width="20"
@@ -521,7 +529,7 @@
         </div>
       </footer>
     </div>
-
+    <script src="js/mobile-nav.js"></script>
     <script type="module" src="js/explore.js"></script>
   </body>
 </html>
