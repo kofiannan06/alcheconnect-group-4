@@ -1081,6 +1081,17 @@ select:focus-visible {
   color: var(--text-secondary);
 }
 
+/* Search Match Highlighting */
+.search-highlight {
+  padding: 0 2px;
+  border-radius: var(--radius-xs);
+  background-color: var(--accent-lime);
+  color: var(--text-primary);
+  font-weight: inherit;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
 .card-meta {
   display: flex;
   flex-direction: column;
