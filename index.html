@@ -26,11 +26,11 @@
         <span>ALCHEConnect</span>
       </a>
 
-      <nav class="nav-links" aria-label="Primary navigation">
-        <a href="index.html" class="active" aria-current="page">Home</a>
-        <a href="explore.html">Explore</a>
-        <a href="saved.html">My Activities</a>
-        <a href="about.html">About</a>
+      <nav class="nav-links" id="primary-navigation" aria-label="Primary navigation">
+       <a href="index.html" class="active" aria-current="page">Home</a>
+       <a href="explore.html">Explore</a>
+       <a href="saved.html">My Activities</a>
+       <a href="about.html">About</a>
       </nav>
 
       <div class="nav-actions">
@@ -44,9 +44,15 @@
       </div>
 
       <!-- The mobile menu interaction will be added in issue #14. -->
-      <button class="menu-toggle" type="button" aria-label="Open navigation menu" disabled>
-        <img src="assets/images/icons/menu.svg" width="22" height="22" alt="">
-      </button>
+     <button
+  class="menu-toggle"
+  type="button"
+  aria-label="Open navigation menu"
+  aria-expanded="false"
+  aria-controls="primary-navigation"
+>
+  <img src="assets/images/icons/menu.svg" width="22" height="22" alt="">
+     </button>
     </div>
   </header>
 
@@ -270,5 +276,6 @@
       <p>Group 4 · Student project</p>
     </div>
   </footer>
+  <script src="js/mobile-nav.js"></script>
 </body>
 </html>

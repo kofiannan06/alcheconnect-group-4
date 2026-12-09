@@ -918,3 +918,57 @@ button:focus-visible {
     transition-duration: 0.01ms !important;
   }
 }
+/* =====================================
+   Issue #14: Mobile Navigation
+===================================== */
+
+/* Hide the hamburger button on desktop */
+.menu-toggle {
+  display: none;
+}
+
+/* Mobile navigation */
+@media screen and (max-width: 768px) {
+
+  .navbar {
+    position: relative;
+  }
+
+  /* Show the hamburger button */
+  .menu-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    padding: 8px;
+  }
+
+  /* Hide navigation links until the button is clicked */
+  .navbar .nav-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 0;
+    padding: 12px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.10);
+    z-index: 1000;
+  }
+
+  /* Show the menu when it is opened */
+  .navbar .nav-links.is-open {
+    display: flex;
+  }
+
+  .navbar .nav-links a {
+    display: block;
+    padding: 12px;
+  }
+}
