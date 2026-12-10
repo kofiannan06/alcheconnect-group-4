@@ -226,26 +226,51 @@ button {
 
 .mobile-menu nav {
   position: absolute;
-  top: 100%;
-  inset-inline: 0;
-  display: grid;
-  padding: 0.75rem var(--page-gutter) 1rem;
-  border-bottom: 1px solid var(--border-subtle);
+  top: calc(100% + 0.5rem);
+  inset-inline: var(--page-gutter);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.5rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.875rem;
   background: var(--surface);
-  box-shadow: 0 0.5rem 1rem rgb(16 63 50 / 8%);
+  box-shadow: 0 1rem 2.25rem rgb(16 63 50 / 14%),
+    0 0.125rem 0.375rem rgb(16 63 50 / 6%);
+  z-index: 100;
 }
 
 .mobile-menu nav a {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   min-height: 2.75rem;
-  color: var(--text-secondary);
+  padding: 0.625rem 0.875rem;
+  border-radius: 0.5625rem;
+  color: var(--text-primary);
   font-size: 0.9375rem;
+  font-weight: 500;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.mobile-menu nav a:hover {
+  background: var(--page-background);
+  color: var(--brand-primary);
 }
 
 .mobile-menu nav .is-active {
+  background: var(--brand-soft);
   color: var(--brand-primary);
   font-weight: 600;
+}
+
+.mobile-menu nav .is-active::after {
+  content: "";
+  width: 0.375rem;
+  height: 0.375rem;
+  border-radius: 50%;
+  background: var(--brand-primary);
+  flex-shrink: 0;
 }
 
 /* Activity introduction. */
@@ -825,42 +850,4 @@ body.activity-unavailable {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-}
-
-/* Issue #14: Responsive mobile navigation */
-
-@media (max-width: 768px) {
-  .header-inner {
-    position: relative;
-  }
-
-  .primary-nav.is-open {
-    display: flex;
-    position: absolute;
-    top: calc(100% + 8px);
-    left: var(--page-gutter-mobile, 22px);
-    right: var(--page-gutter-mobile, 22px);
-    flex-direction: column;
-    align-items: stretch;
-    gap: 4px;
-    padding: 12px;
-    background: var(--surface-card);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-md);
-    box-shadow: var(--shadow-card);
-    z-index: 1100;
-  }
-
-  .primary-nav.is-open .nav-link {
-    display: flex;
-    width: 100%;
-    justify-content: flex-start;
-    padding: 12px;
-    border-radius: var(--radius-sm);
-  }
-
-  .primary-nav.is-open .nav-link:hover,
-  .primary-nav.is-open .nav-link--active {
-    background: var(--brand-soft);
-  }
 }

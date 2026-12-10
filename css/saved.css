@@ -1019,40 +1019,99 @@ button:focus-visible {
   }
 }
 
-/* Issue #14: Responsive mobile navigation */
+/* --------------------------------------------------------------------------
+   Mobile Navigation Dropdown (Issue #14)
+   -------------------------------------------------------------------------- */
+@keyframes mobileNavDrop {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
 
 @media (max-width: 768px) {
+  .site-header {
+    position: relative;
+    z-index: 40;
+  }
+
   .header-inner {
     position: relative;
+  }
+
+  .mobile-menu-btn {
+    border-radius: var(--radius-md);
+    transition: background-color var(--transition-fast);
+  }
+
+  .mobile-menu-btn:hover,
+  .mobile-menu-btn[aria-expanded="true"] {
+    background-color: var(--brand-soft);
   }
 
   .primary-nav.is-open {
     display: flex;
     position: absolute;
     top: calc(100% + 8px);
-    left: var(--page-gutter-mobile, 22px);
-    right: var(--page-gutter-mobile, 22px);
+    left: var(--page-gutter-mobile);
+    right: var(--page-gutter-mobile);
     flex-direction: column;
     align-items: stretch;
     gap: 4px;
-    padding: 12px;
-    background: var(--surface-card);
+    padding: 8px;
+    background-color: var(--surface-card);
     border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-md);
-    box-shadow: var(--shadow-card);
-    z-index: 1100;
+    border-radius: 14px;
+    box-shadow: 0 16px 36px rgba(16, 63, 50, 0.14),
+      0 2px 6px rgba(16, 63, 50, 0.06);
+    z-index: 100;
+    animation: mobileNavDrop 160ms ease;
   }
 
   .primary-nav.is-open .nav-link {
     display: flex;
+    align-items: center;
+    justify-content: space-between;
     width: 100%;
-    justify-content: flex-start;
-    padding: 12px;
-    border-radius: var(--radius-sm);
+    min-height: 44px;
+    padding: 10px 14px;
+    border-radius: var(--radius-btn);
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text-primary);
+    transition: background-color var(--transition-fast),
+      color var(--transition-fast);
   }
 
-  .primary-nav.is-open .nav-link:hover,
-  .primary-nav.is-open .nav-link--active {
-    background: var(--brand-soft);
+  .primary-nav.is-open .nav-link:hover {
+    background-color: var(--background-page);
+    color: var(--brand-primary);
+  }
+
+  .primary-nav.is-open .nav-link--active,
+  .primary-nav.is-open .nav-link[aria-current="page"] {
+    background-color: var(--brand-soft);
+    color: var(--brand-primary);
+    font-weight: 600;
+  }
+
+  .primary-nav.is-open .nav-link--active::after,
+  .primary-nav.is-open .nav-link[aria-current="page"]::after {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--brand-primary);
+    flex-shrink: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .primary-nav.is-open {
+    animation: none;
   }
 }

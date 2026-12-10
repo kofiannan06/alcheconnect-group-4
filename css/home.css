@@ -200,6 +200,12 @@ button:focus-visible {
   background: transparent;
   cursor: pointer;
   opacity: 1;
+  transition: background-color 160ms ease;
+}
+
+.menu-toggle:hover,
+.menu-toggle[aria-expanded="true"] {
+  background: var(--brand-soft);
 }
 
 /* 4. Hero */
@@ -336,6 +342,7 @@ button:focus-visible {
 }
 
 .image-caption {
+  display: block;
   position: absolute;
   right: 18px;
   bottom: 18px;
@@ -345,6 +352,12 @@ button:focus-visible {
   border-radius: var(--radius-md);
   background: var(--surface-card);
   box-shadow: var(--shadow-card);
+  transition: transform 160ms ease, border-color 160ms ease;
+}
+
+.image-caption:hover {
+  transform: translateY(-2px);
+  border-color: var(--brand-primary);
 }
 
 .caption-label {
@@ -910,30 +923,30 @@ button:focus-visible {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    scroll-behavior: auto !important;
-    transition-duration: 0.01ms !important;
+/* 12. Mobile navigation (Issue #14) */
+@keyframes mobileNavDrop {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
-
-/* Issue #14: Responsive mobile navigation */
 
 @media (max-width: 768px) {
   .navbar {
     position: relative;
   }
 
+  .navbar .nav-links,
   .nav-actions {
     display: none;
   }
 
   .menu-toggle {
     display: inline-flex;
-    cursor: pointer;
-    opacity: 1;
   }
 
   .navbar .nav-links.is-open {
@@ -945,24 +958,59 @@ button:focus-visible {
     flex-direction: column;
     align-items: stretch;
     gap: 4px;
-    padding: 12px;
+    padding: 8px;
     background: var(--surface-card);
     border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-md);
-    box-shadow: var(--shadow-card);
-    z-index: 1100;
+    border-radius: 14px;
+    box-shadow: 0 16px 36px rgba(16, 63, 50, 0.14),
+      0 2px 6px rgba(16, 63, 50, 0.06);
+    z-index: 100;
+    animation: mobileNavDrop 160ms ease;
   }
 
-  .navbar .nav-links a {
+  .navbar .nav-links.is-open a {
     display: flex;
+    align-items: center;
+    justify-content: space-between;
     width: 100%;
-    justify-content: flex-start;
-    padding: 12px;
-    border-radius: var(--radius-sm);
+    min-height: 44px;
+    padding: 10px 14px;
+    border-radius: 9px;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text-primary);
+    transition: background-color 160ms ease, color 160ms ease;
   }
 
-  .navbar .nav-links a:hover,
-  .navbar .nav-links a.active {
+  .navbar .nav-links.is-open a:hover {
+    background: var(--background-page);
+    color: var(--brand-primary);
+  }
+
+  .navbar .nav-links.is-open a.active,
+  .navbar .nav-links.is-open a[aria-current="page"] {
     background: var(--brand-soft);
+    color: var(--brand-primary);
+    font-weight: 600;
+  }
+
+  .navbar .nav-links.is-open a.active::after,
+  .navbar .nav-links.is-open a[aria-current="page"]::after {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--brand-primary);
+    flex-shrink: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
   }
 }

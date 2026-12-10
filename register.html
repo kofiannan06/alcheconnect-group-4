@@ -31,11 +31,11 @@
             <span class="brand-name">ALCHEConnect</span>
           </a>
 
-        <nav
-           class="primary-nav"
-           id="primary-navigation"
-           aria-label="Primary navigation"
-           >
+          <nav
+            id="primary-navigation"
+            class="primary-nav"
+            aria-label="Primary navigation"
+          >
             <a class="nav-link" href="index.html">Home</a>
             <a class="nav-link nav-link--active" href="explore.html">Explore</a>
             <a class="nav-link" href="saved.html">My activities</a>
@@ -63,13 +63,13 @@
             </a>
           </div>
 
-         <button
-          class="mobile-menu-btn"
-          type="button"
-          aria-label="Open navigation menu"
-          aria-expanded="false"
-          aria-controls="primary-navigation"
->
+          <button
+            class="mobile-menu-btn"
+            type="button"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="primary-navigation"
+          >
             <img
               src="assets/images/register/menu.svg"
               width="20"
@@ -107,28 +107,56 @@
               </p>
             </div>
 
+            <!-- Not-Found Fallback (Shown only when URL ?id= does not match any activity) -->
+            <div
+              id="activity-not-found"
+              class="register-card not-found-card"
+              role="status"
+              hidden
+            >
+              <h2 class="form-intro__title">Activity not found</h2>
+              <p class="form-intro__subtitle">
+                We could not find the activity you are trying to register for.
+                Browse campus activities to choose one from the list.
+              </p>
+              <a class="primary-btn not-found-card__btn" href="explore.html">
+                Explore activities
+              </a>
+            </div>
+
             <!-- Two-Column Flexbox Layout (Activity Summary + Form / Confirmation) -->
-            <div class="registration-layout">
+            <div id="registration-layout" class="registration-layout">
               <!-- Activity Summary Card -->
               <aside class="activity-summary" aria-label="Selected activity summary">
                 <div class="activity-summary__media">
                   <img
+                    id="summary-image"
                     src="assets/images/register/pottery-pause-play.jpg"
                     alt="Students shaping clay bowls on pottery wheels in an art studio"
                   />
                 </div>
 
                 <div class="activity-summary__body">
-                  <p class="activity-summary__category">ARTS &amp; CULTURE</p>
+                  <p id="summary-category" class="activity-summary__category">
+                    ARTS &amp; CULTURE
+                  </p>
 
                   <div class="activity-summary__identity">
-                    <h2 class="activity-summary__title">
+                    <h2 id="summary-title" class="activity-summary__title">
                       Pottery, Pause &amp; Play
                     </h2>
-                    <p class="activity-summary__organizer">by Clay Collective</p>
+                    <p
+                      id="summary-organizer"
+                      class="activity-summary__organizer"
+                    >
+                      by Clay Collective
+                    </p>
                   </div>
 
-                  <p class="activity-summary__description">
+                  <p
+                    id="summary-description"
+                    class="activity-summary__description"
+                  >
                     Shape something with your hands. Unwind with your people.
                   </p>
 
@@ -144,7 +172,7 @@
                       </span>
                       <div class="event-info__text">
                         <dt>Date</dt>
-                        <dd>10 March</dd>
+                        <dd id="summary-date">10 March 2027</dd>
                       </div>
                     </div>
 
@@ -159,7 +187,7 @@
                       </span>
                       <div class="event-info__text">
                         <dt>Time</dt>
-                        <dd>4–6 PM</dd>
+                        <dd id="summary-time">4–6 PM</dd>
                       </div>
                     </div>
 
@@ -174,16 +202,16 @@
                       </span>
                       <div class="event-info__text">
                         <dt>Location</dt>
-                        <dd>Arts Studio 2</dd>
+                        <dd id="summary-location">Arts Studio 2</dd>
                       </div>
                     </div>
                   </dl>
 
                   <div class="welcoming-note">
-                    <p class="welcoming-note__title">
+                    <p id="summary-note-title" class="welcoming-note__title">
                       Free · All levels welcome
                     </p>
-                    <p class="welcoming-note__sub">
+                    <p id="summary-note-sub" class="welcoming-note__sub">
                       No experience needed. Just bring yourself.
                     </p>
                   </div>
@@ -192,7 +220,7 @@
 
               <!-- Right Column: Registration Form + Hidden Local Confirmation -->
               <div class="register-panel">
-                <!-- Default & Validation Error Form (HTML pattern + CSS :user-invalid) -->
+                <!-- Default & Validation Error Form (JS regex validation + CSS fallback) -->
                 <form
                   class="register-card register-form"
                   action="register.html"
@@ -204,7 +232,11 @@
                       Tell us a little about yourself to register your interest.
                     </p>
                     <p class="form-intro__required">All fields are required.</p>
-                    <p class="form-intro__error" role="alert">
+                    <p
+                      id="form-summary-error"
+                      class="form-intro__error"
+                      role="alert"
+                    >
                       Please correct the fields below.
                     </p>
                   </div>
@@ -224,7 +256,7 @@
                           placeholder="e.g. Maya Chen"
                           autocomplete="name"
                           required
-                          pattern="^\s*[A-Za-zÀ-ÖØ-öø-ÿ'-]{2,}(\s+[A-Za-zÀ-ÖØ-öø-ÿ'-]{2,})+\s*$"
+                          pattern="^\s*[A-Za-zÀ-ÖØ-öø-ÿ]+(['\-][A-Za-zÀ-ÖØ-öø-ÿ]+)*(\s+[A-Za-zÀ-ÖØ-öø-ÿ]+(['\-][A-Za-zÀ-ÖØ-öø-ÿ]+)*)+\s*$"
                           title="Enter your first and last name."
                           aria-describedby="full-name-hint full-name-error"
                         />
@@ -298,7 +330,6 @@
                           name="studentId"
                           inputmode="numeric"
                           placeholder="e.g. 20261234"
-                          maxlength="8"
                           required
                           pattern="^[0-9]{8}$"
                           title="Enter 8 digits, with no letters or spaces."
@@ -348,8 +379,9 @@
                   </div>
                 </form>
 
-                <!-- Local Confirmation State (Styled per Figma, ready for JS toggle) -->
+                <!-- Local Confirmation State (Shown on valid submit; never stored) -->
                 <section
+                  id="confirmation-card"
                   class="register-card confirmation-card"
                   aria-labelledby="confirmation-heading"
                   aria-live="polite"
@@ -369,11 +401,12 @@
                     <h2
                       id="confirmation-heading"
                       class="confirmation-title"
+                      tabindex="-1"
                     >
                       <span>A little step.</span>
                       <span>Something new.</span>
                     </h2>
-                    <p class="confirmation-message">
+                    <p id="confirmation-message" class="confirmation-message">
                       Thanks, Maya. Your interest in Pottery, Pause &amp; Play
                       is confirmed on this page.
                     </p>
@@ -382,15 +415,15 @@
                   <dl class="submitted-details">
                     <div class="submitted-details__item">
                       <dt>Full name</dt>
-                      <dd>Maya Chen</dd>
+                      <dd id="confirm-name">Maya Chen</dd>
                     </div>
                     <div class="submitted-details__item">
                       <dt>Institutional email</dt>
-                      <dd>m.chen@alustudent.com</dd>
+                      <dd id="confirm-email">m.chen@alustudent.com</dd>
                     </div>
                     <div class="submitted-details__item">
                       <dt>Student ID</dt>
-                      <dd>20261234</dd>
+                      <dd id="confirm-student-id">20261234</dd>
                     </div>
                   </dl>
 
@@ -478,6 +511,7 @@
         </div>
       </footer>
     </div>
-    <script src="js/mobile-nav.js"></script>
+    <script src="js/mobile-nav.js" defer></script>
+    <script type="module" src="js/register.js"></script>
   </body>
 </html>

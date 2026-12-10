@@ -1,6 +1,7 @@
 /**
- * Explore page search, filtering, sorting, and custom UI controls.
- * Renders browse cards from js/data.js using document.createElement.
+ * Explore page search, filtering, sorting, safe highlighting, text
+ * normalisation, and custom UI controls.
+ * Renders cards from js/data.js using document.createElement (no innerHTML).
  */
 
 import { activities } from "./data.js";
@@ -139,15 +140,104 @@ function getCardBadge(activity) {
 }
 
 /* --------------------------------------------------------------------------
-   4. Safe Case-Insensitive Regex Search (Any Word Order)
+   4. Text Normalisation, Safe Regex Search & Highlighting
    -------------------------------------------------------------------------- */
+/**
+ * Normalise display and searchable text by collapsing repeated whitespace,
+ * tabs, and line breaks into a single space, removing stray spaces before
+ * standard punctuation, and trimming the ends.
+ */
+function normalizeText(value) {
+  if (typeof value !== "string") return "";
+  return value
+    .replace(/\s+/g, " ")
+    .replace(/\s+([,.;:!?])/g, "$1")
+    .trim();
+}
+
 function escapeRegExp(value) {
   return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
+function getSearchTerms(rawQuery) {
+  const normalized = normalizeText(rawQuery);
+  if (!normalized) return [];
+
+  const seen = new Set();
+  const uniqueTerms = [];
+
+  for (const word of normalized.split(" ")) {
+    const lower = word.toLowerCase();
+    if (!seen.has(lower)) {
+      seen.add(lower);
+      uniqueTerms.push(word);
+    }
+  }
+
+  // Match longer search terms before shorter prefixes when highlighting.
+  return uniqueTerms.sort((a, b) => b.length - a.length);
+}
+
 function buildSearchRegexes(rawQuery) {
-  const words = rawQuery.trim().split(/\s+/).filter(Boolean);
+  const words = normalizeText(rawQuery).split(" ").filter(Boolean);
   return words.map((word) => new RegExp(escapeRegExp(word), "i"));
+}
+
+function buildHighlightRegex(rawQuery) {
+  const terms = getSearchTerms(rawQuery);
+  if (terms.length === 0) return null;
+  const pattern = terms.map((term) => escapeRegExp(term)).join("|");
+  return new RegExp(pattern, "gi");
+}
+
+/**
+ * Safely render text with matched terms wrapped in <mark class="search-highlight">.
+ * Builds Text nodes and <mark> elements via DOM APIs only (never innerHTML),
+ * so HTML or script characters in user input can never execute.
+ */
+function createHighlightedFragment(text, highlightRegex) {
+  const fragment = document.createDocumentFragment();
+  if (!text) return fragment;
+
+  if (!highlightRegex) {
+    fragment.append(document.createTextNode(text));
+    return fragment;
+  }
+
+  highlightRegex.lastIndex = 0;
+  let lastIndex = 0;
+  let match = highlightRegex.exec(text);
+
+  while (match !== null) {
+    const matchText = match[0];
+    const matchStart = match.index;
+
+    if (matchText.length === 0) {
+      highlightRegex.lastIndex += 1;
+      match = highlightRegex.exec(text);
+      continue;
+    }
+
+    if (matchStart > lastIndex) {
+      fragment.append(
+        document.createTextNode(text.slice(lastIndex, matchStart))
+      );
+    }
+
+    const mark = document.createElement("mark");
+    mark.className = "search-highlight";
+    mark.textContent = matchText;
+    fragment.append(mark);
+
+    lastIndex = matchStart + matchText.length;
+    match = highlightRegex.exec(text);
+  }
+
+  if (lastIndex < text.length) {
+    fragment.append(document.createTextNode(text.slice(lastIndex)));
+  }
+
+  return fragment;
 }
 
 function matchesSearch(activity, regexes) {
@@ -155,15 +245,17 @@ function matchesSearch(activity, regexes) {
     return true;
   }
 
-  const searchableText = [
-    activity.title,
-    activity.summary,
-    activity.description,
-    activity.category,
-    activity.organiser,
-    activity.location,
-    activity.badge || ""
-  ].join(" ");
+  const searchableText = normalizeText(
+    [
+      activity.title,
+      activity.summary,
+      activity.description,
+      activity.category,
+      activity.organiser,
+      activity.location,
+      activity.badge || ""
+    ].join(" ")
+  );
 
   // Every search word must match somewhere, regardless of word order or case.
   return regexes.every((regex) => regex.test(searchableText));
@@ -300,13 +392,15 @@ function createFeaturedCard(activity) {
   );
   story.append(heading);
 
-  story.append(createEl("p", "featured-description", activity.summary));
+  story.append(
+    createEl("p", "featured-description", normalizeText(activity.summary))
+  );
 
   const meta = createEl("p", "featured-meta");
   const metaText = `${formatWeekdayDate(activity.date)}  ·  ${formatTimeRange(
     activity.startTime,
     activity.endTime
-  )}  ·  ${activity.location}`;
+  )}  ·  ${normalizeText(activity.location)}`;
   meta.append(
     createIcon("assets/images/icons/clock.svg", 16, 16),
     createEl("span", "", metaText)
@@ -347,16 +441,22 @@ function updateFeaturedVisibility() {
   featuredSection.hidden = isSearching || !featuredActivity;
 }
 
-function createActivityCard(activity) {
+function createActivityCard(activity, highlightRegex = null) {
   const card = createEl("article", "activity-card");
   card.dataset.activityId = activity.id;
+
+  const cleanTitle = normalizeText(activity.title);
+  const cleanCategory = normalizeText(activity.category);
+  const cleanOrganiser = normalizeText(activity.organiser);
+  const cleanSummary = normalizeText(activity.summary);
+  const cleanLocation = normalizeText(activity.location);
 
   // Card image banner
   const media = createEl("div", "card-media");
 
   const photo = createEl("img", "card-image");
   photo.src = activity.image;
-  photo.alt = activity.imageAlt;
+  photo.alt = normalizeText(activity.imageAlt);
   media.append(photo);
 
   const badgeInfo = getCardBadge(activity);
@@ -364,7 +464,14 @@ function createActivityCard(activity) {
     const badgeClass = badgeInfo.warm
       ? "card-badge card-badge--warm"
       : "card-badge";
-    media.append(createEl("span", badgeClass, badgeInfo.text));
+    const badgeEl = createEl("span", badgeClass);
+    const badgeText = normalizeText(badgeInfo.text);
+    if (!badgeInfo.warm && highlightRegex) {
+      badgeEl.append(createHighlightedFragment(badgeText, highlightRegex));
+    } else {
+      badgeEl.textContent = badgeText;
+    }
+    media.append(badgeEl);
   }
 
   const isSaved = initialShortlistIds.has(activity.id);
@@ -374,8 +481,8 @@ function createActivityCard(activity) {
   shortlistBtn.setAttribute(
     "aria-label",
     isSaved
-      ? `${activity.title} saved to shortlist`
-      : `Save ${activity.title} to shortlist`
+      ? `${cleanTitle} saved to shortlist`
+      : `Save ${cleanTitle} to shortlist`
   );
   shortlistBtn.append(
     createIcon(
@@ -391,18 +498,29 @@ function createActivityCard(activity) {
   // Card body
   const body = createEl("div", "card-body");
 
-  body.append(
-    createEl("p", "card-category", activity.category.toUpperCase())
+  const categoryEl = createEl("p", "card-category");
+  categoryEl.append(
+    createHighlightedFragment(cleanCategory.toUpperCase(), highlightRegex)
   );
+  body.append(categoryEl);
 
   const titleHeading = createEl("h3", "card-title");
-  const titleLink = createEl("a", "", activity.title);
+  const titleLink = createEl("a");
   titleLink.href = `activity.html?id=${encodeURIComponent(activity.id)}`;
+  titleLink.append(createHighlightedFragment(cleanTitle, highlightRegex));
   titleHeading.append(titleLink);
   body.append(titleHeading);
 
-  body.append(createEl("p", "card-organizer", `by ${activity.organiser}`));
-  body.append(createEl("p", "card-description", activity.summary));
+  const organizerEl = createEl("p", "card-organizer");
+  organizerEl.append(
+    document.createTextNode("by "),
+    createHighlightedFragment(cleanOrganiser, highlightRegex)
+  );
+  body.append(organizerEl);
+
+  const descriptionEl = createEl("p", "card-description");
+  descriptionEl.append(createHighlightedFragment(cleanSummary, highlightRegex));
+  body.append(descriptionEl);
 
   // Schedule & location list
   const metaList = createEl("ul", "card-meta");
@@ -414,9 +532,11 @@ function createActivityCard(activity) {
   );
 
   const locationItem = createEl("li", "card-meta__item");
+  const locationSpan = createEl("span");
+  locationSpan.append(createHighlightedFragment(cleanLocation, highlightRegex));
   locationItem.append(
     createIcon("assets/images/icons/pin.svg", 14, 14),
-    createEl("span", "", activity.location)
+    locationSpan
   );
 
   metaList.append(dateItem, locationItem);
@@ -453,7 +573,7 @@ function createEmptyState() {
     "No matching activities found"
   );
 
-  const trimmedQuery = state.query.trim();
+  const trimmedQuery = normalizeText(state.query);
   const message = trimmedQuery
     ? `We could not find any activities matching "${trimmedQuery}" with your current filters. Try another keyword or clear your filters.`
     : "No activities match your current filters. Try clearing one or more filters to see more campus activities.";
@@ -523,6 +643,7 @@ function renderActivities() {
 
   const filtered = getFilteredActivities();
   const sorted = sortActivities(filtered);
+  const highlightRegex = buildHighlightRegex(state.query);
 
   const fragment = document.createDocumentFragment();
 
@@ -531,7 +652,7 @@ function renderActivities() {
     if (resultsEnd) resultsEnd.hidden = true;
   } else {
     sorted.forEach((activity) => {
-      fragment.append(createActivityCard(activity));
+      fragment.append(createActivityCard(activity, highlightRegex));
     });
     if (resultsEnd) resultsEnd.hidden = false;
   }
@@ -773,16 +894,39 @@ function applyPreset(presetName) {
   renderActivities();
 }
 
+function applyInitialUrlParams() {
+  const params = new URLSearchParams(window.location.search);
+
+  const initialQuery = params.get("q");
+  if (initialQuery && searchInput) {
+    state.query = initialQuery;
+    searchInput.value = initialQuery;
+  }
+
+  const initialCategories = params
+    .getAll("category")
+    .map((value) => normalizeText(value).toLowerCase())
+    .filter(Boolean);
+
+  if (initialCategories.length > 0 && filterForm) {
+    const categoryCheckboxes = filterForm.querySelectorAll(
+      'input[name="category"]'
+    );
+    categoryCheckboxes.forEach((checkbox) => {
+      const boxValue = normalizeText(checkbox.value).toLowerCase();
+      if (initialCategories.includes(boxValue)) {
+        checkbox.checked = true;
+      }
+    });
+    syncFiltersFromForm();
+  }
+}
+
 function initExploreControls() {
+  applyInitialUrlParams();
+
   // Live search input + form submit
   if (searchInput) {
-    const params = new URLSearchParams(window.location.search);
-    const initialQuery = params.get("q");
-    if (initialQuery) {
-      state.query = initialQuery;
-      searchInput.value = initialQuery;
-    }
-
     searchInput.addEventListener("input", () => {
       state.query = searchInput.value;
       renderActivities();
