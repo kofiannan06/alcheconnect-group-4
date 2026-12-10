@@ -786,6 +786,19 @@ input:focus-visible {
   color: var(--text-primary);
 }
 
+.not-found-card {
+  max-width: 560px;
+}
+
+.not-found-card__btn {
+  width: auto;
+  padding: 0 24px;
+}
+
+.confirmation-title:focus {
+  outline: none;
+}
+
 /* --------------------------------------------------------------------------
    9. Footer
    -------------------------------------------------------------------------- */
