@@ -319,6 +319,11 @@ select:focus-visible {
   max-height: 250px;
   min-height: 40px;
 }
+#in_row {
+  display: flex;
+  flex-direction: row;
+  gap: 50px;
+}
 /* */
 .site-footer {
   width: 100%;
