@@ -8,6 +8,8 @@ Students can browse fictional campus activities, filter opportunities, register 
 
 **Planning docs:** see the [`docs/`](docs/) folder for the assessment brief, architecture board, and handbook.
 
+**Submission notes:** [design rationale](docs/design-rationale.md), [test checklist](docs/test-checklist.md), [sources](docs/sources.md), and [contribution evidence](docs/contributions.md).
+
 ## Run locally
 
 Open the project with the **Live Server** extension and serve `index.html`.
@@ -29,7 +31,7 @@ Anyone can claim open issues. Creating the branch on GitHub is how you claim wor
 
 ### Separate CSS per page (JS only when needed)
 
-Stylesheets are split per page. The `js/` folder starts empty.
+Stylesheets are split per page. Shared scripts now live in `js/`.
 
 - Two people can build different pages at the same time without colliding in one stylesheet.
 - Each issue has a clear file list, so review stays focused.

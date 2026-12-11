@@ -1,0 +1,24 @@
+# Contribution statements
+
+The walkthrough still has to be recorded by the group. Each member explains a feature they built. Kofi, Monique, and Yash still need to replace the notes below with their own 150–250 word statements.
+
+## Emmanuel Adeyemi
+
+I am Emmanuel Adeyemi. My work on ALCHEConnect covered the Explore, My activities, and Register interest pages, and the search and validation those pages use.
+
+I built the Explore layout in [pull request 17](https://github.com/kofiannan06/alcheconnect-group-4/pull/17) (`12ce70b`), including the footer and a tablet fix so the header no longer overlaps the content. I built the My activities page in [pull request 18](https://github.com/kofiannan06/alcheconnect-group-4/pull/18) (`4869e0c`) and the Register interest layout in [pull request 21](https://github.com/kofiannan06/alcheconnect-group-4/pull/21) (`9f8e618`). Those pages share the header, footer, and form patterns used on the rest of the site.
+
+I then rendered Explore from the shared catalogue. [Pull request 23](https://github.com/kofiannan06/alcheconnect-group-4/pull/23) (`9693baf`) adds keyword search, category filtering, and sorting. [Pull request 31](https://github.com/kofiannan06/alcheconnect-group-4/pull/31) (`8e36812`, `ddbaf2a`) makes that search case-insensitive, escapes characters such as `.*` before the expression is built, highlights matches with `mark` elements instead of injecting HTML, and collapses repeated spaces. A category link from Home opens Explore with that filter already set. [Pull request 33](https://github.com/kofiannan06/alcheconnect-group-4/pull/33) (`e8da74f`) connects the Home counts, featured activity, and category cards to the same catalogue. [Pull request 34](https://github.com/kofiannan06/alcheconnect-group-4/pull/34) (`99ceb62`) checks the register form with regular expressions for a full name, an `@alustudent.com` email, and an 8-digit student id. The confirmation stays on the page. Personal details are not sent or stored.
+
+I also merged feature pull requests into `develop` so the pages could be reviewed together. In the walkthrough I can explain the search, the highlighting, and the register validation.
+
+## Evidence for the other statements
+
+| Person | Git authors | Work visible in history |
+| --- | --- | --- |
+| Emmanuel Adeyemi | Adekojo Emmanuel Adeyemi | Register validation, Home data and category links, Explore search, highlighting, and text normalisation. Also merged feature pull requests into `develop`. |
+| Kofi Annan | kofiannan06, Ebenezer Kofi Annan | Shared activity catalogue, activity details, shortlist persistence, calendar downloads, and repository maintenance commits. |
+| Monique Saingwea | Monique-Esther Saingwea, Monique237 | Home page layout, responsive mobile navigation, interest-based recommendations, and merges of the page pull requests. |
+| Yash Jharee | yjharee-maker | About page markup and the first contact-form script on the About behaviour branch. |
+
+Later fixes on About spacing, the contact confirmation, the shared favicon, page descriptions, and the Group 2 naming are on `main` after those feature branches. Use `git log` and the pull requests for the exact links in each statement.
