@@ -266,6 +266,10 @@ select:focus-visible {
   color: var(--text-primary);
   border-radius: 5%;
 }
+#About_article {
+  display: flex;
+  flex-direction: row;
+}
 #Contact_article {
   background-color: var(--brand-soft);
 }
@@ -300,6 +304,20 @@ select:focus-visible {
 #purpose {
   background-color: var(--brand-primary);
   color: var(--surface-card);
+}
+#us {
+  display: flex;
+  flex-direction: column;
+}
+#pictext {
+  display: flex;
+  flex-direction: row;
+}
+#pic img {
+  max-width: 200px;
+  min-width: 30px;
+  max-height: 250px;
+  min-height: 40px;
 }
 /* */
 .site-footer {
@@ -478,7 +496,7 @@ select:focus-visible {
   }
   main {
     display: flex;
-    flex-direction: row;
+    flex-direction: column;
     flex: auto;
   }
   div article, div aside {
@@ -489,6 +507,26 @@ select:focus-visible {
   #smgap {
     flex: 1;
     overflow-y: auto;
+  }
+  #Contact_article {
+    display: flex;
+    flex-direction: row;
+  }
+  #pictext h1 {
+    flex: 2;
+  }
+  #pictext p {
+    flex: 5;
+  }
+  #pictures {
+    align-content: center;
+    display: flex;
+    flex-direction: row;
+    gap: 15px;
+  }
+  #pic {
+    display: flex;
+    flex-direction: column;
   }
 }
 
@@ -572,5 +610,25 @@ select:focus-visible {
     flex-direction: column;
     align-items: flex-start;
     gap: 6px;
+  }
+  #Contact_article {
+    display: flex;
+    flex-direction: column;
+  }
+  #pictures {
+    align-content: center;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+  #pic {
+    display: flex;
+    flex-direction: column;
+  }
+  #pictext h1 {
+    flex: 2;
+  }
+  #pictext p {
+    flex: 3;
   }
 }
