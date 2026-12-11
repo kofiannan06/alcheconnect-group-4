@@ -522,7 +522,7 @@ select:focus-visible {
     align-content: center;
     display: flex;
     flex-direction: row;
-    gap: 15px;
+    gap: 50px;
   }
   #pic {
     display: flex;
