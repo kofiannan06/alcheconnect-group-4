@@ -12,15 +12,11 @@
     />
     <link rel="stylesheet" href="css/about.css" />
   </head>
-  <body>
-    <!--
-      Build this page from Figma.
-      HTML and CSS only for now. Keep it accessible and responsive.
-      Use semantic markup and comment your own sections as you go.
-    -->
+  <body id="top">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
     <div class="page-shell">
       <header class="site-header">
-        <!--Header-->
         <div class="header-inner">
           <a class="brand-link" href="index.html">
             <span class="brand-symbol" aria-hidden="true">
@@ -34,8 +30,11 @@
             <span class="brand-name">ALCHEConnect</span>
           </a>
 
-          <nav class="primary-nav" aria-label="Primary navigation">
-            <!--Navigation-->
+          <nav
+            id="primary-navigation"
+            class="primary-nav"
+            aria-label="Primary navigation"
+          >
             <a class="nav-link" href="index.html">Home</a>
             <a class="nav-link" href="explore.html">Explore</a>
             <a class="nav-link" href="saved.html">My activities</a>
@@ -43,11 +42,7 @@
           </nav>
 
           <div class="header-actions">
-            <button
-              class="icon-btn"
-              type="button"
-              aria-label="Notifications"
-            >
+            <button class="icon-btn" type="button" aria-label="Notifications">
               <img
                 src="assets/images/icons/bell.svg"
                 width="20"
@@ -71,8 +66,9 @@
             class="mobile-menu-btn"
             type="button"
             aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="primary-navigation"
           >
-            <!--Mobile button-->
             <img
               src="assets/images/icons/menu.svg"
               width="20"
@@ -82,132 +78,248 @@
           </button>
         </div>
       </header>
-      <main>
-        <!--Content of Page-->
-        <div id="About_article">
-          <div id="About_us">
-            <!--About Us-->
-            <h1 id="aboutus">
-              A more connected<br>
-              campus starts with us.
-            </h1>
-            <p id="text2">
-              We are a team of 4 students at the African Leadership College for Higher<br>Education.
-            </p>
-            <button href="" id="meetTheTeam">Meet the team</button>
-            <button href="#Contact_article" id="contactUs">Contact us</button>
-          </div>
-          <div id="smgap">
-            <br>
-          </div>
-          <div id="picture">
-            <img src="">
-          </div>
-        </div>
-        <div id="purpose">
-          <div>
-            <div>
-              <h1><strong>Student life with fewer barriers.</strong></h1>
-            </div>
-            <div>
-              <p><strong>Our mission for this project is to make student facilities<br>
-                easier to use for everyone.</strong><br>
-                <br>
-                A simpler way to discover what'a happening, take part and feel at home on<br>
-                campus.
+
+      <main id="main-content" class="page-main">
+        <section class="story" aria-labelledby="story-heading">
+          <div class="section-inner story-inner">
+            <div class="story-copy">
+              <p class="eyebrow">About ALCHEConnect</p>
+              <h1 id="story-heading" class="story-title">
+                A more connected<br />
+                campus starts with us.
+              </h1>
+              <p class="story-lead">
+                We are a team of 4 students at the African Leadership College for Higher Education.
               </p>
+              <div class="story-actions">
+                <a class="btn btn--primary" href="#team">
+                  Meet the team
+                  <img src="assets/images/icons/arrow-white.svg" width="14" height="14" alt="" />
+                </a>
+                <a class="btn btn--secondary" href="#contact">
+                  Contact us
+                  <img src="assets/images/icons/arrow-brand.svg" width="14" height="14" alt="" />
+                </a>
+              </div>
             </div>
-          </div>
-          <div>
-            <div>
-              <p>
-                <strong>Make it simple</strong><br>
-                Less time searching.More time taking part.
-              </p>
-            </div>
-            <div>
-              <p>
-                <strong>Make it welcoming</strong><br>
-                A place for every interest and every student.
-              </p>
-            </div>
-            <div>
-              <p>
-                <strong>Build it together</strong><br>
-                Better campus experiences start with listening.
-              </p>
-            </div>
-          </div>
-        </div>
-        <section id="us">
-          <div id="pictext">
-            <h1>
-              Four students,<br>
-              one shared purpose.
-            </h1>
-            <p>
-              Meet the team building ALCHEConnect. We're students too, creating a simpler<br>
-              campus experience together.
-            </p>
-          </div>
-          <div id="pictures">
-            <div id="pic">
-              <img src="assets/images/about/KofiPic.jpeg" alt="Kofi Annan">
-              <p>Kofi Annan</p>
-            </div>
-            <div id="pic">
-              <img src="assets/images/about/EmmanuelPic.jpeg" alt="Emmanuel Adekujo">
-              <p>Emmanuel Adekujo</p>
-            </div>
-            <div id="pic">
-              <img src="" alt="Monique Esther">
-              <p>Monique Esther</p>
-            </div>
-            <div id="pic">
-              <img src="" alt="Yash Bhav Jharee">
-              <p>Yash Jharee</p>
-            </div>
+
+            <figure class="story-photo">
+              <img
+                src="assets/images/explore/campus-after-hours.jpg"
+                alt="Students gathered on the campus lawn in the evening"
+              />
+              <figcaption class="story-caption">
+                <p class="story-caption__title">A little more connected.</p>
+                <p class="story-caption__text">Shared experiences. A stronger community.</p>
+              </figcaption>
+            </figure>
           </div>
         </section>
-        <div id="Contact_article">
-          <div id="smgap">
-            <br>
+
+        <section class="purpose" aria-labelledby="purpose-heading">
+          <div class="section-inner purpose-inner">
+            <div class="purpose-intro">
+              <div class="purpose-heading">
+                <p class="eyebrow eyebrow--lime">Our purpose</p>
+                <h2 id="purpose-heading">
+                  Student life,<br />
+                  with fewer barriers.
+                </h2>
+              </div>
+              <div class="purpose-detail">
+                <p class="purpose-mission">
+                  Our mission for this project is to make student facilities easier to use for everyone.
+                </p>
+                <p class="purpose-support">
+                  A simpler way to discover what's happening, take part and feel at home on campus.
+                </p>
+              </div>
+            </div>
+
+            <ol class="purpose-pillars">
+              <li>
+                <p class="pillar-index">01</p>
+                <h3>Make it simple</h3>
+                <p>Less time searching. More time taking part.</p>
+              </li>
+              <li>
+                <p class="pillar-index">02</p>
+                <h3>Make it welcoming</h3>
+                <p>A place for every interest and every student.</p>
+              </li>
+              <li>
+                <p class="pillar-index">03</p>
+                <h3>Build it together</h3>
+                <p>Better campus experiences start with listening.</p>
+              </li>
+            </ol>
           </div>
-          <article>
-            <h1>
-              Your ideas belong <br>
-              in the conversation.<br>
-            </h1><br>
-            <p>
-              Have a question, spotted a problem or want to share an<br>
-              idea? Contact us, We'd love to hear from you.<br>
-              <br>
-              <strong>A small note before you send</strong><br>
-              Please don't include passwords or sensitive personal information<br>
-              in your message.
-            </p>
-          </article>
-          <aside id="Contact_us">
-            <!--Contact Us-->
-            <h1 id="contactus">Contact Us</h1>
-            <form id="contact_us_form">
-              <fieldset>
-                <label for="fname">Full Name:</label>
-                <input type="text" id="fname" name="fname"><br>
-                <label for="email">Email:</label>
-                <input type="text" id="email" name="email"><br>
-                <label for="phone">Phone no:</label>
-                <input type="text" id="phone" name="phone"><br>
-                <label for="comment">Comments:</label><br>
-                <input type="text" id="comment" name="comment"><br>
-                <button>Submit</button>
-              </fieldset>
+        </section>
+
+        <section class="team" id="team" aria-labelledby="team-heading">
+          <div class="section-inner team-inner">
+            <p class="eyebrow">The people behind the project</p>
+            <div class="team-intro">
+              <h2 id="team-heading">
+                Four students.<br />
+                One shared purpose.
+              </h2>
+              <p>
+                Meet the team building ALCHEConnect. We're students too, creating a simpler campus experience together.
+              </p>
+            </div>
+
+            <ul class="team-list">
+              <li class="team-card">
+                <div class="team-portrait" aria-hidden="true">
+                  <p class="team-portrait__label">01 / ALCHEConnect</p>
+                  <p class="team-portrait__initials">KA</p>
+                  <p class="team-portrait__note">Team photo</p>
+                </div>
+                <div class="team-meta">
+                  <h3>Kofi Annan</h3>
+                  <p>Student · Project team</p>
+                </div>
+              </li>
+              <li class="team-card">
+                <div class="team-portrait" aria-hidden="true">
+                  <p class="team-portrait__label">02 / ALCHEConnect</p>
+                  <p class="team-portrait__initials">EA</p>
+                  <p class="team-portrait__note">Team photo</p>
+                </div>
+                <div class="team-meta">
+                  <h3>Emmanuel Adekojo</h3>
+                  <p>Student · Project team</p>
+                </div>
+              </li>
+              <li class="team-card">
+                <div class="team-portrait" aria-hidden="true">
+                  <p class="team-portrait__label">03 / ALCHEConnect</p>
+                  <p class="team-portrait__initials">ME</p>
+                  <p class="team-portrait__note">Team photo</p>
+                </div>
+                <div class="team-meta">
+                  <h3>Monique Esther</h3>
+                  <p>Student · Project team</p>
+                </div>
+              </li>
+              <li class="team-card">
+                <div class="team-portrait" aria-hidden="true">
+                  <p class="team-portrait__label">04 / ALCHEConnect</p>
+                  <p class="team-portrait__initials">YJ</p>
+                  <p class="team-portrait__note">Team photo</p>
+                </div>
+                <div class="team-meta">
+                  <h3>Yash Jharee</h3>
+                  <p>Student · Project team</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="contact" id="contact" aria-labelledby="contact-heading">
+          <div class="section-inner contact-inner">
+            <div class="contact-copy">
+              <p class="eyebrow">Let's talk</p>
+              <h2 id="contact-heading">
+                Your ideas belong<br />
+                in the conversation.
+              </h2>
+              <p class="contact-lead">
+                Have a question, spotted a problem or want to share an idea? Contact us. We'd love to hear from you.
+              </p>
+              <div class="contact-note">
+                <p class="contact-note__title">A small note before you send</p>
+                <p>
+                  Please don't include passwords or sensitive personal information in your message.
+                </p>
+              </div>
+            </div>
+
+            <form class="contact-card" action="about.html" method="get">
+              <h3 class="contact-card__title">Contact us</h3>
+              <p class="contact-card__required">Fields marked * are required.</p>
+
+              <div class="name-row">
+                <div class="field">
+                  <label class="field-label" for="first-name">First name *</label>
+                  <input
+                    id="first-name"
+                    class="field-input"
+                    type="text"
+                    name="firstName"
+                    placeholder="Your first name"
+                    autocomplete="given-name"
+                    required
+                  />
+                </div>
+                <div class="field">
+                  <label class="field-label" for="last-name">Last name *</label>
+                  <input
+                    id="last-name"
+                    class="field-input"
+                    type="text"
+                    name="lastName"
+                    placeholder="Your last name"
+                    autocomplete="family-name"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div class="field">
+                <label class="field-label" for="email">Email *</label>
+                <input
+                  id="email"
+                  class="field-input"
+                  type="email"
+                  name="email"
+                  placeholder="you@example.com"
+                  autocomplete="email"
+                  required
+                />
+              </div>
+
+              <div class="field">
+                <label class="field-label" for="phone">Phone number (optional)</label>
+                <input
+                  id="phone"
+                  class="field-input"
+                  type="tel"
+                  name="phone"
+                  placeholder="Your phone number"
+                  autocomplete="tel"
+                  aria-describedby="phone-hint"
+                />
+                <p id="phone-hint" class="field-hint">Include your country code.</p>
+              </div>
+
+              <div class="field">
+                <label class="field-label" for="message">Message *</label>
+                <textarea
+                  id="message"
+                  class="field-input field-input--area"
+                  name="message"
+                  placeholder="Tell us what's on your mind…"
+                  required
+                ></textarea>
+              </div>
+
+              <p class="contact-privacy">
+                Your details will only be used to respond to your message.
+              </p>
+
+              <button class="btn btn--primary" type="submit">
+                Send message
+                <img src="assets/images/icons/arrow-white.svg" width="14" height="14" alt="" />
+              </button>
             </form>
-          </aside>
-        </div>
-      </main><br>
+          </div>
+        </section>
+      </main>
+
       <footer class="site-footer">
-        <!--Footer-->
         <div class="footer-inner">
           <div class="footer-top">
             <a class="footer-brand" href="index.html">
@@ -226,27 +338,15 @@
             </a>
 
             <div class="footer-nav-columns">
-              <nav
-                class="footer-col footer-col--explore"
-                aria-label="Footer explore navigation"
-              >
+              <nav class="footer-col footer-col--explore" aria-label="Footer explore navigation">
                 <h2 class="footer-col__heading">EXPLORE</h2>
-                <a
-                  class="footer-link"
-                  href="explore.html"
-                  aria-current="page"
-                >
-                  Explore activities
-                </a>
+                <a class="footer-link" href="explore.html">Explore activities</a>
                 <a class="footer-link" href="saved.html">My activities</a>
               </nav>
 
-              <nav
-                class="footer-col footer-col--help"
-                aria-label="Help and information"
-              >
+              <nav class="footer-col footer-col--help" aria-label="Help and information">
                 <h2 class="footer-col__heading">HELP &amp; INFORMATION</h2>
-                <a class="footer-link" href="about.html">About &amp; contact</a>
+                <a class="footer-link" href="about.html" aria-current="page">About &amp; contact</a>
                 <a class="footer-link" href="#top">Back to top</a>
               </nav>
             </div>
@@ -256,10 +356,12 @@
 
           <div class="footer-credits">
             <p>© 2027 ALCHEConnect</p>
-            <p>Group 2 · Student project</p>
+            <p>Group 4 · Student project</p>
           </div>
         </div>
       </footer>
     </div>
+
+    <script src="js/mobile-nav.js" defer></script>
   </body>
 </html>
