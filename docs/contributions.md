@@ -14,7 +14,7 @@ I also merged feature pull requests into `develop` so the pages could be reviewe
 
 ## Yash Bhav Jharee
 
-I am Yash Bhav Jharee. My work on ALCHEConnect covered the about us and contact us content which were both put in one page. I had created a simple design initially which due to a technical error was removed. The I worked on the new about.html and about.css as well as the about.js. [Pull request 22](https://github.com/kofiannan06/alcheconnect-group-4/pull/22) is the initial design. [Pull request 35](https://github.com/kofiannan06/alcheconnect-group-4/pull/35) is the second request for the html and css after the technical issue. [Pull request 37](https://github.com/kofiannan06/alcheconnect-group-4/pull/37) and [Pull request 38](https://github.com/kofiannan06/alcheconnect-group-4/pull/38) are the finishing upto which I can do. The regex is not the same as Adeyemi's as I did that by myself
+I am Yash Bhav Jharee. My work on ALCHEConnect covered the about us and contact us content which were both put in one page. I had created a simple design initially which due to a technical error was removed. The I worked on the new about.html and about.css as well as the about.js. [Pull request 22](https://github.com/kofiannan06/alcheconnect-group-4/pull/22) is the initial design. [Pull request 35](https://github.com/kofiannan06/alcheconnect-group-4/pull/35) is the second request for the html and css after the technical issue. [Pull request 37](https://github.com/kofiannan06/alcheconnect-group-4/pull/37) and [Pull request 38](https://github.com/kofiannan06/alcheconnect-group-4/pull/38) are the finishing upto which I can do. The regex is not the same as Adeyemi's as I did that by myself.
 
 ## Evidence for the other statements
 
