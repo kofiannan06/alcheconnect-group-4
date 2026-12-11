@@ -1,0 +1,19 @@
+# Individual Contribution Statement
+
+**Student:** Monique-Esther
+
+During the development of ALCHEConnect, I contributed to building and improving the platform through front-end development. My work focused on three main issues.
+
+For **Issue #1 – Home Page UI**, I contributed to designing and implementing the homepage interface using HTML and CSS. My work focused on creating a visually appealing and user-friendly layout that introduces the platform, showcases featured activities, and makes it easier for students to navigate and discover opportunities.
+
+For **Issue #14 – Mobile Navigation**, I implemented a responsive navigation menu using HTML, CSS, and JavaScript. I made the hamburger menu functional across the website's pages and added interactions that allow users to close it by clicking outside, selecting a navigation link, or pressing Escape. I also incorporated accessibility features, including the `aria-expanded` attribute, and tested the navigation across different screen sizes.
+
+For **Issue #16 – Interest-Based Recommendations**, I implemented an interest picker on the Explore page. Using JavaScript, I connected students' selected interests to activity categories, enabling matching recommendations, explanations for suggested activities, and fallback recommendations when no interests are selected.
+
+These contributions strengthened my skills in front-end development, UI design, responsive design, accessibility, JavaScript, and collaborative GitHub workflows.
+
+## Representative Contributions
+
+- Issue #1 – [Home Page UI](https://github.com/kofiannan06/alcheconnect-group-4/issues/1) – [https://github.com/kofiannan06/alcheconnect-group-4/pull/26#issue-6873936559](https://github.com/kofiannan06/alcheconnect-group-4/pull/26#issue-6873936559)
+- Issue #14 – [Mobile Navigation](https://github.com/kofiannan06/alcheconnect-group-4/issues/14) – [https://github.com/kofiannan06/alcheconnect-group-4/pull/32#issue-6903699788](https://github.com/kofiannan06/alcheconnect-group-4/pull/32#issue-6903699788)
+- Issue #16 – [Interest-Based Recommendations](https://github.com/kofiannan06/alcheconnect-group-4/issues/16) -[https://github.com/kofiannan06/alcheconnect-group-4/pull/36#issue-6948633937](https://github.com/kofiannan06/alcheconnect-group-4/pull/36#issue-6948633937)
