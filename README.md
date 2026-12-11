@@ -12,7 +12,7 @@ Students can browse fictional campus activities, filter opportunities, register 
 
 Open the project with the **Live Server** extension and serve `index.html`.
 
-That is enough for local preview while we build.
+The website runs with HTML, CSS, and browser JavaScript. No package installation or build step is required.
 
 ## Team roles
 
@@ -153,11 +153,25 @@ docs/                 Assessment and planning documents
 
 Permitted with acknowledgement for this module. When we use AI tools, record here:
 
-- Tool used
 - What it was used for
 - What we kept or changed after review
 
 Fill this in as work progresses. Everyone must understand and be able to explain the code they submit.
+
+### Issue #7 — shared activity data
+
+- **Use:** Drafted `js/data.js` from the existing Explore activity information and checked record consistency and ID lookup.
+- **Retained for review:** Seven fictional activity records (six browse cards and one featured event), derived category options, and a shared lookup helper. Added commitment, beginner-friendly, badge, recommendation, and featured fields following PR review. Expanded descriptions, preparation notes, and the proposed 2027 dates remain subject to team review.
+
+### Issues #10 and #11 — activity details and shortlist
+
+- **Use:** Connected activity details and related cards to the shared catalogue, and implemented saved activity IDs across Explore, Details, and My Activities.
+- **Retained after review:** ID-based links, same-page not-found handling, safe text rendering, persistent add/remove controls, live counts, empty-state and keyboard-focus handling, and storage error feedback. Browser checks cover these features. Only catalogue IDs are stored; personal form values are never persisted.
+
+### Issue #15 — calendar downloads
+
+- **Use:** Added single-activity calendar downloads to Details and My Activities, with date validation, safe calendar text, and download feedback.
+- **Retained after review:** Download controls, calendar-file generation, and strict schedule checks. Browser checks cover these features. Weekly activities export their next listed occurrence only. The catalogue has no named time zone, so exports preserve its campus-local clock times and prompt users to check their calendar's time zone.
 
 ## Licence / coursework note
 

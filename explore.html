@@ -4,13 +4,524 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Explore | ALCHEConnect</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="css/explore.css" />
+    <script type="module" src="js/explore-shortlist.js"></script>
   </head>
-  <body>
-    <!--
-      Build this page from Figma.
-      HTML and CSS only for now. Keep it accessible and responsive.
-      Use semantic markup and comment your own sections as you go.
-    -->
+  <body id="top">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <div class="page-shell">
+      <!-- ==================== Top Navigation ==================== -->
+      <header class="site-header">
+        <div class="header-inner">
+          <a class="brand-link" href="index.html">
+            <span class="brand-symbol" aria-hidden="true">
+              <img
+                src="assets/images/icons/spark-white.svg"
+                width="19"
+                height="19"
+                alt=""
+              />
+            </span>
+            <span class="brand-name">ALCHEConnect</span>
+          </a>
+
+          <nav class="primary-nav" aria-label="Primary navigation">
+            <a class="nav-link" href="index.html">Home</a>
+            <a class="nav-link nav-link--active" href="explore.html" aria-current="page">Explore</a>
+            <a class="nav-link" href="saved.html">My activities</a>
+            <a class="nav-link" href="about.html">About</a>
+          </nav>
+
+          <div class="header-actions">
+            <button
+              class="icon-btn"
+              type="button"
+              aria-label="Notifications"
+            >
+              <img
+                src="assets/images/icons/bell.svg"
+                width="20"
+                height="20"
+                alt=""
+              />
+            </button>
+
+            <a class="account-btn" href="saved.html">
+              <img
+                src="assets/images/icons/user.svg"
+                width="18"
+                height="18"
+                alt=""
+              />
+              <span>My account</span>
+            </a>
+          </div>
+
+          <button
+            class="mobile-menu-btn"
+            type="button"
+            aria-label="Open navigation menu"
+          >
+            <img
+              src="assets/images/icons/menu.svg"
+              width="20"
+              height="20"
+              alt=""
+            />
+          </button>
+        </div>
+      </header>
+
+      <main id="main-content" class="page-main">
+        <!-- ==================== Discover Header & Search ==================== -->
+        <section class="discover-section" aria-labelledby="discover-heading">
+          <div class="section-inner discover-inner">
+            <h1 id="discover-heading" class="discover-title">
+              Find your next “that’s my thing.”
+            </h1>
+
+            <p class="discover-subtitle">
+              Meet your people. Try something new. Make campus life yours.
+            </p>
+
+            <form class="search-form" role="search" action="explore.html" method="get">
+              <img
+                class="search-icon"
+                src="assets/images/icons/search.svg"
+                width="20"
+                height="20"
+                alt=""
+              />
+              <label class="sr-only" for="activity-search">
+                Search activities, clubs, skills or interests
+              </label>
+              <input
+                id="activity-search"
+                class="search-input"
+                type="search"
+                name="q"
+                placeholder="Search activities, clubs, skills or interests…"
+              />
+              <button class="search-submit" type="submit">
+                <span class="search-submit__desktop">Find my thing</span>
+                <span class="search-submit__mobile">Go</span>
+              </button>
+            </form>
+
+            <div class="popular-searches" aria-label="Popular searches">
+              <span class="popular-searches__label">A little inspiration:</span>
+              <a
+                class="popular-searches__link"
+                href="#activity-results"
+                data-preset="creative"
+              >
+                Creative workshops ↗
+              </a>
+              <a
+                class="popular-searches__link"
+                href="#activity-results"
+                data-preset="volunteering"
+              >
+                Volunteering ↗
+              </a>
+              <a
+                class="popular-searches__link"
+                href="#activity-results"
+                data-preset="beginners"
+              >
+                No experience needed ↗
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== Featured Opportunity Banner ==================== -->
+        <section
+          id="featured-section"
+          class="featured-section"
+          aria-labelledby="featured-heading"
+        >
+          <!-- Populated via js/explore.js using createElement; hidden while searching -->
+          <div id="featured-container" class="section-inner featured-inner"></div>
+        </section>
+
+        <!-- ==================== Opportunity Browser ==================== -->
+        <section class="browser-section" aria-labelledby="browser-heading">
+          <div class="section-inner browser-inner">
+            <!-- Section heading -->
+            <div class="browser-heading-row">
+              <h2 id="browser-heading" class="browser-title">Find your people</h2>
+              <p class="browser-tagline">Small steps. Great stories.</p>
+            </div>
+
+            <!-- Discovery tabs -->
+            <div class="discovery-tabs" role="tablist" aria-label="Discovery views">
+              <button
+                class="tab-btn tab-btn--active"
+                type="button"
+                role="tab"
+                data-tab="all"
+                aria-selected="true"
+              >
+                All activities
+              </button>
+              <button
+                class="tab-btn"
+                type="button"
+                role="tab"
+                data-tab="for-you"
+                aria-selected="false"
+              >
+                For you
+              </button>
+              <button
+                class="tab-btn"
+                type="button"
+                role="tab"
+                data-tab="closing-soon"
+                aria-selected="false"
+              >
+                Closing soon
+              </button>
+            </div>
+
+            <!-- Two-column Flexbox browse layout (Sidebar + Activity results) -->
+            <div class="browse-layout">
+              <!-- Mobile filter backdrop (shown via JS) -->
+              <div class="filter-backdrop" hidden></div>
+
+              <!-- Filter Sidebar (Static on desktop, slide-in drawer on mobile) -->
+              <aside
+                id="filter-sidebar"
+                class="filter-sidebar"
+                aria-label="Activity filters"
+              >
+                <form class="filter-form">
+                  <div class="filter-header">
+                    <div class="filter-header__title">
+                      <img
+                        src="assets/images/icons/filter.svg"
+                        width="18"
+                        height="18"
+                        alt=""
+                      />
+                      <h3 class="filter-heading">Filters</h3>
+                      <button class="filter-reset" type="reset">Reset</button>
+                    </div>
+                    <button
+                      class="filter-close-btn"
+                      type="button"
+                      aria-label="Close filters"
+                    >
+                      ✕
+                    </button>
+                  </div>
+
+                  <fieldset class="filter-group">
+                    <legend class="filter-legend">Category</legend>
+                    <label class="filter-option">
+                      <input
+                        type="checkbox"
+                        name="category"
+                        value="Arts &amp; culture"
+                      />
+                      <span>Arts &amp; culture</span>
+                    </label>
+                    <label class="filter-option">
+                      <input type="checkbox" name="category" value="Community" />
+                      <span>Community</span>
+                    </label>
+                    <label class="filter-option">
+                      <input
+                        type="checkbox"
+                        name="category"
+                        value="Technology"
+                      />
+                      <span>Technology</span>
+                    </label>
+                    <label class="filter-option">
+                      <input
+                        type="checkbox"
+                        name="category"
+                        value="Sports &amp; wellbeing"
+                      />
+                      <span>Sports &amp; wellbeing</span>
+                    </label>
+                  </fieldset>
+
+                  <fieldset class="filter-group">
+                    <legend class="filter-legend">Commitment</legend>
+                    <label class="filter-option">
+                      <input type="checkbox" name="commitment" value="one-off" />
+                      <span>One-off event</span>
+                    </label>
+                    <label class="filter-option">
+                      <input type="checkbox" name="commitment" value="weekly" />
+                      <span>Weekly activity</span>
+                    </label>
+                  </fieldset>
+
+                  <fieldset class="filter-group">
+                    <legend class="filter-legend">Cost</legend>
+                    <label class="filter-option">
+                      <input type="checkbox" name="cost" value="free" />
+                      <span>Free activities</span>
+                    </label>
+                  </fieldset>
+
+                  <fieldset class="filter-group">
+                    <legend class="filter-legend">Experience</legend>
+                    <label class="filter-option">
+                      <input
+                        type="checkbox"
+                        name="experience"
+                        value="beginner"
+                      />
+                      <span>Open to beginners</span>
+                    </label>
+                  </fieldset>
+
+                  <div class="shortlist-tip">
+                    <img
+                      src="assets/images/icons/bookmark-brand.svg"
+                      width="18"
+                      height="18"
+                      alt=""
+                    />
+                    <p class="shortlist-tip__title">
+                      <span>A little list.</span>
+                      <span>Big possibilities.</span>
+                    </p>
+                    <p class="shortlist-tip__body">
+                      Save a few favourites. Your next adventure can wait here.
+                    </p>
+                  </div>
+
+                  <button class="filter-done-btn" type="button">
+                    Show activities
+                  </button>
+                </form>
+              </aside>
+
+              <!-- Activity Results Column -->
+              <div id="activity-results" class="activity-results">
+                <div class="results-toolbar">
+                  <p
+                    id="results-count"
+                    class="results-count"
+                    aria-live="polite"
+                  >
+                    6 activities to make your own
+                  </p>
+
+                  <div class="browse-controls">
+                    <button
+                      id="mobile-filter-btn"
+                      class="mobile-filter-btn"
+                      type="button"
+                      aria-expanded="false"
+                      aria-controls="filter-sidebar"
+                    >
+                      <span class="mobile-filter-btn__label">Filters</span>
+                      <img
+                        src="assets/images/icons/filter-mobile.svg"
+                        width="18"
+                        height="18"
+                        alt=""
+                      />
+                    </button>
+
+                    <!-- Custom Sort Dropdown (JS-controlled show/hide) -->
+                    <div class="sort-dropdown">
+                      <button
+                        id="sort-trigger"
+                        class="sort-trigger"
+                        type="button"
+                        aria-haspopup="listbox"
+                        aria-expanded="false"
+                        aria-controls="sort-menu"
+                      >
+                        <span class="sort-trigger__label">
+                          Sort: Recommended
+                        </span>
+                        <img
+                          class="sort-chevron"
+                          src="assets/images/icons/chevron-down.svg"
+                          width="18"
+                          height="18"
+                          alt=""
+                          aria-hidden="true"
+                        />
+                      </button>
+
+                      <ul
+                        id="sort-menu"
+                        class="sort-menu"
+                        role="listbox"
+                        aria-label="Sort activities"
+                        hidden
+                      >
+                        <li role="presentation">
+                          <button
+                            class="sort-option is-selected"
+                            type="button"
+                            role="option"
+                            data-sort="recommended"
+                            aria-selected="true"
+                          >
+                            <span>Recommended</span>
+                            <img
+                              class="sort-option__check"
+                              src="assets/images/icons/check.svg"
+                              width="17"
+                              height="17"
+                              alt=""
+                              aria-hidden="true"
+                            />
+                          </button>
+                        </li>
+                        <li role="presentation">
+                          <button
+                            class="sort-option"
+                            type="button"
+                            role="option"
+                            data-sort="closing-soon"
+                            aria-selected="false"
+                          >
+                            <span>Closing soon</span>
+                            <img
+                              class="sort-option__check"
+                              src="assets/images/icons/check.svg"
+                              width="17"
+                              height="17"
+                              alt=""
+                              aria-hidden="true"
+                            />
+                          </button>
+                        </li>
+                        <li role="presentation">
+                          <button
+                            class="sort-option"
+                            type="button"
+                            role="option"
+                            data-sort="soonest"
+                            aria-selected="false"
+                          >
+                            <span>Soonest date</span>
+                            <img
+                              class="sort-option__check"
+                              src="assets/images/icons/check.svg"
+                              width="17"
+                              height="17"
+                              alt=""
+                              aria-hidden="true"
+                            />
+                          </button>
+                        </li>
+                        <li role="presentation">
+                          <button
+                            class="sort-option"
+                            type="button"
+                            role="option"
+                            data-sort="a-z"
+                            aria-selected="false"
+                          >
+                            <span>A–Z</span>
+                            <img
+                              class="sort-option__check"
+                              src="assets/images/icons/check.svg"
+                              width="17"
+                              height="17"
+                              alt=""
+                              aria-hidden="true"
+                            />
+                          </button>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Flexbox Activity Card Grid (Populated via js/explore.js using createElement) -->
+                <div
+                  id="activity-grid"
+                  class="activity-grid"
+                  aria-live="polite"
+                ></div>
+              </div>
+            </div>
+
+            <!-- End-of-results note -->
+            <div class="results-end">
+              <p>You’re all caught up. Curiosity looks good on you.</p>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- ==================== Site Footer ==================== -->
+      <footer class="site-footer">
+        <div class="footer-inner">
+          <div class="footer-top">
+            <a class="footer-brand" href="index.html">
+              <span class="footer-brand__symbol" aria-hidden="true">
+                <img
+                  src="assets/images/icons/spark-white.svg"
+                  width="19"
+                  height="19"
+                  alt=""
+                />
+              </span>
+              <span class="footer-brand__text">
+                <span class="footer-brand__name">ALCHEConnect</span>
+                <span class="footer-brand__tagline">A little more connected.</span>
+              </span>
+            </a>
+
+            <div class="footer-nav-columns">
+              <nav
+                class="footer-col footer-col--explore"
+                aria-label="Footer explore navigation"
+              >
+                <h2 class="footer-col__heading">EXPLORE</h2>
+                <a
+                  class="footer-link"
+                  href="explore.html"
+                  aria-current="page"
+                >
+                  Explore activities
+                </a>
+                <a class="footer-link" href="saved.html">My activities</a>
+              </nav>
+
+              <nav
+                class="footer-col footer-col--help"
+                aria-label="Help and information"
+              >
+                <h2 class="footer-col__heading">HELP &amp; INFORMATION</h2>
+                <a class="footer-link" href="about.html">About &amp; contact</a>
+                <a class="footer-link" href="#top">Back to top</a>
+              </nav>
+            </div>
+          </div>
+
+          <hr class="footer-divider" />
+
+          <div class="footer-credits">
+            <p>© 2027 ALCHEConnect</p>
+            <p>Group 4 · Student project</p>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script type="module" src="js/explore.js"></script>
   </body>
 </html>
