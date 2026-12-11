@@ -87,6 +87,11 @@ function resolveSelectedActivity() {
   return { activity: found, notFound: false };
 }
 
+function setPageDescription(content) {
+  const description = document.querySelector('meta[name="description"]');
+  if (description) description.content = content;
+}
+
 function renderSelectedActivity() {
   const { activity, notFound } = resolveSelectedActivity();
 
@@ -99,11 +104,13 @@ function renderSelectedActivity() {
       if (label) label.textContent = "Back to Explore";
     });
     document.title = "Activity not found | ALCHEConnect";
+    setPageDescription("Choose an activity from Explore before registering interest.");
     return;
   }
 
   selectedActivity = activity;
   document.title = `Register for ${activity.title} | ALCHEConnect`;
+  setPageDescription(`Register your interest in ${activity.title}. Your details stay on this page.`);
 
   const detailsHref = activityUrl(activity.id);
   backLinks.forEach((link) => {
