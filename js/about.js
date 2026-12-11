@@ -38,7 +38,7 @@ document.addEventListener("DOMContentLoaded", function () {
             return;
         }
 
-        alert("Form submitted successfully!");
+        alert("Form submitted successfully! Thank you for contacting us!");
 
         form.submit();
     });
