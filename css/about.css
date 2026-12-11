@@ -612,17 +612,28 @@ textarea:focus-visible {
   line-height: 20px;
 }
 
-.contact-card {
+.contact-panel {
   display: flex;
   flex: 1 1 0;
   flex-direction: column;
+  min-width: 0;
+}
+
+.contact-card {
+  display: flex;
+  flex-direction: column;
   align-items: flex-start;
   gap: 20px;
+  width: 100%;
   min-width: 0;
   padding: 32px;
   border: 0;
   border-radius: 20px;
   background-color: var(--surface-card);
+}
+
+.contact-card[hidden] {
+  display: none;
 }
 
 .contact-card__title {
@@ -731,11 +742,13 @@ textarea:focus-visible {
   color: var(--status-error);
 }
 
-/* Shown only after the visitor leaves a field or tries to send. */
+/* CSS fallback uses :user-invalid. JavaScript uses the same classes. */
+.contact-card.has-errors .form-alert,
 .contact-card:has(:user-invalid) .form-alert {
   display: flex;
 }
 
+.form-alert__item.is-shown,
 .contact-card:has(#first-name:user-invalid) .form-alert__item--first,
 .contact-card:has(#last-name:user-invalid) .form-alert__item--last,
 .contact-card:has(#email:user-invalid) .form-alert__item--email,
@@ -744,20 +757,30 @@ textarea:focus-visible {
   display: list-item;
 }
 
+.field.is-invalid .field-input,
 .field:has(:user-invalid) .field-input {
   border: 1.5px solid var(--status-error);
 }
 
+.field.is-invalid .field-input:focus-visible,
 .field:has(:user-invalid) .field-input:focus-visible {
   outline-color: var(--status-error);
 }
 
+.field.is-invalid .field-hint,
 .field:has(:user-invalid) .field-hint {
   display: none;
 }
 
+.field.is-invalid .field-error,
 .field:has(:user-invalid) .field-error {
   display: block;
+}
+
+.contact-confirmation__message {
+  font-size: 16px;
+  line-height: 23px;
+  color: var(--text-secondary);
 }
 
 .site-footer {
