@@ -1,6 +1,5 @@
 /**
  * Shared fictional activity data for issue #7.
- * Owner: Kofi. Prepared with Codex; content remains subject to team review.
  * Import { activities, categories, getActivityById } from "./data.js"
  * inside a page-specific JavaScript module in js/.
  *

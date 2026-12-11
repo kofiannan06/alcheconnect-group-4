@@ -1,10 +1,10 @@
 # ALCHEConnect
 
-Interactive Student Services Portal for the Front-End Web Development summative assessment (Group 4).
+Interactive Student Services Portal for the Front-End Web Development summative assessment (Group 2).
 
 Students can browse fictional campus activities, filter opportunities, register interest, and keep a shortlist. The site is **static HTML, CSS, and JavaScript only**. No backend, database, login, or real booking.
 
-**Design file (Monique):** [Group 4 Figma](https://www.figma.com/design/5v73j3e5qMybVsRP1znXui/Untitled?node-id=0-1&t=Y9ra7msEEpEUGnqn-1)
+**Design file (Monique):** [Group 2 Figma](https://www.figma.com/design/5v73j3e5qMybVsRP1znXui/Untitled?node-id=0-1&t=Y9ra7msEEpEUGnqn-1)
 
 **Planning docs:** see the [`docs/`](docs/) folder for the assessment brief, architecture board, and handbook.
 
@@ -141,13 +141,13 @@ Do not merge your own PR.
 
 ```text
 index.html, explore.html, activity.html, register.html, saved.html, about.html
-css/                  One stylesheet per page (comment guides until you build)
-js/                   Starts empty (see js/README.md)
-assets/images/        Images and icons from Monique
+css/                  One finished stylesheet per page
+js/                   Page behaviour and the shared activity catalogue
+assets/images/        Icons, activity photos, and team portraits
 docs/                 Assessment and planning documents
 ```
 
-`css/` and `js/` each have a README with folder-specific notes.
+`css/` and `js/` each have a README with folder-specific notes. The stylesheets and scripts are the current page implementations.
 
 ## AI use acknowledgement
 
@@ -160,19 +160,19 @@ Fill this in as work progresses. Everyone must understand and be able to explain
 
 ### Issue #7 — shared activity data
 
-- **Use:** Drafted `js/data.js` from the existing Explore activity information and checked record consistency and ID lookup.
+- **Use:** Drafted `js/data.js` from the existing Explore activity information and checked record consistency and ID lookup. A coding assistant prepared the first catalogue draft and the activity details page; both were reviewed before they were kept. The source files no longer name that tool.
 - **Retained for review:** Seven fictional activity records (six browse cards and one featured event), derived category options, and a shared lookup helper. Added commitment, beginner-friendly, badge, recommendation, and featured fields following PR review. Expanded descriptions, preparation notes, and the proposed 2027 dates remain subject to team review.
 
 ### Issues #10 and #11 — activity details and shortlist
 
-- **Use:** Connected activity details and related cards to the shared catalogue, and implemented saved activity IDs across Explore, Details, and My Activities.
+- **Use:** Connected activity details and related cards to the shared catalogue, and implemented saved activity IDs across Explore, Details, and My activities.
 - **Retained after review:** ID-based links, same-page not-found handling, safe text rendering, persistent add/remove controls, live counts, empty-state and keyboard-focus handling, and storage error feedback. Browser checks cover these features. Only catalogue IDs are stored; personal form values are never persisted.
 
 ### Issue #15 — calendar downloads
 
-- **Use:** Added single-activity calendar downloads to Details and My Activities, with date validation, safe calendar text, and download feedback.
+- **Use:** Added single-activity calendar downloads to Details and My activities, with date validation, safe calendar text, and download feedback.
 - **Retained after review:** Download controls, calendar-file generation, and strict schedule checks. Browser checks cover these features. Weekly activities export their next listed occurrence only. The catalogue has no named time zone, so exports preserve its campus-local clock times and prompt users to check their calendar's time zone.
 
 ## Licence / coursework note
 
-Coursework submission for Group 4. Activity data is fictional. Do not collect real student personal data beyond local demo form values.
+Coursework submission for Group 2. Activity data is fictional. Do not collect real student personal data beyond local demo form values.

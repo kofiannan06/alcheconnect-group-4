@@ -1,6 +1,6 @@
 /**
  * Shared accessible mobile navigation behaviour for ALCHEConnect.
- * Supports both button-controlled nav drawers (Home, Explore, My Activities,
+ * Supports both button-controlled nav drawers (Home, Explore, My activities,
  * Register) and the native <details class="mobile-menu"> on Activity details.
  */
 (() => {

@@ -51,7 +51,7 @@ New visitors start with an empty shortlist. Refresh, page navigation, and other 
 
 Serve the project using Live Server; ES modules need an HTTP URL. Try `activity.html?id=pottery`, `activity.html?id=good-neighbour-project`, and `activity.html?id=unknown`. The bare `activity.html` URL also shows not-found rather than silently choosing an activity.
 
-For a browser check, save from Explore, open the matching Details page, reload, visit My Activities, remove each item, and confirm the count and final empty state. Also test a missing/unknown ID, a narrow viewport, keyboard removal, and blocked or malformed storage.
+For a browser check, save from Explore, open the matching Details page, reload, visit My activities, remove each item, and confirm the count and final empty state. Also test a missing/unknown ID, a narrow viewport, keyboard removal, and blocked or malformed storage.
 
 ## Calendar download (#15)
 
@@ -63,4 +63,4 @@ The catalogue specifies campus-local times without a named time zone. Event star
 
 Missing activities, impossible dates, invalid times, and incomplete event details give a clear message and do not start a download. Invalid schedule values display a fallback rather than crashing the page.
 
-In a browser, download from Details and My Activities and confirm the filename, title, date, time, and venue after import. Also check an invalid/missing ID and malformed schedule data.
+In a browser, download from Details and My activities and confirm the filename, title, date, time, and venue after import. Also check an invalid/missing ID and malformed schedule data.

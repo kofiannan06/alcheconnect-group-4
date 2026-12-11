@@ -63,10 +63,10 @@ export function createCalendarEvent(activity, now = new Date()) {
   return [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//ALCHEConnect Group 4//Campus Activities//EN",
+    "PRODID:-//ALCHEConnect Group 2//Campus Activities//EN",
     "CALSCALE:GREGORIAN",
     "BEGIN:VEVENT",
-    "UID:" + activity.id + "-" + date + "@alcheconnect-group-4.example",
+    "UID:" + activity.id + "-" + date + "@alcheconnect-group-2.example",
     "DTSTAMP:" + stamp,
     "DTSTART:" + date + "T" + activity.startTime.replace(":", "") + "00",
     "DTEND:" + date + "T" + activity.endTime.replace(":", "") + "00",
