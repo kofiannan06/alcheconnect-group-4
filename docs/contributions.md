@@ -1,6 +1,6 @@
 # Contribution statements
 
-The walkthrough still has to be recorded by the group. Each member explains a feature they built. Kofi, Monique, and Yash still need to replace the notes below with their own 150–250 word statements.
+The walkthrough still has to be recorded by the group. Each member explains a feature they built. Monique and Yash still need to replace the notes below with their own 150–250 word statements.
 
 ## Emmanuel Adeyemi
 
@@ -15,6 +15,20 @@ I also merged feature pull requests into `develop` so the pages could be reviewe
 ## Yash Bhav Jharee
 
 I am Yash Bhav Jharee. My work on ALCHEConnect covered the about us and contact us content which were both put in one page. I had created a simple design initially which due to a technical error was removed. The I worked on the new about.html and about.css as well as the about.js. [Pull request 22](https://github.com/kofiannan06/alcheconnect-group-4/pull/22) is the initial design. [Pull request 35](https://github.com/kofiannan06/alcheconnect-group-4/pull/35) is the second request for the html and css after the technical issue. [Pull request 37](https://github.com/kofiannan06/alcheconnect-group-4/pull/37) and [Pull request 38](https://github.com/kofiannan06/alcheconnect-group-4/pull/38) are the finishing upto which I can do. The regex is not the same as Adeyemi's as I did that by myself.
+
+## Kofi Annan
+
+My contribution to ALCHEConnect focused on the Activity Details interface, shared activity data, saved activities, and calendar downloads, covering issues #3, #7, #10, #11, and #15.
+
+I built the responsive Activity Details page using HTML and CSS, following the team's Figma styling. I included activity information, preparation notes, related activity suggestions, and the footer. This work was submitted through [PR #19](https://github.com/kofiannan06/alcheconnect-group-4/pull/19).
+
+I created a shared JavaScript catalogue containing seven fictional activities, with consistent fields, stable IDs, and a lookup helper. This provided a common data source for teammates building other pages and features. See [PR #20](https://github.com/kofiannan06/alcheconnect-group-4/pull/20).
+
+I connected the Details page to the activity ID in the URL, including a clear not-found state for missing or invalid IDs. I implemented saving and removing activities across Explore, Details, and My Activities, with updated counts, an empty state, and localStorage persistence of activity IDs only.
+
+I also added ICS calendar downloads from Details and My Activities, including schedule validation and error feedback. These features were submitted together in [PR #24](https://github.com/kofiannan06/alcheconnect-group-4/pull/24).
+
+I checked desktop and mobile layouts, keyboard navigation, persistence, and error handling. Throughout development, I used feature branches and pull requests to integrate my contributions into `develop` while coordinating with the team.
 
 ## Evidence for the other statements
 

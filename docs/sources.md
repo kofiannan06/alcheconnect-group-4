@@ -31,6 +31,6 @@ The four portraits in `assets/images/about/` are photographs of the team members
 | Page layout | Group 2 Figma file, https://www.figma.com/design/5v73j3e5qMybVsRP1znXui/Untitled, accessed 11 December 2026 |
 | SVG icons in `assets/images/icons/` and the page icon folders | Drawn for this interface and stored in the repository |
 | Activity wording | Fictional catalogue in `js/data.js`. It is not a university dataset. |
-| Planning scope | `docs/summative-assessment.pdf`, `docs/architecture-and-8-day-plan.pdf`, and `docs/visual-development-handbook.md` |
+| Planning scope | `docs/summative-assessment.pdf` and `docs/architecture-and-8-day-plan.pdf` |
 
 Reference sites named in the assessment brief (MDN, W3C WAI, GitHub Pages documentation) were used as learning material. No tutorial page was copied into the site.
