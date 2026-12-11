@@ -26,7 +26,11 @@
         <span>ALCHEConnect</span>
       </a>
 
-      <nav class="nav-links" aria-label="Primary navigation">
+      <nav
+        class="nav-links"
+        id="primary-navigation"
+        aria-label="Primary navigation"
+      >
         <a href="index.html" class="active" aria-current="page">Home</a>
         <a href="explore.html">Explore</a>
         <a href="saved.html">My Activities</a>
@@ -43,8 +47,13 @@
         </a>
       </div>
 
-      <!-- The mobile menu interaction will be added in issue #14. -->
-      <button class="menu-toggle" type="button" aria-label="Open navigation menu" disabled>
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="primary-navigation"
+      >
         <img src="assets/images/icons/menu.svg" width="22" height="22" alt="">
       </button>
     </div>
@@ -69,22 +78,22 @@
         </div>
 
         <div class="hero-stats" aria-label="ALCHEConnect activity overview">
-          <div><strong>7</strong><span>Activities</span></div>
-          <div><strong>4</strong><span>Categories</span></div>
-          <div><strong>Free</strong><span>To explore</span></div>
+          <div><strong data-stat="activities">7</strong><span>Activities</span></div>
+          <div><strong data-stat="categories">4</strong><span>Categories</span></div>
+          <div><strong data-stat="price">Free</strong><span>To explore</span></div>
         </div>
       </div>
 
-      <div class="hero-image">
+      <div class="hero-image" id="featured-hero-card">
         <img src="assets/images/explore/campus-after-hours.jpg" alt="Students relaxing and chatting together on campus under string lights">
-        <div class="image-caption">
+        <a class="image-caption" href="activity.html?id=campus-after-hours">
           <span class="caption-label">Featured activity</span>
           <h2>Campus After Hours</h2>
           <p>
             <img src="assets/images/icons/calendar.svg" width="16" height="16" alt="">
             Fri, 12 Mar · 5–9 PM · The Courtyard
           </p>
-        </div>
+        </a>
       </div>
     </section>
 
@@ -96,26 +105,26 @@
         <p>There is a place for every kind of curious.</p>
       </div>
 
-      <div class="category-grid">
-        <a href="explore.html" class="category-card">
+      <div class="category-grid" id="home-category-grid">
+        <a href="explore.html?category=Arts%20%26%20culture" class="category-card">
           <span class="category-icon"><img src="assets/images/icons/spark-lime.svg" width="20" height="20" alt=""></span>
           <span class="category-name">Arts &amp; culture</span>
           <span class="category-count">2 activities</span>
           <span class="category-arrow" aria-hidden="true">↗</span>
         </a>
-        <a href="explore.html" class="category-card">
+        <a href="explore.html?category=Community" class="category-card">
           <span class="category-icon"><img src="assets/images/icons/bookmark-brand.svg" width="20" height="20" alt=""></span>
           <span class="category-name">Community</span>
           <span class="category-count">3 activities</span>
           <span class="category-arrow" aria-hidden="true">↗</span>
         </a>
-        <a href="explore.html" class="category-card">
+        <a href="explore.html?category=Technology" class="category-card">
           <span class="category-icon"><img src="assets/images/icons/arrow-brand.svg" width="20" height="20" alt=""></span>
           <span class="category-name">Technology</span>
           <span class="category-count">1 activity</span>
           <span class="category-arrow" aria-hidden="true">↗</span>
         </a>
-        <a href="explore.html" class="category-card">
+        <a href="explore.html?category=Sports%20%26%20wellbeing" class="category-card">
           <span class="category-icon"><img src="assets/images/icons/clock.svg" width="20" height="20" alt=""></span>
           <span class="category-name">Sports &amp; wellbeing</span>
           <span class="category-count">1 activity</span>
@@ -138,7 +147,7 @@
         </a>
       </div>
 
-      <div class="activity-grid">
+      <div class="activity-grid" id="home-activity-grid">
         <!-- Activity 1: Pottery, Pause & Play. Date, time and venue match js/data.js. -->
         <article class="activity-card">
           <img class="activity-image" src="assets/images/explore/pottery-pause-play.jpg" alt="Students shaping clay together at a pottery workshop">
@@ -270,5 +279,7 @@
       <p>Group 4 · Student project</p>
     </div>
   </footer>
+  <script src="js/mobile-nav.js" defer></script>
+  <script type="module" src="js/home.js"></script>
 </body>
 </html>
