@@ -125,9 +125,17 @@ textarea:focus-visible {
   font-size: 12px;
   font-weight: 600;
   line-height: 17px;
-  letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--brand-primary);
+}
+
+.eyebrow--pill {
+  width: fit-content;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background-color: var(--brand-soft);
+  font-size: 14px;
+  line-height: 20px;
 }
 
 .eyebrow--lime {
@@ -187,8 +195,9 @@ textarea:focus-visible {
   gap: 40px;
   width: 100%;
   max-width: var(--page-max-width);
+  min-height: 84px;
   margin: 0 auto;
-  padding: 22px var(--page-gutter-desktop);
+  padding: 20px var(--page-gutter-desktop);
 }
 
 .brand-link {
@@ -217,15 +226,18 @@ textarea:focus-visible {
 .primary-nav {
   display: flex;
   align-items: center;
-  gap: 30px;
+  gap: 28px;
   flex: 1 0 0;
   min-width: 0;
 }
 
 .nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   font-size: 14px;
   font-weight: 500;
-  line-height: 1.45;
+  line-height: 20px;
   color: var(--text-secondary);
   white-space: nowrap;
   transition: color var(--transition-fast);
@@ -273,12 +285,13 @@ textarea:focus-visible {
 .account-btn {
   display: flex;
   align-items: center;
-  gap: 9px;
-  padding: 12px;
+  gap: 8px;
+  min-height: 44px;
+  padding: 12px 0;
   border-radius: var(--radius-btn);
   font-size: 14px;
   font-weight: 600;
-  line-height: 1.45;
+  line-height: 20px;
   white-space: nowrap;
 }
 
@@ -296,13 +309,14 @@ textarea:focus-visible {
   align-items: flex-start;
   gap: 24px;
   min-width: 0;
+  container-type: inline-size;
 }
 
 .story-title {
-  font-size: 56px;
+  font-size: clamp(30px, 8.6cqi, 56px);
   font-weight: 600;
-  line-height: 62px;
-  letter-spacing: -1.4px;
+  line-height: 1.11;
+  letter-spacing: -0.025em;
 }
 
 .story-lead {
@@ -532,7 +546,6 @@ textarea:focus-visible {
   font-size: 10px;
   font-weight: 600;
   line-height: 16px;
-  letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--brand-primary);
 }
@@ -612,17 +625,28 @@ textarea:focus-visible {
   line-height: 20px;
 }
 
-.contact-card {
+.contact-panel {
   display: flex;
   flex: 1 1 0;
   flex-direction: column;
+  min-width: 0;
+}
+
+.contact-card {
+  display: flex;
+  flex-direction: column;
   align-items: flex-start;
   gap: 20px;
+  width: 100%;
   min-width: 0;
   padding: 32px;
   border: 0;
   border-radius: 20px;
   background-color: var(--surface-card);
+}
+
+.contact-card[hidden] {
+  display: none;
 }
 
 .contact-card__title {
@@ -731,11 +755,13 @@ textarea:focus-visible {
   color: var(--status-error);
 }
 
-/* Shown only after the visitor leaves a field or tries to send. */
+/* CSS fallback uses :user-invalid. JavaScript uses the same classes. */
+.contact-card.has-errors .form-alert,
 .contact-card:has(:user-invalid) .form-alert {
   display: flex;
 }
 
+.form-alert__item.is-shown,
 .contact-card:has(#first-name:user-invalid) .form-alert__item--first,
 .contact-card:has(#last-name:user-invalid) .form-alert__item--last,
 .contact-card:has(#email:user-invalid) .form-alert__item--email,
@@ -744,20 +770,30 @@ textarea:focus-visible {
   display: list-item;
 }
 
+.field.is-invalid .field-input,
 .field:has(:user-invalid) .field-input {
   border: 1.5px solid var(--status-error);
 }
 
+.field.is-invalid .field-input:focus-visible,
 .field:has(:user-invalid) .field-input:focus-visible {
   outline-color: var(--status-error);
 }
 
+.field.is-invalid .field-hint,
 .field:has(:user-invalid) .field-hint {
   display: none;
 }
 
+.field.is-invalid .field-error,
 .field:has(:user-invalid) .field-error {
   display: block;
+}
+
+.contact-confirmation__message {
+  font-size: 16px;
+  line-height: 23px;
+  color: var(--text-secondary);
 }
 
 .site-footer {
@@ -905,16 +941,12 @@ textarea:focus-visible {
 
 @media (max-width: 1180px) {
   .header-inner {
-    padding: 22px 32px;
+    padding: 20px 32px;
     gap: 24px;
   }
 
   .primary-nav {
-    gap: 22px;
-  }
-
-  .header-actions {
-    gap: 20px;
+    gap: 24px;
   }
 
   .story-inner,
@@ -936,11 +968,6 @@ textarea:focus-visible {
     height: 320px;
   }
 
-  .story-title {
-    font-size: 44px;
-    line-height: 50px;
-  }
-
   .contact-copy {
     flex-basis: 320px;
     width: 320px;
@@ -960,12 +987,25 @@ textarea:focus-visible {
 
 @media (max-width: 960px) {
   .story-inner,
-  .purpose-intro,
-  .team-intro,
   .contact-inner {
     flex-direction: column;
     align-items: stretch;
     gap: 32px;
+  }
+
+  .purpose-intro,
+  .team-intro {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+
+  .story-inner,
+  .purpose-inner,
+  .team-inner,
+  .contact-inner {
+    padding-top: 48px;
+    padding-bottom: 48px;
   }
 
   .story-photo,
@@ -1090,15 +1130,10 @@ textarea:focus-visible {
     padding-left: var(--page-gutter-mobile);
   }
 
-  .story-inner {
+  .story-inner,
+  .purpose-inner {
     padding-top: 40px;
     padding-bottom: 40px;
-  }
-
-  .story-title {
-    font-size: 40px;
-    line-height: 46px;
-    letter-spacing: -1px;
   }
 
   .story-actions {
@@ -1122,8 +1157,16 @@ textarea:focus-visible {
     line-height: 26px;
   }
 
+  .team-list {
+    gap: 20px;
+  }
+
   .team-card {
     flex: 1 1 100%;
+  }
+
+  .team-meta {
+    padding: 16px 8px 20px;
   }
 
   .name-row {

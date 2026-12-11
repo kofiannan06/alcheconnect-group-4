@@ -11,6 +11,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="css/about.css" />
+    <script src="js/about.js" defer></script>
   </head>
   <body id="top">
     <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -42,15 +43,6 @@
           </nav>
 
           <div class="header-actions">
-            <button class="icon-btn" type="button" aria-label="Notifications">
-              <img
-                src="assets/images/icons/bell.svg"
-                width="20"
-                height="20"
-                alt=""
-              />
-            </button>
-
             <a class="account-btn" href="saved.html">
               <img
                 src="assets/images/icons/user.svg"
@@ -83,7 +75,7 @@
         <section class="story" aria-labelledby="story-heading">
           <div class="section-inner story-inner">
             <div class="story-copy">
-              <p class="eyebrow">About ALCHEConnect</p>
+              <p class="eyebrow eyebrow--pill">About ALCHEConnect</p>
               <h1 id="story-heading" class="story-title">
                 A more connected<br />
                 campus starts with us.
@@ -201,10 +193,14 @@
                 </div>
               </li>
               <li class="team-card">
-                <div class="team-portrait" aria-hidden="true">
+                <div class="team-portrait team-portrait--photo">
+                  <img
+                    src="assets/images/about/MoniquePic.jpeg"
+                    alt=""
+                    width="286"
+                    height="280"
+                  />
                   <p class="team-portrait__label">03 / ALCHEConnect</p>
-                  <p class="team-portrait__initials">ME</p>
-                  <p class="team-portrait__note">Team photo</p>
                 </div>
                 <div class="team-meta">
                   <h3>Monique Esther</h3>
@@ -212,10 +208,14 @@
                 </div>
               </li>
               <li class="team-card">
-                <div class="team-portrait" aria-hidden="true">
+                <div class="team-portrait team-portrait--photo">
+                  <img
+                    src="assets/images/about/YashPic.jpeg"
+                    alt=""
+                    width="286"
+                    height="280"
+                  />
                   <p class="team-portrait__label">04 / ALCHEConnect</p>
-                  <p class="team-portrait__initials">YJ</p>
-                  <p class="team-portrait__note">Team photo</p>
                 </div>
                 <div class="team-meta">
                   <h3>Yash Jharee</h3>
@@ -245,6 +245,7 @@
               </div>
             </div>
 
+            <div class="contact-panel">
             <form class="contact-card" action="about.html" method="get">
               <h3 class="contact-card__title">Contact us</h3>
               <p class="contact-card__required">Fields marked * are required.</p>
@@ -272,7 +273,7 @@
                     placeholder="Your first name"
                     autocomplete="given-name"
                     required
-                    pattern=".*\S.*"
+                    pattern="[A-Za-zÀ-ÖØ-öø-ÿ]+(?:[ '\-][A-Za-zÀ-ÖØ-öø-ÿ]+)*"
                     title="Enter your first name."
                     aria-describedby="first-name-error"
                   />
@@ -290,7 +291,7 @@
                     placeholder="Your last name"
                     autocomplete="family-name"
                     required
-                    pattern=".*\S.*"
+                    pattern="[A-Za-zÀ-ÖØ-öø-ÿ]+(?:[ '\-][A-Za-zÀ-ÖØ-öø-ÿ]+)*"
                     title="Enter your last name."
                     aria-describedby="last-name-error"
                   />
@@ -328,7 +329,7 @@
                   name="phone"
                   placeholder="Your phone number"
                   autocomplete="tel"
-                  pattern="\+?[0-9][0-9\s().-]{6,24}"
+                  pattern="\+[1-9][0-9\s().-]{6,18}"
                   title="Include your country code."
                   aria-describedby="phone-hint phone-error"
                 />
@@ -363,6 +364,26 @@
                 <img src="assets/images/icons/arrow-white.svg" width="14" height="14" alt="" />
               </button>
             </form>
+
+            <section
+              id="contact-confirmation"
+              class="contact-card contact-confirmation"
+              aria-labelledby="contact-confirmation-heading"
+              hidden
+            >
+              <p class="eyebrow">Message noted</p>
+              <h3 id="contact-confirmation-heading" tabindex="-1">
+                Thanks. This stays on the page.
+              </h3>
+              <p id="contact-confirmation-message" class="contact-confirmation__message"></p>
+              <p class="contact-privacy">
+                Local confirmation only. Your message has not been sent or saved.
+              </p>
+              <button class="btn btn--secondary" type="button" id="contact-another">
+                Send another message
+              </button>
+            </section>
+            </div>
           </div>
         </section>
       </main>
