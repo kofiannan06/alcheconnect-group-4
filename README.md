@@ -6,7 +6,7 @@ Students can browse fictional campus activities, filter opportunities, register 
 
 **Design file (Monique):** [Group 2 Figma](https://www.figma.com/design/5v73j3e5qMybVsRP1znXui/Untitled?node-id=0-1&t=Y9ra7msEEpEUGnqn-1)
 
-**Planning docs:** see the [`docs/`](docs/) folder for the assessment brief, architecture board, and handbook.
+**Planning docs:** see the [`docs/`](docs/) folder for the assessment brief and the architecture plan. The wireframes are in the Figma file above.
 
 **Submission notes:** [design rationale](docs/design-rationale.md), [test checklist](docs/test-checklist.md), [sources](docs/sources.md), and [contribution evidence](docs/contributions.md).
 
