@@ -241,6 +241,18 @@
               <h3 class="contact-card__title">Contact us</h3>
               <p class="contact-card__required">Fields marked * are required.</p>
 
+              <div class="form-alert" role="alert">
+                <p class="form-alert__title">We couldn't send your message.</p>
+                <p>Please fix these and try again:</p>
+                <ul class="form-alert__list">
+                  <li class="form-alert__item form-alert__item--first">Enter your first name.</li>
+                  <li class="form-alert__item form-alert__item--last">Enter your last name.</li>
+                  <li class="form-alert__item form-alert__item--email">Enter a valid email address.</li>
+                  <li class="form-alert__item form-alert__item--phone">Include your country code.</li>
+                  <li class="form-alert__item form-alert__item--message">Add a message.</li>
+                </ul>
+              </div>
+
               <div class="name-row">
                 <div class="field">
                   <label class="field-label" for="first-name">First name *</label>
@@ -252,7 +264,13 @@
                     placeholder="Your first name"
                     autocomplete="given-name"
                     required
+                    pattern=".*\S.*"
+                    title="Enter your first name."
+                    aria-describedby="first-name-error"
                   />
+                  <p id="first-name-error" class="field-error" role="alert">
+                    Error: Enter your first name.
+                  </p>
                 </div>
                 <div class="field">
                   <label class="field-label" for="last-name">Last name *</label>
@@ -264,7 +282,13 @@
                     placeholder="Your last name"
                     autocomplete="family-name"
                     required
+                    pattern=".*\S.*"
+                    title="Enter your last name."
+                    aria-describedby="last-name-error"
                   />
+                  <p id="last-name-error" class="field-error" role="alert">
+                    Error: Enter your last name.
+                  </p>
                 </div>
               </div>
 
@@ -278,7 +302,13 @@
                   placeholder="you@example.com"
                   autocomplete="email"
                   required
+                  pattern="[^\s@]+@[^\s@]+\.[^\s@]+"
+                  title="Enter a valid email, e.g. alex@example.com."
+                  aria-describedby="email-error"
                 />
+                <p id="email-error" class="field-error" role="alert">
+                  Error: Enter a valid email, e.g. alex@example.com.
+                </p>
               </div>
 
               <div class="field">
@@ -290,9 +320,14 @@
                   name="phone"
                   placeholder="Your phone number"
                   autocomplete="tel"
-                  aria-describedby="phone-hint"
+                  pattern="\+?[0-9][0-9\s().-]{6,24}"
+                  title="Include your country code."
+                  aria-describedby="phone-hint phone-error"
                 />
                 <p id="phone-hint" class="field-hint">Include your country code.</p>
+                <p id="phone-error" class="field-error" role="alert">
+                  Error: Include your country code, e.g. +230 5123 4567.
+                </p>
               </div>
 
               <div class="field">
@@ -303,7 +338,12 @@
                   name="message"
                   placeholder="Tell us what's on your mind…"
                   required
+                  title="Enter a message before sending."
+                  aria-describedby="message-error"
                 ></textarea>
+                <p id="message-error" class="field-error" role="alert">
+                  Error: Enter a message before sending.
+                </p>
               </div>
 
               <p class="contact-privacy">

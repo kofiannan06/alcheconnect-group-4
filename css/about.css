@@ -13,6 +13,8 @@
   --text-primary: #182e26;
   --text-secondary: #596a62;
   --accent-lime: #d9eeab;
+  --status-error: #a3261f;
+  --status-error-soft: #fff4f0;
   --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
     Roboto, sans-serif;
   --page-max-width: 1440px;
@@ -671,6 +673,74 @@ textarea:focus-visible {
 .field-input--area {
   min-height: 128px;
   resize: vertical;
+}
+
+.form-alert,
+.field-error,
+.form-alert__item {
+  display: none;
+}
+
+.form-alert {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  width: 100%;
+  padding: 16px;
+  border: 1px solid var(--status-error);
+  border-radius: var(--radius-md);
+  background-color: var(--status-error-soft);
+  color: var(--status-error);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.form-alert__title {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 23px;
+}
+
+.form-alert__list {
+  margin: 0;
+  padding-left: 1.25em;
+  list-style: disc;
+}
+
+.field-error {
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 19px;
+  color: var(--status-error);
+}
+
+/* Shown only after the visitor leaves a field or tries to send. */
+.contact-card:has(:user-invalid) .form-alert {
+  display: flex;
+}
+
+.contact-card:has(#first-name:user-invalid) .form-alert__item--first,
+.contact-card:has(#last-name:user-invalid) .form-alert__item--last,
+.contact-card:has(#email:user-invalid) .form-alert__item--email,
+.contact-card:has(#phone:user-invalid) .form-alert__item--phone,
+.contact-card:has(#message:user-invalid) .form-alert__item--message {
+  display: list-item;
+}
+
+.field:has(:user-invalid) .field-input {
+  border: 1.5px solid var(--status-error);
+}
+
+.field:has(:user-invalid) .field-input:focus-visible {
+  outline-color: var(--status-error);
+}
+
+.field:has(:user-invalid) .field-hint {
+  display: none;
+}
+
+.field:has(:user-invalid) .field-error {
+  display: block;
 }
 
 .site-footer {
