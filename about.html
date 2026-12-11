@@ -4,13 +4,412 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>About | ALCHEConnect</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="css/about.css" />
   </head>
-  <body>
-    <!--
-      Build this page from Figma.
-      HTML and CSS only for now. Keep it accessible and responsive.
-      Use semantic markup and comment your own sections as you go.
-    -->
+  <body id="top">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <div class="page-shell">
+      <header class="site-header">
+        <div class="header-inner">
+          <a class="brand-link" href="index.html">
+            <span class="brand-symbol" aria-hidden="true">
+              <img
+                src="assets/images/icons/spark-white.svg"
+                width="19"
+                height="19"
+                alt=""
+              />
+            </span>
+            <span class="brand-name">ALCHEConnect</span>
+          </a>
+
+          <nav
+            id="primary-navigation"
+            class="primary-nav"
+            aria-label="Primary navigation"
+          >
+            <a class="nav-link" href="index.html">Home</a>
+            <a class="nav-link" href="explore.html">Explore</a>
+            <a class="nav-link" href="saved.html">My activities</a>
+            <a class="nav-link nav-link--active" href="about.html" aria-current="page">About</a>
+          </nav>
+
+          <div class="header-actions">
+            <button class="icon-btn" type="button" aria-label="Notifications">
+              <img
+                src="assets/images/icons/bell.svg"
+                width="20"
+                height="20"
+                alt=""
+              />
+            </button>
+
+            <a class="account-btn" href="saved.html">
+              <img
+                src="assets/images/icons/user.svg"
+                width="18"
+                height="18"
+                alt=""
+              />
+              <span>My account</span>
+            </a>
+          </div>
+
+          <button
+            class="mobile-menu-btn"
+            type="button"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="primary-navigation"
+          >
+            <img
+              src="assets/images/icons/menu.svg"
+              width="20"
+              height="20"
+              alt=""
+            />
+          </button>
+        </div>
+      </header>
+
+      <main id="main-content" class="page-main">
+        <section class="story" aria-labelledby="story-heading">
+          <div class="section-inner story-inner">
+            <div class="story-copy">
+              <p class="eyebrow">About ALCHEConnect</p>
+              <h1 id="story-heading" class="story-title">
+                A more connected<br />
+                campus starts with us.
+              </h1>
+              <p class="story-lead">
+                We are a team of 4 students at the African Leadership College for Higher Education.
+              </p>
+              <div class="story-actions">
+                <a class="btn btn--primary" href="#team">
+                  Meet the team
+                  <img src="assets/images/icons/arrow-white.svg" width="14" height="14" alt="" />
+                </a>
+                <a class="btn btn--secondary" href="#contact">
+                  Contact us
+                  <img src="assets/images/icons/arrow-brand.svg" width="14" height="14" alt="" />
+                </a>
+              </div>
+            </div>
+
+            <figure class="story-photo">
+              <img
+                src="assets/images/explore/campus-after-hours.jpg"
+                alt="Students gathered on the campus lawn in the evening"
+              />
+              <figcaption class="story-caption">
+                <p class="story-caption__title">A little more connected.</p>
+                <p class="story-caption__text">Shared experiences. A stronger community.</p>
+              </figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="purpose" aria-labelledby="purpose-heading">
+          <div class="section-inner purpose-inner">
+            <div class="purpose-intro">
+              <div class="purpose-heading">
+                <p class="eyebrow eyebrow--lime">Our purpose</p>
+                <h2 id="purpose-heading">
+                  Student life,<br />
+                  with fewer barriers.
+                </h2>
+              </div>
+              <div class="purpose-detail">
+                <p class="purpose-mission">
+                  Our mission for this project is to make student facilities easier to use for everyone.
+                </p>
+                <p class="purpose-support">
+                  A simpler way to discover what's happening, take part and feel at home on campus.
+                </p>
+              </div>
+            </div>
+
+            <ol class="purpose-pillars">
+              <li>
+                <p class="pillar-index">01</p>
+                <h3>Make it simple</h3>
+                <p>Less time searching. More time taking part.</p>
+              </li>
+              <li>
+                <p class="pillar-index">02</p>
+                <h3>Make it welcoming</h3>
+                <p>A place for every interest and every student.</p>
+              </li>
+              <li>
+                <p class="pillar-index">03</p>
+                <h3>Build it together</h3>
+                <p>Better campus experiences start with listening.</p>
+              </li>
+            </ol>
+          </div>
+        </section>
+
+        <section class="team" id="team" aria-labelledby="team-heading">
+          <div class="section-inner team-inner">
+            <p class="eyebrow">The people behind the project</p>
+            <div class="team-intro">
+              <h2 id="team-heading">
+                Four students.<br />
+                One shared purpose.
+              </h2>
+              <p>
+                Meet the team building ALCHEConnect. We're students too, creating a simpler campus experience together.
+              </p>
+            </div>
+
+            <ul class="team-list">
+              <li class="team-card">
+                <div class="team-portrait team-portrait--photo">
+                  <img
+                    src="assets/images/about/KofiPic.jpeg"
+                    alt=""
+                    width="286"
+                    height="280"
+                  />
+                  <p class="team-portrait__label">01 / ALCHEConnect</p>
+                </div>
+                <div class="team-meta">
+                  <h3>Kofi Annan</h3>
+                  <p>Student · Project team</p>
+                </div>
+              </li>
+              <li class="team-card">
+                <div class="team-portrait team-portrait--photo">
+                  <img
+                    src="assets/images/about/EmmanuelPic.jpeg"
+                    alt=""
+                    width="286"
+                    height="280"
+                  />
+                  <p class="team-portrait__label">02 / ALCHEConnect</p>
+                </div>
+                <div class="team-meta">
+                  <h3>Emmanuel Adekojo</h3>
+                  <p>Student · Project team</p>
+                </div>
+              </li>
+              <li class="team-card">
+                <div class="team-portrait" aria-hidden="true">
+                  <p class="team-portrait__label">03 / ALCHEConnect</p>
+                  <p class="team-portrait__initials">ME</p>
+                  <p class="team-portrait__note">Team photo</p>
+                </div>
+                <div class="team-meta">
+                  <h3>Monique Esther</h3>
+                  <p>Student · Project team</p>
+                </div>
+              </li>
+              <li class="team-card">
+                <div class="team-portrait" aria-hidden="true">
+                  <p class="team-portrait__label">04 / ALCHEConnect</p>
+                  <p class="team-portrait__initials">YJ</p>
+                  <p class="team-portrait__note">Team photo</p>
+                </div>
+                <div class="team-meta">
+                  <h3>Yash Jharee</h3>
+                  <p>Student · Project team</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="contact" id="contact" aria-labelledby="contact-heading">
+          <div class="section-inner contact-inner">
+            <div class="contact-copy">
+              <p class="eyebrow">Let's talk</p>
+              <h2 id="contact-heading">
+                Your ideas belong<br />
+                in the conversation.
+              </h2>
+              <p class="contact-lead">
+                Have a question, spotted a problem or want to share an idea? Contact us. We'd love to hear from you.
+              </p>
+              <div class="contact-note">
+                <p class="contact-note__title">A small note before you send</p>
+                <p>
+                  Please don't include passwords or sensitive personal information in your message.
+                </p>
+              </div>
+            </div>
+
+            <form class="contact-card" action="about.html" method="get">
+              <h3 class="contact-card__title">Contact us</h3>
+              <p class="contact-card__required">Fields marked * are required.</p>
+
+              <div class="form-alert" role="alert">
+                <p class="form-alert__title">We couldn't send your message.</p>
+                <p>Please fix these and try again:</p>
+                <ul class="form-alert__list">
+                  <li class="form-alert__item form-alert__item--first">Enter your first name.</li>
+                  <li class="form-alert__item form-alert__item--last">Enter your last name.</li>
+                  <li class="form-alert__item form-alert__item--email">Enter a valid email address.</li>
+                  <li class="form-alert__item form-alert__item--phone">Include your country code.</li>
+                  <li class="form-alert__item form-alert__item--message">Add a message.</li>
+                </ul>
+              </div>
+
+              <div class="name-row">
+                <div class="field">
+                  <label class="field-label" for="first-name">First name *</label>
+                  <input
+                    id="first-name"
+                    class="field-input"
+                    type="text"
+                    name="firstName"
+                    placeholder="Your first name"
+                    autocomplete="given-name"
+                    required
+                    pattern=".*\S.*"
+                    title="Enter your first name."
+                    aria-describedby="first-name-error"
+                  />
+                  <p id="first-name-error" class="field-error" role="alert">
+                    Error: Enter your first name.
+                  </p>
+                </div>
+                <div class="field">
+                  <label class="field-label" for="last-name">Last name *</label>
+                  <input
+                    id="last-name"
+                    class="field-input"
+                    type="text"
+                    name="lastName"
+                    placeholder="Your last name"
+                    autocomplete="family-name"
+                    required
+                    pattern=".*\S.*"
+                    title="Enter your last name."
+                    aria-describedby="last-name-error"
+                  />
+                  <p id="last-name-error" class="field-error" role="alert">
+                    Error: Enter your last name.
+                  </p>
+                </div>
+              </div>
+
+              <div class="field">
+                <label class="field-label" for="email">Email *</label>
+                <input
+                  id="email"
+                  class="field-input"
+                  type="email"
+                  name="email"
+                  placeholder="you@example.com"
+                  autocomplete="email"
+                  required
+                  pattern="[^\s@]+@[^\s@]+\.[^\s@]+"
+                  title="Enter a valid email, e.g. alex@example.com."
+                  aria-describedby="email-error"
+                />
+                <p id="email-error" class="field-error" role="alert">
+                  Error: Enter a valid email, e.g. alex@example.com.
+                </p>
+              </div>
+
+              <div class="field">
+                <label class="field-label" for="phone">Phone number (optional)</label>
+                <input
+                  id="phone"
+                  class="field-input"
+                  type="tel"
+                  name="phone"
+                  placeholder="Your phone number"
+                  autocomplete="tel"
+                  pattern="\+?[0-9][0-9\s().-]{6,24}"
+                  title="Include your country code."
+                  aria-describedby="phone-hint phone-error"
+                />
+                <p id="phone-hint" class="field-hint">Include your country code.</p>
+                <p id="phone-error" class="field-error" role="alert">
+                  Error: Include your country code, e.g. +230 5123 4567.
+                </p>
+              </div>
+
+              <div class="field">
+                <label class="field-label" for="message">Message *</label>
+                <textarea
+                  id="message"
+                  class="field-input field-input--area"
+                  name="message"
+                  placeholder="Tell us what's on your mind…"
+                  required
+                  title="Enter a message before sending."
+                  aria-describedby="message-error"
+                ></textarea>
+                <p id="message-error" class="field-error" role="alert">
+                  Error: Enter a message before sending.
+                </p>
+              </div>
+
+              <p class="contact-privacy">
+                Your details will only be used to respond to your message.
+              </p>
+
+              <button class="btn btn--primary" type="submit">
+                Send message
+                <img src="assets/images/icons/arrow-white.svg" width="14" height="14" alt="" />
+              </button>
+            </form>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <div class="footer-inner">
+          <div class="footer-top">
+            <a class="footer-brand" href="index.html">
+              <span class="footer-brand__symbol" aria-hidden="true">
+                <img
+                  src="assets/images/icons/spark-white.svg"
+                  width="19"
+                  height="19"
+                  alt=""
+                />
+              </span>
+              <span class="footer-brand__text">
+                <span class="footer-brand__name">ALCHEConnect</span>
+                <span class="footer-brand__tagline">A little more connected.</span>
+              </span>
+            </a>
+
+            <div class="footer-nav-columns">
+              <nav class="footer-col footer-col--explore" aria-label="Footer explore navigation">
+                <h2 class="footer-col__heading">EXPLORE</h2>
+                <a class="footer-link" href="explore.html">Explore activities</a>
+                <a class="footer-link" href="saved.html">My activities</a>
+              </nav>
+
+              <nav class="footer-col footer-col--help" aria-label="Help and information">
+                <h2 class="footer-col__heading">HELP &amp; INFORMATION</h2>
+                <a class="footer-link" href="about.html" aria-current="page">About &amp; contact</a>
+                <a class="footer-link" href="#top">Back to top</a>
+              </nav>
+            </div>
+          </div>
+
+          <hr class="footer-divider" />
+
+          <div class="footer-credits">
+            <p>© 2027 ALCHEConnect</p>
+            <p>Group 4 · Student project</p>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script src="js/mobile-nav.js" defer></script>
   </body>
 </html>
