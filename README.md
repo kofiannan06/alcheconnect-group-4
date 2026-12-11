@@ -10,6 +10,11 @@ Students can browse fictional campus activities, filter opportunities, register 
 
 **Submission notes:** [design rationale](docs/design-rationale.md), [test checklist](docs/test-checklist.md), [sources](docs/sources.md), and [contribution evidence](docs/contributions.md).
 
+## Submission links
+
+- [Submission file (Google Drive)](https://drive.google.com/file/d/17QBEQQlF1bRtzwDDF2YU27rKiJmCR6fd/view?usp=sharing)
+- [Source code repository (GitHub)](https://github.com/kofiannan06/alcheconnect-group-4)
+
 ## Run locally
 
 Open the project with the **Live Server** extension and serve `index.html`.
