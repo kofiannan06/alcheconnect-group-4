@@ -29,6 +29,7 @@ const state = {
   sort: "recommended",
   categories: [],
   commitments: [],
+  interests: [],
   freeOnly: false,
   beginnerOnly: false
 };
@@ -43,6 +44,10 @@ const featuredSection = document.getElementById("featured-section");
 const featuredContainer = document.getElementById("featured-container");
 
 const tabButtons = Array.from(document.querySelectorAll(".tab-btn"));
+const interestCheckboxes = Array.from(
+  document.querySelectorAll('input[name="interest"]')
+);
+const clearInterestsBtn = document.getElementById("clear-interests");
 const filterForm = document.querySelector(".filter-form");
 const filterSidebar = document.getElementById("filter-sidebar");
 const filterBackdrop = document.querySelector(".filter-backdrop");
@@ -272,13 +277,23 @@ function getFilteredActivities() {
     searchRegexes.length > 0 ? activities : browseActivities;
 
   return sourceList.filter((activity) => {
-    // Discovery tab filter
-    if (state.tab === "for-you" && !activity.recommended) {
+  // Discovery tab filter
+if (state.tab === "for-you") {
+  if (state.interests.length > 0) {
+    const activityCategory = activity.category.toLowerCase();
+
+    const matchesInterest = state.interests.some(
+      (interest) => interest.toLowerCase() === activityCategory
+    );
+
+    if (!matchesInterest) {
       return false;
     }
-    if (state.tab === "closing-soon" && !activity.registrationDeadline) {
-      return false;
-    }
+  } else if (!activity.recommended) {
+    // If no interests are selected, use the existing editorial recommendations.
+    return false;
+  }
+}
 
     // Category checkboxes (OR within selected categories, case-insensitive)
     if (state.categories.length > 0) {
@@ -521,7 +536,21 @@ function createActivityCard(activity, highlightRegex = null) {
   const descriptionEl = createEl("p", "card-description");
   descriptionEl.append(createHighlightedFragment(cleanSummary, highlightRegex));
   body.append(descriptionEl);
+// Explain why this activity appears in the For you section.
+if (state.tab === "for-you") {
+  const reasonText =
+    state.interests.length > 0
+      ? `Because you're interested in ${cleanCategory}.`
+      : "Recommended by ALCHEConnect.";
 
+  const reasonEl = createEl(
+    "p",
+    "card-recommendation-reason",
+    reasonText
+  );
+
+  body.append(reasonEl);
+}
   // Schedule & location list
   const metaList = createEl("ul", "card-meta");
 
@@ -832,7 +861,20 @@ function initMobileFilterDrawer() {
 /* --------------------------------------------------------------------------
    10. Search, Tabs, Sidebar Filters & Reset Wiring
    -------------------------------------------------------------------------- */
-function syncFiltersFromForm() {
+function syncInterestsFromPicker() {
+  state.interests = interestCheckboxes
+    .filter((checkbox) => checkbox.checked)
+    .map((checkbox) => checkbox.value);
+}
+
+function clearInterestSelection() {
+  interestCheckboxes.forEach((checkbox) => {
+    checkbox.checked = false;
+  });
+
+  state.interests = [];
+}  
+ function syncFiltersFromForm() {
   if (!filterForm) return;
   const formData = new FormData(filterForm);
   state.categories = formData.getAll("category");
@@ -859,6 +901,7 @@ function resetAllControls() {
     filterForm.reset();
   }
   syncFiltersFromForm();
+  clearInterestSelection();
   setActiveTab("all");
   selectSortValue("recommended", { closeAfter: false });
   closeSortMenu();
@@ -873,6 +916,7 @@ function applyPreset(presetName) {
   if (searchInput) {
     searchInput.value = "";
   }
+  clearInterestSelection();
   setActiveTab("all");
 
   if (presetName === "creative") {
@@ -924,7 +968,23 @@ function applyInitialUrlParams() {
 
 function initExploreControls() {
   applyInitialUrlParams();
+// Interest-based recommendations
+interestCheckboxes.forEach((checkbox) => {
+  checkbox.addEventListener("change", () => {
+    syncInterestsFromPicker();
 
+    // Selecting an interest automatically opens the For you tab.
+    setActiveTab("for-you");
+    renderActivities();
+  });
+});
+
+if (clearInterestsBtn) {
+  clearInterestsBtn.addEventListener("click", () => {
+    clearInterestSelection();
+    renderActivities();
+  });
+}
   // Live search input + form submit
   if (searchInput) {
     searchInput.addEventListener("input", () => {

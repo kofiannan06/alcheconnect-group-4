@@ -197,7 +197,47 @@
                 Closing soon
               </button>
             </div>
+            <!-- Interest-based recommendations -->
+            <section class="interest-picker" aria-labelledby="interest-heading">
+              <div class="interest-picker__header">
+                <div>
+                  <h3 id="interest-heading">What are you interested in?</h3>
+                  <p>Choose one or more interests to personalise your recommendations.</p>
+                </div>
 
+                <button
+                  id="clear-interests"
+                  class="interest-clear-btn"
+                  type="button"
+                >
+                  Clear selection
+                </button>
+              </div>
+
+              <fieldset class="interest-options">
+                <legend class="sr-only">Choose your interests</legend>
+
+                <label class="interest-option">
+                  <input type="checkbox" name="interest" value="Arts &amp; culture" />
+                  <span>Arts &amp; culture</span>
+                </label>
+
+                <label class="interest-option">
+                  <input type="checkbox" name="interest" value="Community" />
+                  <span>Community</span>
+                </label>
+
+                <label class="interest-option">
+                  <input type="checkbox" name="interest" value="Technology" />
+                  <span>Technology</span>
+                </label>
+
+                <label class="interest-option">
+                  <input type="checkbox" name="interest" value="Sports &amp; wellbeing" />
+                  <span>Sports &amp; wellbeing</span>
+                </label>
+              </fieldset>
+            </section>
             <!-- Two-column Flexbox browse layout (Sidebar + Activity results) -->
             <div class="browse-layout">
               <!-- Mobile filter backdrop (shown via JS) -->

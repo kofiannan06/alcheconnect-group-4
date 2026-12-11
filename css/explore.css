@@ -1776,3 +1776,123 @@ select:focus-visible {
     animation: none;
   }
 }
+/* --------------------------------------------------------------------------
+   Interest-based recommendations
+   -------------------------------------------------------------------------- */
+
+.interest-picker {
+  padding: 22px 24px;
+  margin-bottom: 24px;
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+}
+
+.interest-picker__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.interest-picker__header h3 {
+  margin: 0 0 6px;
+  color: var(--text-primary);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.interest-picker__header p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.interest-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+
+.interest-option {
+  cursor: pointer;
+}
+
+.interest-option input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.interest-option span {
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 16px;
+  color: var(--text-secondary);
+  background: var(--background-page);
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  transition: background var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.interest-option input:checked + span {
+  color: var(--brand-dark);
+  background: var(--brand-soft);
+  border-color: var(--brand-primary);
+}
+
+.interest-option input:focus-visible + span {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 3px;
+}
+
+.interest-clear-btn {
+  padding: 6px 0;
+  color: var(--brand-primary);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.card-recommendation-reason {
+  margin: 12px 0 0;
+  padding: 9px 12px;
+  color: var(--brand-dark);
+  background: var(--brand-soft);
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+@media (max-width: 640px) {
+  .interest-picker {
+    padding: 18px;
+  }
+
+  .interest-picker__header {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .interest-options {
+    gap: 8px;
+  }
+
+  .interest-option span {
+    padding: 9px 12px;
+    font-size: 12px;
+  }
+}
