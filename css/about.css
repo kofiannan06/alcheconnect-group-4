@@ -248,13 +248,26 @@ select:focus-visible {
   color: var(--text-primary);
 }
 #text2 {
-  color: var(--surface-card);
+  color: var(--text-secondary);
 }
 #aboutus{
-  color: var(--surface-card);
+  color: var(--text-primary);
 }
 #contactus {
   color: var(--text-primary);
+}
+#meetTheTeam {
+  background-color: var(--brand-dark);
+  color: var(--surface-card);
+  border-radius: 5%;
+}
+#contactUs {
+  background-color: var(--surface-card);
+  color: var(--text-primary);
+  border-radius: 5%;
+}
+#Contact_article {
+  background-color: var(--brand-soft);
 }
 #row alt {
   color: var(--text-secondary);
@@ -267,17 +280,26 @@ select:focus-visible {
 }
 #contact_us_form input {
   color: var(--text-secondary);
-  background-color: var(--accent-warm);
+  background-color: var(--surface-card);
+  border-color: var(--text-primary);
 }
 #contact_us_form button {
-  color: var(--text-warm);
-  background-color: var(--accent-warm);
+  color: var(--text-secondary);
+  background-color: var(--surface-card);
+  border-color: var(--text-primary);
 }
 #About_us {
-  background-color: var(--brand-dark);
+  background-color: var(--surface-card);
+  flex: 20;
+  overflow-y: auto;
+  border-radius: 5%;
 }
 #Contact_us {
-  background-color: var(--accent-lime);
+  background-color: var(--surface-card);
+}
+#purpose {
+  background-color: var(--brand-primary);
+  color: var(--surface-card);
 }
 /* */
 .site-footer {
@@ -459,7 +481,7 @@ select:focus-visible {
     flex-direction: row;
     flex: auto;
   }
-  article, aside {
+  div article, div aside {
     flex: 10;
     overflow-y: auto;
     border-radius: 5%;
